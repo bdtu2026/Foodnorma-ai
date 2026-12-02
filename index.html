@@ -8,11 +8,6 @@
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-dark: #061326;
-      --accent-cyan: #22d3ee;
-      --accent-amber: #fbbf24;
-    }
     body {
       font-family: 'Inter', sans-serif;
       background:
@@ -21,8 +16,6 @@
         #f1f5f9;
       overflow-x: hidden;
     }
-
-    /* Animated 3D Hero / Header */
     .hero-3d {
       background: linear-gradient(125deg, #06152b 0%, #0d3b66 48%, #0f766e 100%);
       position: relative;
@@ -42,8 +35,6 @@
       0% { transform: translate3d(0, 0, 0) scale(1); }
       100% { transform: translate3d(24px, -16px, 20px) scale(1.12); }
     }
-
-    /* 3D Tilt Cards */
     .card-3d {
       transform-style: preserve-3d;
       transition: transform 0.22s ease, box-shadow 0.25s ease, border-color 0.25s ease;
@@ -52,8 +43,6 @@
     .card-3d:hover {
       box-shadow: 0 22px 45px -15px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(14, 165, 233, 0.25);
     }
-
-    /* Step badges 3D pop */
     .step-3d {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
     }
@@ -61,9 +50,7 @@
       transform: translateY(-5px) scale(1.02);
       box-shadow: 0 14px 24px -10px rgba(13, 59, 102, 0.28);
     }
-
     .drop-active { border-color: #0284c7 !important; background-color: #e0f2fe !important; transform: scale(1.01); }
-
     .pulse-cell {
       animation: cellGlow3d 1.8s ease-in-out infinite alternate;
     }
@@ -71,7 +58,6 @@
       from { background-color: #fef3c7; box-shadow: inset 0 0 0 1px #f59e0b; }
       to { background-color: #fde047; box-shadow: inset 0 0 0 2px #d97706; }
     }
-
     @keyframes tabEnter {
       from { opacity: 0; transform: translateY(12px) scale(0.99); }
       to { opacity: 1; transform: translateY(0) scale(1); }
@@ -81,13 +67,12 @@
 </head>
 <body class="text-slate-800 antialiased selection:bg-sky-200 selection:text-slate-950">
 
-  <!-- Top Navbar with 3D atmosphere & Language Switcher -->
+  <!-- Top Navbar -->
   <header class="hero-3d text-white shadow-xl sticky top-0 z-40 border-b border-white/15">
     <div class="hero-orb orb-1"></div>
     <div class="hero-orb orb-2"></div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand -->
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-400 to-orange-500 text-slate-950 flex items-center justify-center font-black text-lg shadow-lg ring-2 ring-white/40">
           FN
@@ -101,7 +86,6 @@
         </div>
       </div>
 
-      <!-- Main Tabs -->
       <nav class="flex bg-slate-950/40 backdrop-blur-md p-1 rounded-2xl border border-white/15 text-xs sm:text-sm font-bold">
         <button onclick="switchTab('submit')" id="tab-submit" class="px-3.5 py-2 rounded-xl bg-white text-slate-900 shadow-md transition flex items-center gap-1.5">
           <span id="tab-label-1"></span>
@@ -116,7 +100,6 @@
         </button>
       </nav>
 
-      <!-- Language Selector + Rahmat Points -->
       <div class="flex items-center gap-2.5 flex-wrap">
         <div class="flex bg-slate-950/45 p-1 rounded-xl border border-white/15 text-[11px] font-extrabold">
           <button onclick="setLang('uz_lat')" id="lang-uz_lat" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition">O‘z Lotin</button>
@@ -149,20 +132,34 @@
             </button>
           </div>
 
+          <!-- Action Buttons: Rasm joylash + Sayt ichida rasmga tushirish -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="document.getElementById('file-input').click()" id="btn-pick-photo"
+                    class="py-2.5 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+              <span>🖼️</span>
+              <span id="lbl-pick-photo"></span>
+            </button>
+            <button type="button" onclick="openCameraModal()" id="btn-take-photo"
+                    class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-xs transition">
+              <span>📷</span>
+              <span id="lbl-take-photo"></span>
+            </button>
+          </div>
+
           <div id="drop-zone"
                ondragover="handleDragOver(event)"
                ondragleave="handleDragLeave(event)"
                ondrop="handleDrop(event)"
                onclick="document.getElementById('file-input').click()"
                class="cursor-pointer rounded-2xl border-2 border-dashed border-sky-300 bg-gradient-to-br from-sky-50/70 to-teal-50/50 hover:border-sky-500 transition p-4 text-center">
-            <input type="file" id="file-input" accept="image/*" capture="environment" onchange="handleFile(event)" class="hidden" />
+            <input type="file" id="file-input" accept="image/*" onchange="handleFile(event)" class="hidden" />
             <div id="drop-empty">
-              <div class="text-3xl mb-1">📸</div>
+              <div class="text-3xl mb-1">🧾</div>
               <div id="drop-title" class="text-xs sm:text-sm font-extrabold text-slate-800"></div>
               <div id="drop-sub" class="text-[11px] text-slate-500 mt-0.5"></div>
             </div>
             <div id="drop-preview" class="hidden space-y-2">
-              <img id="preview-img" class="max-h-36 mx-auto rounded-xl border border-slate-200 object-contain bg-white shadow-xs" />
+              <img id="preview-img" class="max-h-40 mx-auto rounded-xl border border-slate-200 object-contain bg-white shadow-xs" />
               <div class="text-xs text-slate-600 flex items-center justify-center gap-3">
                 <span id="preview-name" class="font-semibold truncate max-w-[180px]"></span>
                 <button type="button" onclick="clearFile(event)" id="btn-clear-file" class="text-rose-600 font-bold hover:underline"></button>
@@ -258,6 +255,14 @@
                 <h3 id="out-category" class="text-lg sm:text-xl font-black text-slate-900 mt-0.5"></h3>
               </div>
               <span id="out-status-pill" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-slate-200 text-slate-800"></span>
+            </div>
+
+            <div id="result-photo-card" class="hidden bg-white p-3 rounded-2xl border border-slate-200 flex items-center gap-3.5">
+              <img id="result-photo-thumb" class="w-16 h-16 rounded-xl object-cover border border-slate-200 shrink-0" />
+              <div class="text-xs space-y-0.5">
+                <div id="lbl-attached-photo" class="font-extrabold text-slate-900"></div>
+                <div id="result-photo-caption" class="text-slate-600"></div>
+              </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
@@ -367,12 +372,46 @@
 
   </main>
 
+  <!-- ==================== CAMERA MODAL (SAYT ICHIDA RASMGA TUSHIRISH) ==================== -->
+  <div id="camera-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="cam-title" class="text-base font-black text-slate-900"></h3>
+        <button type="button" onclick="closeCameraModal()" class="text-slate-500 hover:text-slate-900 font-black text-lg px-2">✕</button>
+      </div>
+
+      <div class="relative rounded-2xl overflow-hidden bg-slate-950 aspect-video flex items-center justify-center">
+        <video id="cam-video" autoplay playsinline class="w-full h-full object-cover"></video>
+        <canvas id="cam-canvas" class="hidden"></canvas>
+      </div>
+
+      <div id="cam-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs font-semibold text-rose-800"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="switchCameraFacing()" id="btn-switch-cam"
+                class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeCameraModal()" id="btn-cancel-cam"
+                  class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50">
+          </button>
+          <button type="button" onclick="capturePhotoFromCamera()" id="btn-snap-cam"
+                  class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-md transition">
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     let currentLang = "uz_lat";
     let thanksPoints = 120;
     let ocrExtracted = "";
     let currentBase64 = null;
     let currentMime = "image/jpeg";
+    let currentPhotoUrl = null;
+    let cameraStream = null;
+    let facingMode = "environment";
 
     const I18N = {
       uz_lat: {
@@ -385,12 +424,16 @@
         ptsSuffix: " ball",
         formTitle: "Do‘kondagi holat haqida xabar bering",
         sampleBtn: "Namuna chek qo‘yish",
-        dropTitle: "Chek, narxnoma yoki mahsulot rasmini tashlang",
-        dropSub: "Telefon yoki kompyuterdan rasm tanlang",
+        pickPhoto: "Rasm joylash",
+        takePhoto: "Rasmga tushirish",
+        dropTitle: "Rasmni shu yerga tashlang yoki «Rasm joylash / Rasmga tushirish»ni bosing",
+        dropSub: "Chek, narxnoma yoki mahsulot rasmi",
         clearFile: "O‘chirish",
         ocrReading: "Rasmdagi yozuvlar o‘qilyapti...",
-        ocrDone: "Rasmdan o‘qilgan yozuv:",
-        ocrAttached: "Rasm biriktirildi",
+        ocrDone: "Rasmdan o‘qilgan so‘z/raqamlar:",
+        ocrAttached: "Rasm joylandi",
+        lblAttachedPhoto: "Joylangan rasm dalili",
+        photoCaption: (name) => `Fayl: ${name} — tekshiruvga ilova qilindi.`,
         lblRegion: "Viloyat / Shahar",
         lblCategory: "Mahsulot turi",
         lblStore: "Do‘kon nomi *",
@@ -448,7 +491,12 @@
         mwhMonth: "Sana / Oy", mwhReg: "Hudud", mwhTarget: "Do‘kon va mahsulot", mwhIssue: "Aniqlangan holat", mwhBase: "Oldingi reja oyi", mwhAi: "Jadvalga qo‘shilgan o‘zgarish", mwhSt: "Holat",
         stDone: "Tasdiqlandi • Qo‘shildi",
         aiAddedCell: (prod) => `DEKABR (Qo‘shimcha tekshiruv — ${prod})`,
-        aiAddedWork: (cat) => `«${cat}» bo‘limiga Dekabr tekshiruvi qo‘shildi`
+        aiAddedWork: (cat) => `«${cat}» bo‘limiga Dekabr tekshiruvi qo‘shildi`,
+        camTitle: "Sayt ichida rasmga tushirish",
+        switchCam: "🔄 Kamerani almashtirish",
+        cancelCam: "Bekor qilish",
+        snapCam: "📸 Rasmga olish",
+        camErr: "Kamerani ochib bo‘lmadi. Brauzer ruxsatini tekshiring yoki «Rasm joylash» tugmasidan foydalaning."
       },
       uz_cyr: {
         badgeVmq: "ВМҚ-59 • Ақлли Текширув Жадвали",
@@ -460,12 +508,16 @@
         ptsSuffix: " балл",
         formTitle: "Дўкондаги ҳолат ҳақида хабар беринг",
         sampleBtn: "Намуна чек қўйиш",
-        dropTitle: "Чек, нархнома ёки маҳсулот расмини ташланг",
-        dropSub: "Телефон ёки компьютердан расм танланг",
+        pickPhoto: "Расм жойлаш",
+        takePhoto: "Расмга тушириш",
+        dropTitle: "Расмни шу ерга ташланг ёки «Расм жойлаш / Расмга тушириш»ни босинг",
+        dropSub: "Чек, нархнома ёки маҳсулот расми",
         clearFile: "Ўчириш",
         ocrReading: "Расмдаги ёзувлар ўқиляпти...",
-        ocrDone: "Расмдан ўқилган ёзув:",
-        ocrAttached: "Расм бириктирилди",
+        ocrDone: "Расмдан ўқилган сўз/рақамлар:",
+        ocrAttached: "Расм жойланди",
+        lblAttachedPhoto: "Жойланган расм далили",
+        photoCaption: (name) => `Файл: ${name} — текширувга илова қилинди.`,
         lblRegion: "Вилоят / Шаҳар",
         lblCategory: "Маҳсулот тури",
         lblStore: "Дўкон номи *",
@@ -523,7 +575,12 @@
         mwhMonth: "Сана / Ой", mwhReg: "Ҳудуд", mwhTarget: "Дўкон ва маҳсулот", mwhIssue: "Аниқланган ҳолат", mwhBase: "Олдинги режа ойи", mwhAi: "Жадвалга қўшилган ўзгариш", mwhSt: "Ҳолат",
         stDone: "Тасдиқланди • Қўшилди",
         aiAddedCell: (prod) => `ДЕКАБРЬ (Қўшимча текширув — ${prod})`,
-        aiAddedWork: (cat) => `«${cat}» бўлимига Декабрь текшируви қўшилди`
+        aiAddedWork: (cat) => `«${cat}» бўлимига Декабрь текшируви қўшилди`,
+        camTitle: "Сайт ичида расмга тушириш",
+        switchCam: "🔄 Камерани алмаштириш",
+        cancelCam: "Бекор қилиш",
+        snapCam: "📸 Расмга олиш",
+        camErr: "Камерани очиб бўлмади. Браузер рухсатини текширинг ёки «Расм жойлаш» тугмасидан фойдаланинг."
       },
       ru: {
         badgeVmq: "ПКМ-59 • Умный График Проверок",
@@ -535,12 +592,16 @@
         ptsSuffix: " бал.",
         formTitle: "Сообщите о нарушении в магазине",
         sampleBtn: "Загрузить пример чека",
-        dropTitle: "Загрузите фото чека, ценника или товара",
-        dropSub: "Выберите фото с телефона или компьютера",
+        pickPhoto: "Загрузить фото",
+        takePhoto: "Сфотографировать",
+        dropTitle: "Перетащите фото сюда или нажмите «Загрузить фото / Сфотографировать»",
+        dropSub: "Фото чека, ценника или товара",
         clearFile: "Удалить",
         ocrReading: "Читаем текст с фото...",
-        ocrDone: "Распознанный текст с фото:",
-        ocrAttached: "Фото прикреплено",
+        ocrDone: "Распознанные слова/цифры с фото:",
+        ocrAttached: "Фото добавлено",
+        lblAttachedPhoto: "Приложенное фото",
+        photoCaption: (name) => `Файл: ${name} — прикреплён к обращению.`,
         lblRegion: "Регион / Город",
         lblCategory: "Вид товара",
         lblStore: "Название магазина *",
@@ -598,7 +659,12 @@
         mwhMonth: "Дата / Месяц", mwhReg: "Регион", mwhTarget: "Магазин и товар", mwhIssue: "Выявленный случай", mwhBase: "Базовый месяц", mwhAi: "Изменение в графике", mwhSt: "Статус",
         stDone: "Подтверждено • Добавлено",
         aiAddedCell: (prod) => `ДЕКАБРЬ (Доп. проверка — ${prod})`,
-        aiAddedWork: (cat) => `Добавлена проверка в декабре по разделу «${cat}»`
+        aiAddedWork: (cat) => `Добавлена проверка в декабре по разделу «${cat}»`,
+        camTitle: "Съёмка фото на сайте",
+        switchCam: "🔄 Сменить камеру",
+        cancelCam: "Отмена",
+        snapCam: "📸 Сделать фото",
+        camErr: "Не удалось открыть камеру. Проверьте разрешение браузера или используйте «Загрузить фото»."
       }
     };
 
@@ -692,15 +758,22 @@
       return store || product || "";
     }
 
+    function cleanOcrText(raw) {
+      if (!raw) return "";
+      return raw
+        .split(/\r?\n/)
+        .map(line => line.replace(/[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ0-9.,:%\-–—\s]/g, " ").replace(/\s+/g, " ").trim())
+        .filter(line => line.replace(/[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ0-9]/g, "").length >= 3)
+        .join("\n");
+    }
+
     function setLang(lang) {
       currentLang = lang;
       ['uz_lat', 'uz_cyr', 'ru'].forEach(l => {
         const btn = document.getElementById('lang-' + l);
-        if (l === lang) {
-          btn.className = "px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition";
-        } else {
-          btn.className = "px-2.5 py-1 rounded-lg text-white/85 hover:text-white transition";
-        }
+        btn.className = l === lang
+          ? "px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition"
+          : "px-2.5 py-1 rounded-lg text-white/85 hover:text-white transition";
       });
       applyStaticTranslations();
       analyzeCurrentInput();
@@ -717,9 +790,12 @@
       document.getElementById('rahmat-label').textContent = d.rahmat;
       document.getElementById('form-title').textContent = d.formTitle;
       document.getElementById('btn-sample').textContent = d.sampleBtn;
+      document.getElementById('lbl-pick-photo').textContent = d.pickPhoto;
+      document.getElementById('lbl-take-photo').textContent = d.takePhoto;
       document.getElementById('drop-title').textContent = d.dropTitle;
       document.getElementById('drop-sub').textContent = d.dropSub;
       document.getElementById('btn-clear-file').textContent = d.clearFile;
+      document.getElementById('lbl-attached-photo').textContent = d.lblAttachedPhoto;
 
       document.getElementById('lbl-region').textContent = d.lblRegion;
       document.getElementById('lbl-category').textContent = d.lblCategory;
@@ -764,7 +840,11 @@
       document.getElementById('mw-sub').textContent = d.mwSub;
       document.getElementById('mw-badge').textContent = d.mwBadge;
 
-      // Populate selects preserving selection
+      document.getElementById('cam-title').textContent = d.camTitle;
+      document.getElementById('btn-switch-cam').textContent = d.switchCam;
+      document.getElementById('btn-cancel-cam').textContent = d.cancelCam;
+      document.getElementById('btn-snap-cam').textContent = d.snapCam;
+
       const regSel = document.getElementById('f-region');
       const prevReg = regSel.value || "Buxoro viloyati";
       regSel.innerHTML = REGIONS.map(r => `<option value="${r.key}">${r[currentLang]}</option>`).join('');
@@ -794,7 +874,6 @@
       `;
       monthSel.value = prevMonth;
 
-      // Table headers
       document.getElementById('reja-thead-row').innerHTML = `
         <th class="p-2.5 border border-rose-800/60 sticky left-0 bg-rose-900 z-10">${d.colNo}</th>
         <th class="p-2.5 border border-rose-800/60 min-w-[175px] sticky left-8 bg-rose-900 z-10">${d.colRegion}</th>
@@ -840,6 +919,80 @@
       renderAll();
     }
 
+    /* ==================== CAMERA FUNCTIONS ==================== */
+    async function openCameraModal() {
+      const modal = document.getElementById('camera-modal');
+      const errEl = document.getElementById('cam-error');
+      errEl.classList.add('hidden');
+      modal.classList.remove('hidden');
+      await startCameraStream();
+    }
+
+    async function startCameraStream() {
+      const errEl = document.getElementById('cam-error');
+      errEl.classList.add('hidden');
+      stopCameraStream();
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        errEl.textContent = t().camErr;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: facingMode } },
+          audio: false
+        });
+        document.getElementById('cam-video').srcObject = cameraStream;
+      } catch (e) {
+        try {
+          cameraStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          document.getElementById('cam-video').srcObject = cameraStream;
+        } catch (e2) {
+          errEl.textContent = t().camErr;
+          errEl.classList.remove('hidden');
+        }
+      }
+    }
+
+    async function switchCameraFacing() {
+      facingMode = facingMode === "environment" ? "user" : "environment";
+      await startCameraStream();
+    }
+
+    function stopCameraStream() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(tr => tr.stop());
+        cameraStream = null;
+      }
+    }
+
+    function closeCameraModal() {
+      stopCameraStream();
+      document.getElementById('camera-modal').classList.add('hidden');
+    }
+
+    function capturePhotoFromCamera() {
+      const video = document.getElementById('cam-video');
+      const canvas = document.getElementById('cam-canvas');
+      if (!video.videoWidth || !video.videoHeight) return;
+
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      canvas.toBlob(blob => {
+        if (!blob) return;
+        const fname = `kamera_${Date.now()}.jpg`;
+        const file = new File([blob], fname, { type: "image/jpeg" });
+        closeCameraModal();
+        processFile(file);
+      }, "image/jpeg", 0.92);
+    }
+
+    /* ==================== FILE & OCR ==================== */
     function handleDragOver(e) { e.preventDefault(); document.getElementById('drop-zone').classList.add('drop-active'); }
     function handleDragLeave(e) { e.preventDefault(); document.getElementById('drop-zone').classList.remove('drop-active'); }
     function handleDrop(e) {
@@ -851,13 +1004,15 @@
       if (e.target.files && e.target.files[0]) processFile(e.target.files[0]);
     }
     function clearFile(e) {
-      e.stopPropagation();
+      if (e) e.stopPropagation();
       ocrExtracted = "";
       currentBase64 = null;
+      currentPhotoUrl = null;
       document.getElementById('file-input').value = "";
       document.getElementById('drop-preview').classList.add('hidden');
       document.getElementById('drop-empty').classList.remove('hidden');
       document.getElementById('ocr-box').classList.add('hidden');
+      document.getElementById('result-photo-card').classList.add('hidden');
       analyzeCurrentInput();
     }
 
@@ -874,10 +1029,16 @@
       const d = t();
       currentMime = file.type || "image/jpeg";
       currentBase64 = await fileToBase64(file);
+      currentPhotoUrl = URL.createObjectURL(file);
+
       document.getElementById('drop-empty').classList.add('hidden');
       document.getElementById('drop-preview').classList.remove('hidden');
       document.getElementById('preview-name').textContent = file.name;
-      document.getElementById('preview-img').src = URL.createObjectURL(file);
+      document.getElementById('preview-img').src = currentPhotoUrl;
+
+      document.getElementById('result-photo-card').classList.remove('hidden');
+      document.getElementById('result-photo-thumb').src = currentPhotoUrl;
+      document.getElementById('result-photo-caption').textContent = d.photoCaption(file.name);
 
       const box = document.getElementById('ocr-box');
       const label = document.getElementById('ocr-label');
@@ -904,7 +1065,7 @@
           });
           const { data: { text } } = await worker.recognize(file);
           await worker.terminate();
-          ocrExtracted = text.trim();
+          ocrExtracted = cleanOcrText(text);
           label.textContent = d.ocrDone;
           pct.textContent = "100%";
           bar.style.width = "100%";
@@ -1026,12 +1187,13 @@
             scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
           };
         } else {
+          const cleanReason = desc || ocrExtracted || formatTarget(store, product) || d.ocrAttached;
           currentAnalysis = {
             region, colKey, colTitle, regTitle, baseMonth,
             issueType: "general",
             category: currentLang === 'ru' ? "Обращение покупателя" : currentLang === 'uz_cyr' ? "Харидор хабари" : "Xaridor xabari",
             pill: currentLang === 'ru' ? "Готово к проверке" : currentLang === 'uz_cyr' ? "Текширувга тайёр" : "Tekshiruvga tayyor",
-            reason: desc || ocrExtracted || formatTarget(store, product),
+            reason: cleanReason,
             explanation: d.waitingFair,
             advice: d.waitingAdvice,
             scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
