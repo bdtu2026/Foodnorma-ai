@@ -67,7 +67,7 @@
 </head>
 <body class="text-slate-800 antialiased selection:bg-sky-200 selection:text-slate-950">
 
-  <!-- Top Navbar -->
+  <!-- Yuqori panel -->
   <header class="hero-3d text-white shadow-xl sticky top-0 z-40 border-b border-white/15">
     <div class="hero-orb orb-1"></div>
     <div class="hero-orb orb-2"></div>
@@ -102,8 +102,8 @@
 
       <div class="flex items-center gap-2.5 flex-wrap">
         <div class="flex bg-slate-950/45 p-1 rounded-xl border border-white/15 text-[11px] font-extrabold">
-          <button onclick="setLang('uz_lat')" id="lang-uz_lat" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition">O‘z Lotin</button>
-          <button onclick="setLang('uz_cyr')" id="lang-uz_cyr" class="px-2.5 py-1 rounded-lg text-white/85 hover:text-white transition">Ўз Кирилл</button>
+          <button onclick="setLang('uz_lat')" id="lang-uz_lat" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition">O‘zbekcha</button>
+          <button onclick="setLang('uz_cyr')" id="lang-uz_cyr" class="px-2.5 py-1 rounded-lg text-white/85 hover:text-white transition">Ўзбекча</button>
           <button onclick="setLang('ru')" id="lang-ru" class="px-2.5 py-1 rounded-lg text-white/85 hover:text-white transition">Русский</button>
         </div>
 
@@ -120,10 +120,10 @@
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
 
-    <!-- ==================== TAB 1: CONSUMER SUBMISSION & AI ANALYSIS ==================== -->
+    <!-- ==================== 1-BO‘LIM: SHIKOYAT VA TAHLIL ==================== -->
     <section id="view-submit" class="grid grid-cols-1 lg:grid-cols-12 gap-6 tab-anim">
 
-      <!-- Left: Consumer Form -->
+      <!-- Chap: Xabar yuborish formasi -->
       <div class="lg:col-span-5 space-y-5">
         <div class="card-3d bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200/90 space-y-4">
           <div class="flex items-center justify-between gap-2">
@@ -132,7 +132,7 @@
             </button>
           </div>
 
-          <!-- Action Buttons: Rasm joylash + Sayt ichida rasmga tushirish -->
+          <!-- Rasm joylash + Sayt ichida rasmga tushirish -->
           <div class="grid grid-cols-2 gap-2.5">
             <button type="button" onclick="document.getElementById('file-input').click()" id="btn-pick-photo"
                     class="py-2.5 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
@@ -144,6 +144,16 @@
               <span>📷</span>
               <span id="lbl-take-photo"></span>
             </button>
+          </div>
+
+          <!-- Tezkor holat tugmalari -->
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="applyQuickTag('price')" id="tag-price"
+                    class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-900 transition"></button>
+            <button type="button" onclick="applyQuickTag('expiry')" id="tag-expiry"
+                    class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-950 transition"></button>
+            <button type="button" onclick="applyQuickTag('marking')" id="tag-marking"
+                    class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-950 transition"></button>
           </div>
 
           <div id="drop-zone"
@@ -220,11 +230,10 @@
         </div>
       </div>
 
-      <!-- Right: AI Analysis + Direct Connection to VMQ-59 Schedule -->
+      <!-- O‘ng: Tahlil va VMQ-59 jadvalga ta’sir -->
       <div class="lg:col-span-7 space-y-5">
         <div class="card-3d bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200/90 space-y-5">
 
-          <!-- Pipeline Stepper -->
           <div>
             <div id="pipeline-title" class="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-2.5"></div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center text-[11px] sm:text-xs font-bold">
@@ -247,7 +256,6 @@
             </div>
           </div>
 
-          <!-- XAI Result -->
           <div class="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-sky-50/40 p-4 sm:p-5 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
               <div>
@@ -287,7 +295,6 @@
             </div>
           </div>
 
-          <!-- Letter Draft -->
           <div class="space-y-2">
             <label id="lbl-letter" class="text-xs font-extrabold text-slate-700 uppercase block"></label>
             <textarea id="out-letter" rows="3" class="w-full text-xs sm:text-sm rounded-2xl border border-slate-300 bg-slate-50 p-3.5 text-slate-800"></textarea>
@@ -296,7 +303,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: EXPERTS REVIEW QUEUE ==================== -->
+    <!-- ==================== 2-BO‘LIM: TEKSHIRUVCHILAR ==================== -->
     <section id="view-experts" class="hidden space-y-5 tab-anim">
       <div class="card-3d bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200/90">
         <h2 id="exp-title" class="text-lg sm:text-xl font-black text-slate-900 mb-1"></h2>
@@ -305,7 +312,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: VMQ-59 REJA JADVALI & MONTHLY PRACTICAL WORK ==================== -->
+    <!-- ==================== 3-BO‘LIM: REJA JADVALI VA OYLIK ISHLAR ==================== -->
     <section id="view-reja" class="hidden space-y-6 tab-anim">
 
       <div class="card-3d bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200/90 space-y-4">
@@ -372,7 +379,7 @@
 
   </main>
 
-  <!-- ==================== CAMERA MODAL (SAYT ICHIDA RASMGA TUSHIRISH) ==================== -->
+  <!-- ==================== KAMERA OYNASI ==================== -->
   <div id="camera-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-5 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between">
@@ -417,20 +424,23 @@
       uz_lat: {
         badgeVmq: "VMQ-59 • Aqlli Tekshiruv Jadvali",
         tagline: "Do‘kondagi holatni yuboring — tizim tekshiradi va kerak bo‘lsa rejaga qo‘shadi",
-        tab1: "1. Shikoyat & Tahlil",
+        tab1: "1. Shikoyat va Tahlil",
         tab2: "2. Tekshiruvchilar",
-        tab3: "3. Reja Jadvali & Oylik Ishlar",
+        tab3: "3. Reja Jadvali va Oylik Ishlar",
         rahmat: "Yordam ballari",
         ptsSuffix: " ball",
         formTitle: "Do‘kondagi holat haqida xabar bering",
         sampleBtn: "Namuna chek qo‘yish",
         pickPhoto: "Rasm joylash",
         takePhoto: "Rasmga tushirish",
+        tagPrice: "Narx farqi",
+        tagExpiry: "Muddat shubhali",
+        tagMarking: "Belgi / markirovka",
         dropTitle: "Rasmni shu yerga tashlang yoki «Rasm joylash / Rasmga tushirish»ni bosing",
         dropSub: "Chek, narxnoma yoki mahsulot rasmi",
         clearFile: "O‘chirish",
         ocrReading: "Rasmdagi yozuvlar o‘qilyapti...",
-        ocrDone: "Rasmdan o‘qilgan so‘z/raqamlar:",
+        ocrDone: "Rasmdan o‘qilgan so‘z va raqamlar:",
         ocrAttached: "Rasm joylandi",
         lblAttachedPhoto: "Joylangan rasm dalili",
         photoCaption: (name) => `Fayl: ${name} — tekshiruvga ilova qilindi.`,
@@ -501,20 +511,23 @@
       uz_cyr: {
         badgeVmq: "ВМҚ-59 • Ақлли Текширув Жадвали",
         tagline: "Дўкондаги ҳолатни юборинг — тизим текширади ва керак бўлса режага қўшади",
-        tab1: "1. Шикоят & Таҳлил",
+        tab1: "1. Шикоят ва Таҳлил",
         tab2: "2. Текширувчилар",
-        tab3: "3. Режа Жадвали & Ойлик Ишлар",
+        tab3: "3. Режа Жадвали ва Ойлик Ишлар",
         rahmat: "Ёрдам баллари",
         ptsSuffix: " балл",
         formTitle: "Дўкондаги ҳолат ҳақида хабар беринг",
         sampleBtn: "Намуна чек қўйиш",
         pickPhoto: "Расм жойлаш",
         takePhoto: "Расмга тушириш",
+        tagPrice: "Нарх фарқи",
+        tagExpiry: "Муддат шубҳали",
+        tagMarking: "Белги / маркировка",
         dropTitle: "Расмни шу ерга ташланг ёки «Расм жойлаш / Расмга тушириш»ни босинг",
         dropSub: "Чек, нархнома ёки маҳсулот расми",
         clearFile: "Ўчириш",
         ocrReading: "Расмдаги ёзувлар ўқиляпти...",
-        ocrDone: "Расмдан ўқилган сўз/рақамлар:",
+        ocrDone: "Расмдан ўқилган сўз ва рақамлар:",
         ocrAttached: "Расм жойланди",
         lblAttachedPhoto: "Жойланган расм далили",
         photoCaption: (name) => `Файл: ${name} — текширувга илова қилинди.`,
@@ -594,11 +607,14 @@
         sampleBtn: "Загрузить пример чека",
         pickPhoto: "Загрузить фото",
         takePhoto: "Сфотографировать",
+        tagPrice: "Разница цены",
+        tagExpiry: "Срок годности",
+        tagMarking: "Маркировка",
         dropTitle: "Перетащите фото сюда или нажмите «Загрузить фото / Сфотографировать»",
         dropSub: "Фото чека, ценника или товара",
         clearFile: "Удалить",
         ocrReading: "Читаем текст с фото...",
-        ocrDone: "Распознанные слова/цифры с фото:",
+        ocrDone: "Распознанные слова и цифры с фото:",
         ocrAttached: "Фото добавлено",
         lblAttachedPhoto: "Приложенное фото",
         photoCaption: (name) => `Файл: ${name} — прикреплён к обращению.`,
@@ -674,7 +690,7 @@
       { key: "Toshkent shahar", uz_lat: "Toshkent shahar", uz_cyr: "Тошкент шаҳар", ru: "г. Ташкент" },
       { key: "Samarqand viloyati", uz_lat: "Samarqand viloyati", uz_cyr: "Самарқанд вилояти", ru: "Самаркандская область" },
       { key: "Andijon viloyati", uz_lat: "Andijon viloyati", uz_cyr: "Андижон вилояти", ru: "Андижанская область" },
-      { key: "Farg'ona viloyati", uz_lat: "Farg'ona viloyati", uz_cyr: "Фарғона вилояти", ru: "Ферганская область" },
+      { key: "Farg'ona viloyati", uz_lat: "Farg‘ona viloyati", uz_cyr: "Фарғона вилояти", ru: "Ферганская область" },
       { key: "Namangan viloyati", uz_lat: "Namangan viloyati", uz_cyr: "Наманган вилояти", ru: "Наманганская область" },
       { key: "Qashqadaryo viloyati", uz_lat: "Qashqadaryo viloyati", uz_cyr: "Қашқадарё вилояти", ru: "Кашкадарьинская область" },
       { key: "Xorazm viloyati", uz_lat: "Xorazm viloyati", uz_cyr: "Хоразм вилояти", ru: "Хорезмская область" },
@@ -682,7 +698,7 @@
       { key: "Jizzax viloyati", uz_lat: "Jizzax viloyati", uz_cyr: "Жиззах вилояти", ru: "Джизакская область" },
       { key: "Sirdaryo viloyati", uz_lat: "Sirdaryo viloyati", uz_cyr: "Сирдарё вилояти", ru: "Сирдарьинская область" },
       { key: "Toshkent viloyati", uz_lat: "Toshkent viloyati", uz_cyr: "Тошкент вилояти", ru: "Ташкентская область" },
-      { key: "Qoraqalpog'iston Respublikasi", uz_lat: "Qoraqalpog'iston Resp.", uz_cyr: "Қорақалпоғистон Респ.", ru: "Республика Каракалпакстан" }
+      { key: "Qoraqalpog'iston Respublikasi", uz_lat: "Qoraqalpog‘iston Resp.", uz_cyr: "Қорақалпоғистон Респ.", ru: "Республика Каракалпакстан" }
     ];
 
     const CATEGORIES = {
@@ -724,7 +740,7 @@
         store: "Sharq Oziq-ovqat",
         product: "Qadoqlangan kefir 1L",
         issueType: "expiry",
-        letter: "Raqobat qo‘mitasiga: 'Sharq Oziq-ovqat' (Buxoro) do‘konidagi 'Qadoqlangan kefir 1L' yaroqlilik muddati bo‘yicha tekshiruv taklifi."
+        letter: "Raqobat qo‘mitasiga: «Sharq Oziq-ovqat» (Buxoro) do‘konidagi «Qadoqlangan kefir 1L» yaroqlilik muddati bo‘yicha tekshiruv taklifi."
       },
       {
         id: "FN-102",
@@ -733,7 +749,7 @@
         store: "Baraka Savdo",
         product: "Energetik ichimlik 0.5L",
         issueType: "marking",
-        letter: "Raqobat qo‘mitasiga: 'Baraka Savdo' (Samarqand) do‘konidagi 'Energetik ichimlik 0.5L' belgisi bo‘yicha tekshiruv taklifi."
+        letter: "Raqobat qo‘mitasiga: «Baraka Savdo» (Samarqand) do‘konidagi «Energetik ichimlik 0.5L» belgisi bo‘yicha tekshiruv taklifi."
       }
     ];
 
@@ -762,9 +778,33 @@
       if (!raw) return "";
       return raw
         .split(/\r?\n/)
-        .map(line => line.replace(/[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ0-9.,:%\-–—\s]/g, " ").replace(/\s+/g, " ").trim())
+        .map(line => line.replace(/[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ0-9.,:%\-–—’‘\s]/g, " ").replace(/\s+/g, " ").trim())
         .filter(line => line.replace(/[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ0-9]/g, "").length >= 3)
         .join("\n");
+    }
+
+    function applyQuickTag(type) {
+      const descEl = document.getElementById('f-desc');
+      if (type === 'price') {
+        descEl.value = currentLang === 'ru'
+          ? "Цена на ценнике и в чеке отличается."
+          : currentLang === 'uz_cyr'
+          ? "Пештахта ва чек нархида фарқ бор."
+          : "Peshtaxta va chek narxida farq bor.";
+      } else if (type === 'expiry') {
+        descEl.value = currentLang === 'ru'
+          ? "Сомнительный срок годности на упаковке."
+          : currentLang === 'uz_cyr'
+          ? "Қадоқдаги яроқлилик муддати шубҳали."
+          : "Qadoqdagi yaroqlilik muddati shubhali.";
+      } else if (type === 'marking') {
+        descEl.value = currentLang === 'ru'
+          ? "Проблема с маркировкой товара."
+          : currentLang === 'uz_cyr'
+          ? "Маҳсулот маркировкасида номувофиқлик бор."
+          : "Mahsulot markirovkasida nomuvofiqlik bor.";
+      }
+      analyzeCurrentInput();
     }
 
     function setLang(lang) {
@@ -792,6 +832,9 @@
       document.getElementById('btn-sample').textContent = d.sampleBtn;
       document.getElementById('lbl-pick-photo').textContent = d.pickPhoto;
       document.getElementById('lbl-take-photo').textContent = d.takePhoto;
+      document.getElementById('tag-price').textContent = d.tagPrice;
+      document.getElementById('tag-expiry').textContent = d.tagExpiry;
+      document.getElementById('tag-marking').textContent = d.tagMarking;
       document.getElementById('drop-title').textContent = d.dropTitle;
       document.getElementById('drop-sub').textContent = d.dropSub;
       document.getElementById('btn-clear-file').textContent = d.clearFile;
@@ -919,7 +962,7 @@
       renderAll();
     }
 
-    /* ==================== CAMERA FUNCTIONS ==================== */
+    /* ==================== KAMERA ==================== */
     async function openCameraModal() {
       const modal = document.getElementById('camera-modal');
       const errEl = document.getElementById('cam-error');
@@ -992,7 +1035,7 @@
       }, "image/jpeg", 0.92);
     }
 
-    /* ==================== FILE & OCR ==================== */
+    /* ==================== FAYL VA MATN O‘QISH ==================== */
     function handleDragOver(e) { e.preventDefault(); document.getElementById('drop-zone').classList.add('drop-active'); }
     function handleDragLeave(e) { e.preventDefault(); document.getElementById('drop-zone').classList.remove('drop-active'); }
     function handleDrop(e) {
@@ -1150,7 +1193,7 @@
             advice: currentLang === 'ru' ? "Проверьте дату на упаковке и отправьте обращение." : currentLang === 'uz_cyr' ? "Қадоқдаги санани яхшилаб кўриб, хабарни юборинг." : "Qadoqdagi sanani yaxshilab ko‘rib, xabarni yuboring.",
             scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
           };
-        } else if (lower.includes("markirovka") || lower.includes("yorliq") || lower.includes("маркиров")) {
+        } else if (lower.includes("markirovka") || lower.includes("yorliq") || lower.includes("belgi") || lower.includes("маркиров")) {
           currentAnalysis = {
             region, colKey, colTitle, regTitle, baseMonth,
             issueType: "marking",
@@ -1164,11 +1207,12 @@
         } else if (shelf !== null && receipt !== null && !isNaN(shelf) && !isNaN(receipt)) {
           const diff = receipt - shelf;
           const absDiff = Math.abs(diff).toLocaleString('ru-RU');
+          const sumWord = currentLang === 'ru' ? 'сум' : currentLang === 'uz_cyr' ? 'сўм' : 'so‘m';
           currentAnalysis = {
             region, colKey, colTitle, regTitle, baseMonth,
             issueType: "price",
             category: currentLang === 'ru' ? "Разница цены на ценнике и в чеке" : currentLang === 'uz_cyr' ? "Пештахта ва чек нархида фарқ" : "Peshtaxta va chek narxida farq",
-            pill: `${diff >= 0 ? "+" : "-"}${absDiff} ${currentLang === 'ru' ? 'сум' : currentLang === 'uz_cyr' ? 'сўм' : 'so‘m'}`,
+            pill: `${diff >= 0 ? "+" : "-"}${absDiff} ${sumWord}`,
             reason: currentLang === 'ru'
               ? `На ценнике ${shelf.toLocaleString('ru-RU')} сум, а в чеке ${receipt.toLocaleString('ru-RU')} сум (разница ${absDiff} сум).`
               : currentLang === 'uz_cyr'
