@@ -3,400 +3,468 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FoodNorma AI — VMQ-59 Dinamik Reja-Jadval</title>
+  <title>FoodNorma AI — Xaridor, Ekspert stoli va Qömita uçun</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(14, 165, 233, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 15%, rgba(20, 184, 166, 0.14), transparent 38%),
-        #f1f5f9;
+      background-color: #f4f6f5;
       overflow-x: hidden;
+      transition: filter 0.22s ease;
     }
-    .hero-3d {
-      background: linear-gradient(125deg, #06152b 0%, #0d3b66 48%, #0f766e 100%);
-      position: relative;
-      overflow: hidden;
+    body.a11y-grayscale {
+      filter: grayscale(100%);
     }
-    .hero-orb {
-      position: absolute;
-      border-radius: 9999px;
-      filter: blur(28px);
-      opacity: 0.35;
-      pointer-events: none;
-      animation: floatOrb 8s ease-in-out infinite alternate;
+    body.a11y-high-contrast {
+      filter: contrast(1.45) saturate(1.18);
     }
-    .orb-1 { width: 220px; height: 220px; background: #38bdf8; top: -60px; left: 10%; }
-    .orb-2 { width: 260px; height: 260px; background: #fbbf24; bottom: -90px; right: 12%; animation-delay: 2s; }
-    @keyframes floatOrb {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(24px, -16px, 20px) scale(1.12); }
+    body.a11y-negative-contrast {
+      filter: invert(1) hue-rotate(180deg);
     }
-    .card-3d {
-      transform-style: preserve-3d;
-      transition: transform 0.22s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-      will-change: transform;
+    body.a11y-negative-contrast img,
+    body.a11y-negative-contrast video {
+      filter: invert(1) hue-rotate(180deg);
     }
-    .card-3d:hover {
-      box-shadow: 0 22px 45px -15px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(14, 165, 233, 0.25);
+    #a11y-root {
+      transform-origin: top center;
+      transition: transform 0.2s ease, width 0.2s ease;
     }
-    .step-3d {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    .hero-forest {
+      background: linear-gradient(135deg, #0b462b 0%, #115838 60%, #176a45 100%);
     }
-    .step-3d:hover {
-      transform: translateY(-5px) scale(1.02);
-      box-shadow: 0 14px 24px -10px rgba(13, 59, 102, 0.28);
+    .card-surface {
+      background: #ffffff;
+      border: 1px solid #e2e8e4;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
-    .drop-active { border-color: #0284c7 !important; background-color: #e0f2fe !important; transform: scale(1.01); }
-    .pulse-cell {
-      animation: cellGlow3d 1.8s ease-in-out infinite alternate;
+    @keyframes tabFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    @keyframes cellGlow3d {
-      from { background-color: #fef3c7; box-shadow: inset 0 0 0 1px #f59e0b; }
-      to { background-color: #fde047; box-shadow: inset 0 0 0 2px #d97706; }
-    }
-    @keyframes tabEnter {
-      from { opacity: 0; transform: translateY(12px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .tab-anim { animation: tabEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tab-anim { animation: tabFade 0.24s ease-out; }
   </style>
 </head>
-<body class="text-slate-800 antialiased selection:bg-sky-200 selection:text-slate-950">
+<body class="text-slate-800 antialiased selection:bg-emerald-200 selection:text-slate-950">
 
-  <!-- Top Navbar -->
-  <header class="hero-3d text-white shadow-xl sticky top-0 z-40 border-b border-white/15">
-    <div class="hero-orb orb-1"></div>
-    <div class="hero-orb orb-2"></div>
+  <!-- ==================== MAXSUS İMKONİYATLAR TUGMASI VA MENYUSI ==================== -->
+  <div id="a11y-widget" class="fixed left-4 bottom-5 z-50 select-none">
+    <button type="button" onclick="toggleA11yMenu()" id="a11y-toggle-btn"
+            aria-label="Mahsus imkoniyatlar"
+            class="w-12 h-12 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white shadow-xl border border-indigo-400/40 flex items-center justify-center transition active:scale-95">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <circle cx="12" cy="4.5" r="2" />
+        <path d="M19 9h-5.5l-1.2 4.5L15 20h-2.2l-1.8-5.2L9.2 20H7l2.7-11H5V7h14v2z" />
+      </svg>
+    </button>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-400 to-orange-500 text-slate-950 flex items-center justify-center font-black text-lg shadow-lg ring-2 ring-white/40">
-          FN
-        </div>
+    <div id="a11y-panel"
+         class="hidden mt-2.5 w-64 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden text-slate-800">
+      <div class="px-4 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
         <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="font-black text-lg sm:text-xl tracking-tight">FoodNorma <span class="text-amber-300">AI</span></h1>
-            <span id="badge-vmq" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 backdrop-blur-xs"></span>
-          </div>
-          <p id="sub-tagline" class="text-xs text-sky-100/95"></p>
+          <div id="a11y-heading" class="text-sm font-black text-slate-900 leading-snug">Mahsus imkoniyatlar</div>
+          <div id="a11y-zoom-readout" class="text-[11px] font-bold text-indigo-700 mt-0.5">100%</div>
         </div>
+        <button type="button" onclick="toggleA11yMenu()" class="text-slate-400 hover:text-slate-800 font-bold text-sm px-1.5">✕</button>
       </div>
 
-      <nav class="flex bg-slate-950/40 backdrop-blur-md p-1 rounded-2xl border border-white/15 text-xs sm:text-sm font-bold">
-        <button onclick="switchTab('submit')" id="tab-submit" class="px-3.5 py-2 rounded-xl bg-white text-slate-900 shadow-md transition flex items-center gap-1.5">
-          <span id="tab-label-1"></span>
+      <div class="p-2 space-y-1 text-xs font-bold">
+        <button type="button" onclick="a11yZoomIn()"
+                class="w-full px-3 py-2.5 rounded-xl hover:bg-indigo-50 text-slate-800 flex items-center gap-3 transition text-left">
+          <span class="w-5 text-center text-sm font-black text-slate-700">🔍+</span>
+          <span id="a11y-lbl-zoom-in">Kattalaçtiriç</span>
         </button>
-        <button onclick="switchTab('experts')" id="tab-experts" class="px-3.5 py-2 rounded-xl text-white/90 hover:text-white transition flex items-center gap-1.5">
-          <span id="tab-label-2"></span>
-          <span id="pending-badge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-amber-400 text-slate-950 font-black">2</span>
-        </button>
-        <button onclick="switchTab('reja')" id="tab-reja" class="px-3.5 py-2 rounded-xl text-white/90 hover:text-white transition flex items-center gap-1.5">
-          <span id="tab-label-3"></span>
-          <span id="ai-updates-badge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-emerald-400 text-slate-950 font-black">0</span>
-        </button>
-      </nav>
 
-      <div class="flex items-center gap-2.5 flex-wrap">
-        <div class="flex bg-slate-950/45 p-1 rounded-xl border border-white/15 text-[11px] font-extrabold">
-          <button onclick="setLang('uz_lat')" id="lang-uz_lat" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition">O‘z Lotin</button>
-          <button onclick="setLang('uz_cyr')" id="lang-uz_cyr" class="px-2.5 py-1 rounded-lg text-white/85 hover:text-white transition">Ўз Кирилл</button>
-          <button onclick="setLang('ru')" id="lang-ru" class="px-2.5 py-1 rounded-lg text-white/85 hover:text-white transition">Русский</button>
-        </div>
+        <button type="button" onclick="a11yZoomOut()"
+                class="w-full px-3 py-2.5 rounded-xl hover:bg-indigo-50 text-slate-800 flex items-center gap-3 transition text-left">
+          <span class="w-5 text-center text-sm font-black text-slate-700">🔍-</span>
+          <span id="a11y-lbl-zoom-out">Kiçiklaçtiriç</span>
+        </button>
 
-        <div class="flex items-center gap-2 bg-amber-400/15 border border-amber-300/35 px-3 py-1.5 rounded-xl backdrop-blur-xs">
-          <span class="text-amber-300 text-base">★</span>
-          <div class="text-[11px] leading-tight">
-            <div id="rahmat-label" class="text-amber-100"></div>
-            <div class="font-extrabold text-white" id="thanks-counter">120</div>
-          </div>
+        <button type="button" onclick="a11ySetMode('grayscale')" id="a11y-btn-grayscale"
+                class="w-full px-3 py-2.5 rounded-xl hover:bg-indigo-50 text-slate-800 flex items-center gap-3 transition text-left">
+          <span class="w-5 text-center font-mono text-xs font-black text-slate-700">|||</span>
+          <span id="a11y-lbl-grayscale">Oq-qora</span>
+        </button>
+
+        <button type="button" onclick="a11ySetMode('high-contrast')" id="a11y-btn-high-contrast"
+                class="w-full px-3 py-2.5 rounded-xl hover:bg-indigo-50 text-slate-800 flex items-center gap-3 transition text-left">
+          <span class="w-5 text-center text-sm font-black text-slate-700">◐</span>
+          <span id="a11y-lbl-high-contrast">Yuqori kontrast</span>
+        </button>
+
+        <button type="button" onclick="a11ySetMode('negative-contrast')" id="a11y-btn-negative-contrast"
+                class="w-full px-3 py-2.5 rounded-xl hover:bg-indigo-50 text-slate-800 flex items-center gap-3 transition text-left">
+          <span class="w-5 text-center text-sm font-black text-slate-700">👁</span>
+          <span id="a11y-lbl-negative-contrast">Negativ kontrast</span>
+        </button>
+
+        <div class="pt-1 mt-1 border-t border-slate-100">
+          <button type="button" onclick="a11yResetAll()"
+                  class="w-full px-3 py-2.5 rounded-xl hover:bg-rose-50 text-rose-700 flex items-center gap-3 transition text-left">
+            <span class="w-5 text-center text-sm font-black">↺</span>
+            <span id="a11y-lbl-reset">Reset</span>
+          </button>
         </div>
       </div>
     </div>
-  </header>
+  </div>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+  <!-- Masshtablana digan asosiy konteyner -->
+  <div id="a11y-root">
 
-    <!-- ==================== TAB 1: CONSUMER SUBMISSION & AI ANALYSIS ==================== -->
-    <section id="view-submit" class="grid grid-cols-1 lg:grid-cols-12 gap-6 tab-anim">
-
-      <!-- Left: Consumer Form -->
-      <div class="lg:col-span-5 space-y-5">
-        <div class="card-3d bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200/90 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <h2 id="form-title" class="text-base sm:text-lg font-extrabold text-slate-900"></h2>
-            <button type="button" onclick="loadSampleEvidence()" id="btn-sample" class="text-xs font-bold text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 px-3 py-1.5 rounded-xl transition">
-            </button>
+    <!-- ==================== YUQORİ NAVİGATsİYA PANELİ ==================== -->
+    <header class="bg-white border-b border-slate-200/90 sticky top-0 z-40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <button type="button" onclick="switchTab('xaridor')" class="flex items-center gap-2.5 text-left">
+          <div class="w-8 h-8 rounded-lg bg-[#115838] text-white flex items-center justify-center font-serif italic font-black text-lg shadow-2xs">
+            f
           </div>
+          <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">
+            FoodNorma <span class="font-bold text-slate-700">AI</span>
+          </span>
+        </button>
 
-          <!-- Action Buttons: Rasm joylash + Sayt ichida rasmga tushirish -->
-          <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" onclick="document.getElementById('file-input').click()" id="btn-pick-photo"
-                    class="py-2.5 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
-              <span>🖼️</span>
-              <span id="lbl-pick-photo"></span>
-            </button>
-            <button type="button" onclick="openCameraModal()" id="btn-take-photo"
-                    class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-xs transition">
-              <span>📷</span>
-              <span id="lbl-take-photo"></span>
-            </button>
-          </div>
-
-          <div id="drop-zone"
-               ondragover="handleDragOver(event)"
-               ondragleave="handleDragLeave(event)"
-               ondrop="handleDrop(event)"
-               onclick="document.getElementById('file-input').click()"
-               class="cursor-pointer rounded-2xl border-2 border-dashed border-sky-300 bg-gradient-to-br from-sky-50/70 to-teal-50/50 hover:border-sky-500 transition p-4 text-center">
-            <input type="file" id="file-input" accept="image/*" onchange="handleFile(event)" class="hidden" />
-            <div id="drop-empty">
-              <div class="text-3xl mb-1">🧾</div>
-              <div id="drop-title" class="text-xs sm:text-sm font-extrabold text-slate-800"></div>
-              <div id="drop-sub" class="text-[11px] text-slate-500 mt-0.5"></div>
-            </div>
-            <div id="drop-preview" class="hidden space-y-2">
-              <img id="preview-img" class="max-h-40 mx-auto rounded-xl border border-slate-200 object-contain bg-white shadow-xs" />
-              <div class="text-xs text-slate-600 flex items-center justify-center gap-3">
-                <span id="preview-name" class="font-semibold truncate max-w-[180px]"></span>
-                <button type="button" onclick="clearFile(event)" id="btn-clear-file" class="text-rose-600 font-bold hover:underline"></button>
-              </div>
-            </div>
-          </div>
-
-          <div id="ocr-box" class="hidden rounded-2xl bg-slate-900 text-slate-100 p-3 text-xs space-y-1.5">
-            <div class="flex justify-between font-semibold">
-              <span id="ocr-label" class="text-amber-300"></span>
-              <span id="ocr-pct" class="font-mono text-emerald-400">0%</span>
-            </div>
-            <div class="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden">
-              <div id="ocr-bar" class="bg-emerald-400 h-full transition-all" style="width: 0%"></div>
-            </div>
-            <pre id="ocr-text" class="hidden text-[11px] text-slate-300 whitespace-pre-wrap pt-1 max-h-20 overflow-y-auto"></pre>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label id="lbl-region" class="block text-[11px] font-bold text-slate-600 mb-1"></label>
-              <select id="f-region" onchange="analyzeCurrentInput()" class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2.5 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
-            </div>
-            <div>
-              <label id="lbl-category" class="block text-[11px] font-bold text-slate-600 mb-1"></label>
-              <select id="f-category-col" onchange="analyzeCurrentInput()" class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2.5 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
-            </div>
-            <div>
-              <label id="lbl-store" class="block text-[11px] font-bold text-slate-600 mb-1"></label>
-              <input type="text" id="f-store" oninput="analyzeCurrentInput()" class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500" />
-            </div>
-            <div>
-              <label id="lbl-product" class="block text-[11px] font-bold text-slate-600 mb-1"></label>
-              <input type="text" id="f-product" oninput="analyzeCurrentInput()" class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500" />
-            </div>
-            <div>
-              <label id="lbl-shelf" class="block text-[11px] font-bold text-slate-600 mb-1"></label>
-              <input type="number" id="f-shelf" oninput="analyzeCurrentInput()" class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500" />
-            </div>
-            <div>
-              <label id="lbl-receipt" class="block text-[11px] font-bold text-slate-600 mb-1"></label>
-              <input type="number" id="f-receipt" oninput="analyzeCurrentInput()" class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500" />
-            </div>
-          </div>
-
-          <div>
-            <label id="lbl-desc" class="block text-[11px] font-bold text-slate-600 mb-1"></label>
-            <textarea id="f-desc" rows="2" oninput="analyzeCurrentInput()"
-                      class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
-          </div>
-
-          <div id="form-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-2.5 text-xs font-bold text-rose-800"></div>
-
-          <button type="button" id="submit-btn" onclick="submitReport()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-700 via-blue-700 to-teal-700 hover:brightness-110 text-white text-sm font-black shadow-lg transition active:scale-[0.99]">
+        <nav class="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-semibold">
+          <button type="button" onclick="switchTab('xaridor')" id="nav-xaridor"
+                  class="px-3.5 py-2 rounded-lg text-slate-700 hover:bg-slate-100 transition">
+            Xaridor
           </button>
-
-          <div id="submit-notice" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-950 space-y-1"></div>
-        </div>
+          <button type="button" onclick="switchTab('ekspert')" id="nav-ekspert"
+                  class="px-3.5 py-2 rounded-lg text-slate-700 hover:bg-slate-100 transition flex items-center gap-1.5">
+            <span>Ekspert stoli</span>
+            <span id="badge-ekspert" class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-900">0</span>
+          </button>
+          <button type="button" onclick="switchTab('qomita')" id="nav-qomita"
+                  class="px-3.5 py-2 rounded-lg text-slate-700 hover:bg-slate-100 transition flex items-center gap-1.5">
+            <span>Qömita uçun</span>
+            <span id="badge-qomita" class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-100 text-slate-700">0</span>
+          </button>
+        </nav>
       </div>
+    </header>
 
-      <!-- Right: AI Analysis + Direct Connection to VMQ-59 Schedule -->
-      <div class="lg:col-span-7 space-y-5">
-        <div class="card-3d bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200/90 space-y-5">
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-          <!-- Pipeline Stepper -->
-          <div>
-            <div id="pipeline-title" class="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-2.5"></div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center text-[11px] sm:text-xs font-bold">
-              <div class="step-3d p-3 rounded-2xl bg-gradient-to-b from-sky-50 to-blue-100/70 border border-sky-200 text-sky-950">
-                <div id="st1-title"></div>
-                <div id="st1-sub" class="text-[10px] font-medium text-sky-700 mt-0.5"></div>
+      <!-- ==================== 1. XARİDOR BO'LİMİ ==================== -->
+      <section id="view-xaridor" class="space-y-6 tab-anim">
+
+        <!-- Yaşil Banner Kartasi -->
+        <div class="hero-forest rounded-2xl p-6 sm:p-8 text-white shadow-md">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 space-y-3">
+              <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-emerald-200/95">
+                BUXORO DAVLAT TEXNİKA UNİVERSİTETİ
               </div>
-              <div class="step-3d p-3 rounded-2xl bg-gradient-to-b from-amber-50 to-yellow-100/70 border border-amber-200 text-amber-950">
-                <div id="st2-title"></div>
-                <div id="st2-sub" class="text-[10px] font-medium text-amber-700 mt-0.5"></div>
+              <h1 class="text-3xl sm:text-4xl font-black tracking-tight leading-tight">
+                Xaridingizda nimani sezdingiz?
+              </h1>
+              <p class="text-sm sm:text-[15px] text-emerald-50/90 leading-relaxed max-w-xl">
+                Yorliqni öqing, kuzatuvingizni dalil bilan soliştring va FoodNorma ekspertiga taqdim eting.
+              </p>
+              <div class="pt-1">
+                <button type="button" onclick="openSampleCase()"
+                        class="px-5 py-2.5 rounded-lg bg-[#f3b63f] hover:bg-[#eab034] text-slate-950 font-bold text-sm shadow-xs transition active:scale-[0.99]">
+                  Namunani oçiş
+                </button>
               </div>
-              <div class="step-3d p-3 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-200/70 border border-slate-200 text-slate-800">
-                <div id="st3-title"></div>
-                <div id="st3-sub" class="text-[10px] font-medium text-slate-600 mt-0.5"></div>
-              </div>
-              <div class="step-3d p-3 rounded-2xl bg-gradient-to-b from-emerald-50 to-teal-100/70 border border-emerald-200 text-emerald-950">
-                <div id="st4-title"></div>
-                <div id="st4-sub" class="text-[10px] font-medium text-emerald-700 mt-0.5"></div>
+            </div>
+
+            <!-- Öng Tomondagi Namuna Yorliq Kartasi -->
+            <div class="lg:col-span-5 flex justify-center lg:justify-end">
+              <div class="w-full max-w-sm bg-white text-slate-800 rounded-md p-5 shadow-lg border border-emerald-900/15 relative">
+                <div class="text-[10px] font-extrabold tracking-[0.12em] uppercase text-slate-500">
+                  NAMUNA / İÇİMLİK YORLİĞİ
+                </div>
+                <div class="text-xl font-extrabold text-slate-900 mt-1">
+                  Gazlangan suv
+                </div>
+                <div class="text-xs text-slate-500 mt-0.5 pb-3 border-b border-dashed border-slate-300">
+                  Hajmi: 1,5 litr
+                </div>
+                <div class="pt-3 space-y-1">
+                  <div class="text-xs font-bold text-slate-700">Saqlaç çarti</div>
+                  <div class="text-sm font-extrabold text-slate-900">Quyosh nuridan saqlang.</div>
+                </div>
               </div>
             </div>
           </div>
+        </div>
 
-          <!-- XAI Result -->
-          <div class="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-sky-50/40 p-4 sm:p-5 space-y-3.5">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+        <!-- Asosiy 2 Ustunli İş Maydoni: Çapda Forma, Öngda Maslahatçi Javobi -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Çap Ustun: Holatni Kiritiç -->
+          <div class="lg:col-span-6 card-surface p-5 sm:p-6 space-y-4">
+            <h2 class="text-lg font-extrabold text-slate-900">Holatni kiritiç</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <div id="xai-kicker" class="text-[11px] font-extrabold text-sky-700 uppercase"></div>
-                <h3 id="out-category" class="text-lg sm:text-xl font-black text-slate-900 mt-0.5"></h3>
+                <label class="block text-xs font-bold text-slate-800 mb-1.5">Mahsulot va hajmi</label>
+                <input type="text" id="inp-product" oninput="updateAdvisorPreview()"
+                       placeholder="Masalan, gazlangan suv 1,5 l"
+                       class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600" />
               </div>
-              <span id="out-status-pill" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-slate-200 text-slate-800"></span>
-            </div>
-
-            <div id="result-photo-card" class="hidden bg-white p-3 rounded-2xl border border-slate-200 flex items-center gap-3.5">
-              <img id="result-photo-thumb" class="w-16 h-16 rounded-xl object-cover border border-slate-200 shrink-0" />
-              <div class="text-xs space-y-0.5">
-                <div id="lbl-attached-photo" class="font-extrabold text-slate-900"></div>
-                <div id="result-photo-caption" class="text-slate-600"></div>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-              <div class="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-2xs">
-                <div id="lbl-reason" class="font-extrabold text-slate-900 mb-1"></div>
-                <p id="out-reason" class="text-slate-600 leading-relaxed"></p>
-              </div>
-              <div class="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-2xs">
-                <div id="lbl-fair" class="font-extrabold text-slate-900 mb-1"></div>
-                <p id="out-explanation" class="text-slate-600 leading-relaxed"></p>
+              <div>
+                <label class="block text-xs font-bold text-slate-800 mb-1.5">Dökon va manzil</label>
+                <input type="text" id="inp-store" oninput="updateAdvisorPreview()"
+                       placeholder="Nomi, çahar va köça"
+                       class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600" />
               </div>
             </div>
 
-            <div class="bg-white p-3.5 rounded-2xl border border-slate-200/90 text-xs sm:text-sm shadow-2xs">
-              <span id="lbl-advice" class="font-extrabold text-slate-900"></span>
-              <span id="out-advice" class="text-slate-700"></span>
+            <div>
+              <label class="block text-xs font-bold text-slate-800 mb-1.5">İçlab çiqaruvçi (malum bölsa)</label>
+              <input type="text" id="inp-maker" oninput="updateAdvisorPreview()"
+                     placeholder="İçlab çiqaruvçi yoki zavod nomi"
+                     class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600" />
             </div>
 
-            <div class="bg-amber-50 p-3.5 rounded-2xl border border-amber-300/90 text-xs sm:text-sm space-y-1">
-              <div id="lbl-impact" class="font-black text-amber-950"></div>
-              <p id="out-schedule-impact" class="text-amber-900"></p>
+            <div>
+              <label class="block text-xs font-bold text-slate-800 mb-1.5">Nimani kuzatdingiz?</label>
+              <textarea id="inp-observed" rows="3" oninput="updateAdvisorPreview()"
+                        placeholder="Mahsulot qayerda turibdi yoki çekda nima kördingiz?"
+                        class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-800 mb-1.5">Dalil suratlari</label>
+              <div class="flex flex-wrap items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2">
+                <button type="button" onclick="document.getElementById('inp-files').click()"
+                        class="px-3 py-1 rounded-md bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition">
+                  Vybrat fayly
+                </button>
+                <span id="lbl-selected-files" class="text-xs text-slate-500 truncate">Fayl ne vybran</span>
+                <input type="file" id="inp-files" accept="image/*" multiple onchange="handleFilesSelected(event)" class="hidden" />
+              </div>
+
+              <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                <button type="button" onclick="openCameraModal()"
+                        class="px-3.5 py-2 rounded-lg bg-[#eef1f0] hover:bg-[#e2e7e5] border border-slate-300/80 text-xs font-bold text-slate-800 transition">
+                  Kameradan surat oliç
+                </button>
+                <button type="button" onclick="clearEvidencePhotos()" id="btn-clear-photos"
+                        class="hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-700 hover:bg-rose-50 transition">
+                  Suratlarni tozal aç
+                </button>
+              </div>
+
+              <div id="photo-thumbs" class="mt-2.5 flex flex-wrap gap-2"></div>
+
+              <div id="ocr-status-box" class="hidden mt-2 rounded-lg bg-slate-900 text-slate-100 p-2.5 text-xs space-y-1">
+                <div class="flex justify-between font-semibold">
+                  <span id="ocr-status-text" class="text-amber-300">Suratdan matn öqilyapti...</span>
+                  <span id="ocr-status-pct" class="font-mono text-emerald-400">0%</span>
+                </div>
+                <div class="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                  <div id="ocr-status-bar" class="bg-emerald-400 h-full transition-all" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-500 mt-2">
+                3 tagaça surat. Çekdagi karta raqami va çaxsiy malumotlarni oldindan berkit ing.
+              </p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-800 mb-1.5">Yorliq, narxnoma yoki çekdan öqilgan matn</label>
+              <textarea id="inp-ocr-text" rows="3" oninput="updateAdvisorPreview()"
+                        placeholder="Suratdan öqing yoki yozuvni aynan köçiring"
+                        class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-800 mb-1.5">Holat turi</label>
+              <select id="inp-issue-type" onchange="updateAdvisorPreview()"
+                      class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
+                <option value="matndan_aniqlac">Matndan aniql aç</option>
+                <option value="saqlac_çaroiti">Saqlaç çaroiti</option>
+                <option value="narx_tafovuti">Narx tafovuti</option>
+                <option value="sana_va_yaroqlilik_muddati">Sana va yaroqlilik muddati</option>
+                <option value="davlat_tilidagi_axborot">Davlat tilidagi axborot</option>
+                <option value="soralgan_mahsulot_va_tarkib">Söralgan mahsulot va tarkib</option>
+                <option value="qadoq_yaxlitligi">Qadoq yaxlitligi</option>
+                <option value="boçqa_kuzatuv">Boçqa kuzatuv</option>
+              </select>
+            </div>
+
+            <div id="form-alert" class="hidden rounded-lg bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-semibold text-rose-800"></div>
+
+            <div class="pt-1 flex flex-wrap items-center gap-3">
+              <button type="button" onclick="runAdvisorAnalysis()"
+                      class="px-5 py-2.5 rounded-lg bg-[#115838] hover:bg-[#0d452c] text-white text-sm font-bold shadow-xs transition active:scale-[0.99]">
+                Maslahat oliç
+              </button>
+              <span id="advisor-feedback" class="text-xs font-semibold text-emerald-800"></span>
             </div>
           </div>
 
-          <!-- Letter Draft -->
-          <div class="space-y-2">
-            <label id="lbl-letter" class="text-xs font-extrabold text-slate-700 uppercase block"></label>
-            <textarea id="out-letter" rows="3" class="w-full text-xs sm:text-sm rounded-2xl border border-slate-300 bg-slate-50 p-3.5 text-slate-800"></textarea>
+          <!-- Öng Ustun: Maslahatçi Javobi -->
+          <div class="lg:col-span-6 card-surface p-5 sm:p-6 space-y-4">
+            <h2 class="text-lg font-extrabold text-slate-900">Maslahatçi javobi</h2>
+
+            <p id="adv-intro" class="text-sm text-slate-600 leading-relaxed">
+              Kuzatuv va dalilni kirit ing. Javobda nimani tekşiriç va qanday qöçimça surat kerakligini körasiz.
+            </p>
+
+            <div id="adv-result-box" class="hidden space-y-3.5 pt-1">
+              <div class="inline-block px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 text-xs font-bold">
+                Dastlabki tahlil
+              </div>
+
+              <h3 id="adv-title" class="text-base sm:text-lg font-extrabold text-slate-900"></h3>
+
+              <p id="adv-body" class="text-sm text-slate-700 leading-relaxed"></p>
+
+              <div class="rounded-lg bg-amber-50/90 border border-amber-200 p-3.5 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                <span id="adv-caveat"></span>
+              </div>
+
+              <div>
+                <a id="adv-law-link" href="#qomita-law" onclick="switchTab('qomita'); return false;"
+                   class="text-xs sm:text-sm font-bold text-blue-700 hover:underline">
+                  İsteymolçilar huquqlari töğrisidagi qonun, 6-modda
+                </a>
+              </div>
+
+              <div class="pt-2 border-t border-slate-100 space-y-1.5">
+                <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                  <input type="checkbox" id="chk-rahmat" checked
+                         class="w-4 h-4 rounded border-slate-300 text-[#115838] focus:ring-emerald-600" />
+                  <span class="text-xs sm:text-sm font-bold text-slate-900">
+                    Sinov profilida “Rahmat” ballini hisoblaç
+                  </span>
+                </label>
+                <p class="text-xs text-slate-500 pl-6 leading-relaxed">
+                  OneID ulanishi rejalaçtirilgan. Demo login yoki parol söramaydi.
+                </p>
+              </div>
+
+              <div class="pt-1">
+                <button type="button" onclick="sendToExpertDesk()"
+                        class="px-5 py-2.5 rounded-lg bg-[#115838] hover:bg-[#0d452c] text-white text-sm font-bold shadow-xs transition active:scale-[0.99]">
+                  Ekspertga yuboriç
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== 2. EKSPERT STOLİ BO'LİMİ ==================== -->
+      <section id="view-ekspert" class="hidden space-y-4 tab-anim">
+        <div class="card-surface p-6 space-y-5">
+          <div class="space-y-1">
+            <div class="text-[11px] font-bold tracking-[0.12em] uppercase text-slate-500">
+              BUXDTU / FOODNORMA JAMOASI
+            </div>
+            <h2 class="text-2xl font-black text-slate-900">Ekspert stoli</h2>
+            <p class="text-sm text-slate-600">
+              Dalil va kuzatuvni soliştring. Yetişmagan malumotni qayd eting yoki asosli signalni tasdiqlang.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 max-w-md pt-1">
+            <div>
+              <div id="stat-total-signals" class="text-2xl font-black text-slate-900">0</div>
+              <div class="text-xs text-slate-500 mt-0.5">Jami signallar</div>
+            </div>
+            <div>
+              <div id="stat-pending-signals" class="text-2xl font-black text-slate-900">0</div>
+              <div class="text-xs text-slate-500 mt-0.5">Körib çiqilmoqda</div>
+            </div>
+            <div>
+              <div id="stat-rahmat-points" class="text-2xl font-black text-slate-900">0</div>
+              <div class="text-xs text-slate-500 mt-0.5">“Rahmat” ballari</div>
+            </div>
+          </div>
+
+          <div id="expert-queue-container" class="space-y-3 pt-2 border-t border-slate-100">
+            <p class="text-sm text-slate-600">
+              Hozirça signal yöq. Xaridor oynasidan namunani oçing.
+            </p>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ==================== TAB 2: EXPERTS REVIEW QUEUE ==================== -->
-    <section id="view-experts" class="hidden space-y-5 tab-anim">
-      <div class="card-3d bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200/90">
-        <h2 id="exp-title" class="text-lg sm:text-xl font-black text-slate-900 mb-1"></h2>
-        <p id="exp-sub" class="text-xs sm:text-sm text-slate-500 mb-4"></p>
-        <div id="experts-list" class="space-y-4"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: VMQ-59 REJA JADVALI & MONTHLY PRACTICAL WORK ==================== -->
-    <section id="view-reja" class="hidden space-y-6 tab-anim">
-
-      <div class="card-3d bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200/90 space-y-4">
-        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4">
-          <div class="max-w-3xl space-y-1.5">
-            <div id="reja-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-black"></div>
-            <h2 id="reja-title" class="text-base sm:text-lg font-black text-slate-900"></h2>
-            <p id="reja-desc" class="text-xs text-slate-600 leading-relaxed"></p>
+      <!-- ==================== 3. QÖMİTA UÇUN BO'LİMİ ==================== -->
+      <section id="view-qomita" class="hidden space-y-4 tab-anim">
+        <div class="card-surface p-6 space-y-4">
+          <div class="space-y-1">
+            <div class="text-[11px] font-bold tracking-[0.12em] uppercase text-slate-500">
+              TAHLİLİY MALUMOT
+            </div>
+            <h2 class="text-2xl font-black text-slate-900">Qömita uçun asosnomalar</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Demo mezoni: 7 kun içida ikki mustaqil kuzatuvçidan bir mahsulot va bir turdagi holat böyiça tasdiqlangan signal. Savdo çaroiti uçun dökon, içlab çiqariç yoki yorliq masalasi uçun içlab çiqaruvçi ham mos keliçi kerak.
+            </p>
           </div>
 
-          <div>
-            <label id="lbl-month-filter" class="block text-[10px] font-bold text-slate-500 uppercase mb-1"></label>
-            <select id="month-filter" onchange="renderRejaTable()" class="text-xs sm:text-sm font-bold rounded-xl border border-slate-300 px-3 py-2 bg-slate-50"></select>
+          <div id="qomita-cases-container">
+            <div class="rounded-lg bg-[#f2f5f3] border border-slate-200/80 px-4 py-3 text-sm text-slate-700">
+              Hozirça demo mezoniga mos takroriy holat yöq. Bitta asosli murojaat ham belgilangan tartibda alohida körib çiqiliçi mumkin.
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-1 text-sm text-slate-700 leading-relaxed">
+            <p>
+              Vakolatli organ nazorat xaridi böyiça qarorni belgilangan tartibda qabul qiladi. Asosnoma tayyorlaç mavjud reja-jadvalga özgaritiç kiritmaydi.
+            </p>
+            <div>
+              <button type="button" onclick="toggleVmqDetails()"
+                      class="font-bold text-[#115838] underline underline-offset-4 hover:text-[#0b3e27]">
+                VMQ-59 · Nazorat xaridi tartibi
+              </button>
+            </div>
+          </div>
+
+          <div id="vmq-details-box" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700 space-y-2">
+            <div class="font-bold text-slate-900">VMQ-59 nazorat xaridi asosiy qoidalari:</div>
+            <p>1. Nazorat xaridi tasdiqlangan murojaatlar va xavf tahlili asosida vakolatli organ tomonidan belgilangan tartibda amalga oçiriladi.</p>
+            <p>2. Asosnoma tizimda tayyorlangan dastlabki tahliliy hujjat hisoblanadi va rasmiy reja-jadvalga avtomatik özgaritiç kiritmaydi.</p>
           </div>
         </div>
+      </section>
 
-        <div class="flex flex-wrap items-center gap-4 text-xs">
-          <div class="flex items-center gap-1.5">
-            <span class="w-3.5 h-3.5 rounded bg-slate-200 border border-slate-300 inline-block"></span>
-            <span id="legend-base" class="text-slate-600"></span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span class="w-3.5 h-3.5 rounded bg-amber-300 border border-amber-500 inline-block"></span>
-            <span id="legend-ai" class="font-bold text-amber-950"></span>
-          </div>
-        </div>
+      <!-- Pastki Prototip İzohi -->
+      <footer class="pt-1 text-xs text-slate-500">
+        Hakaton prototipi. Yozuvlar çu brauzerda saqlanadi. Taçkilotlarga xabar yuboriç namoyiç tartibida.
+      </footer>
 
-        <div class="overflow-x-auto rounded-2xl border border-slate-300 shadow-xs">
-          <table class="min-w-full text-xs text-left border-collapse">
-            <thead>
-              <tr id="reja-thead-row" class="bg-gradient-to-r from-rose-900 via-rose-800 to-red-800 text-white font-bold"></tr>
-            </thead>
-            <tbody id="reja-tbody" class="divide-y divide-slate-200 bg-white"></tbody>
-            <tfoot id="reja-tfoot"></tfoot>
-          </table>
-        </div>
+    </main>
+  </div>
 
-        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 text-[11px] text-slate-600 space-y-1">
-          <div id="note-1"></div>
-          <div id="note-3"></div>
-        </div>
-      </div>
-
-      <div class="card-3d bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200/90 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 id="mw-title" class="text-base sm:text-lg font-black text-slate-900"></h3>
-            <p id="mw-sub" class="text-xs text-slate-500"></p>
-          </div>
-          <span id="mw-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900"></span>
-        </div>
-
-        <div class="overflow-x-auto rounded-2xl border border-slate-200">
-          <table class="min-w-full text-xs sm:text-sm text-left border-collapse">
-            <thead>
-              <tr id="mw-thead-row" class="bg-slate-900 text-white font-bold"></tr>
-            </thead>
-            <tbody id="monthly-work-tbody" class="divide-y divide-slate-200 bg-white"></tbody>
-          </table>
-        </div>
-      </div>
-
-    </section>
-
-  </main>
-
-  <!-- ==================== CAMERA MODAL (SAYT ICHIDA RASMGA TUSHIRISH) ==================== -->
-  <div id="camera-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+  <!-- ==================== KAMERA OYNASI ==================== -->
+  <div id="camera-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-2xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 id="cam-title" class="text-base font-black text-slate-900"></h3>
-        <button type="button" onclick="closeCameraModal()" class="text-slate-500 hover:text-slate-900 font-black text-lg px-2">✕</button>
+        <h3 class="text-base font-extrabold text-slate-900">Kameradan surat oliç</h3>
+        <button type="button" onclick="closeCameraModal()" class="text-slate-400 hover:text-slate-800 font-bold text-lg px-2">✕</button>
       </div>
 
-      <div class="relative rounded-2xl overflow-hidden bg-slate-950 aspect-video flex items-center justify-center">
+      <div class="relative rounded-xl overflow-hidden bg-slate-950 aspect-video flex items-center justify-center">
         <video id="cam-video" autoplay playsinline class="w-full h-full object-cover"></video>
         <canvas id="cam-canvas" class="hidden"></canvas>
       </div>
 
-      <div id="cam-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs font-semibold text-rose-800"></div>
+      <div id="cam-error" class="hidden rounded-lg bg-rose-50 border border-rose-200 p-3 text-xs font-semibold text-rose-800"></div>
 
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <button type="button" onclick="switchCameraFacing()" id="btn-switch-cam"
-                class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+        <button type="button" onclick="switchCameraFacing()"
+                class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 transition">
+          🔄 Kamerani almaçtiriç
         </button>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="closeCameraModal()" id="btn-cancel-cam"
-                  class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50">
+          <button type="button" onclick="closeCameraModal()"
+                  class="px-3.5 py-2 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">
+            Bekor qiliç
           </button>
-          <button type="button" onclick="capturePhotoFromCamera()" id="btn-snap-cam"
-                  class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-md transition">
+          <button type="button" onclick="capturePhotoFromCamera()"
+                  class="px-4 py-2 rounded-lg bg-[#115838] hover:bg-[#0d452c] text-white text-xs font-bold transition">
+            📸 Suratni qöçiç
           </button>
         </div>
       </div>
@@ -404,527 +472,384 @@
   </div>
 
   <script>
-    let currentLang = "uz_lat";
-    let thanksPoints = 120;
-    let ocrExtracted = "";
-    let currentBase64 = null;
-    let currentMime = "image/jpeg";
-    let currentPhotoUrl = null;
+    /* ==================== MAXSUS İMKONİYATLAR HOLATI ==================== */
+    let a11yScale = 1.0;
+    let a11yMode = null;
+
+    function toggleA11yMenu() {
+      document.getElementById('a11y-panel').classList.toggle('hidden');
+    }
+
+    function applyA11yState() {
+      const root = document.getElementById('a11y-root');
+      root.style.transform = `scale(${a11yScale})`;
+      root.style.width = `${(100 / a11yScale).toFixed(4)}%`;
+      document.getElementById('a11y-zoom-readout').textContent = `${Math.round(a11yScale * 100)}%`;
+
+      document.body.classList.remove('a11y-grayscale', 'a11y-high-contrast', 'a11y-negative-contrast');
+      if (a11yMode === 'grayscale') document.body.classList.add('a11y-grayscale');
+      if (a11yMode === 'high-contrast') document.body.classList.add('a11y-high-contrast');
+      if (a11yMode === 'negative-contrast') document.body.classList.add('a11y-negative-contrast');
+
+      ['grayscale', 'high-contrast', 'negative-contrast'].forEach(m => {
+        const btn = document.getElementById('a11y-btn-' + m);
+        if (!btn) return;
+        if (a11yMode === m) {
+          btn.classList.add('bg-indigo-100', 'text-indigo-950', 'ring-1', 'ring-indigo-300');
+        } else {
+          btn.classList.remove('bg-indigo-100', 'text-indigo-950', 'ring-1', 'ring-indigo-300');
+        }
+      });
+    }
+
+    function a11yZoomIn() {
+      a11yScale = Math.min(1.4, Number((a11yScale + 0.1).toFixed(2)));
+      applyA11yState();
+    }
+
+    function a11yZoomOut() {
+      a11yScale = Math.max(0.85, Number((a11yScale - 0.1).toFixed(2)));
+      applyA11yState();
+    }
+
+    function a11ySetMode(mode) {
+      a11yMode = a11yMode === mode ? null : mode;
+      applyA11yState();
+    }
+
+    function a11yResetAll() {
+      a11yScale = 1.0;
+      a11yMode = null;
+      applyA11yState();
+    }
+
+    document.addEventListener('click', (e) => {
+      const widget = document.getElementById('a11y-widget');
+      const panel = document.getElementById('a11y-panel');
+      if (widget && panel && !panel.classList.contains('hidden') && !widget.contains(e.target)) {
+        panel.classList.add('hidden');
+      }
+    });
+
+    /* ==================== TİzİM HOLATİ VA MALUMOTLAR ==================== */
+    const ISSUE_META = {
+      saqlac_çaroiti: {
+        label: "Saqlaç çaroiti",
+        body: "Kuzatuv fotosini yorliqdagi saqlaç çarti bilan soliştring. Masalan, quyoshda turgan idiş va \"quyosh nuridan saqlang\" yozuvi.",
+        caveat: "Rasm harorat, tasir davomiyligi yoki mahsulot tarkibini tasdiqlamaydi.",
+        law: "İsteymolçilar huquqlari töğrisidagi qonun, 6-modda"
+      },
+      narx_tafovuti: {
+        label: "Narx tafovuti",
+        body: "Peçtaxtadagi narxnoma bilan çekdagi yakuniy summani soliştring. Mahsulot hajmi yoki vazni bir xilligiga e'tibor bering.",
+        caveat: "Aksiya çartlari yoki alohida qadoq turlari çekdagi summani özgartiriçi mumkin.",
+        law: "İsteymolçilar huquqlari töğrisidagi qonun, 6-modda"
+      },
+      sana_va_yaroqlilik_muddati: {
+        label: "Sana va yaroqlilik muddati",
+        body: "İçlab çiqarilgan sana va yaroqlilik muddati yozuvini aniqlaçtiring, qadoq yaxlitligini tekşiring.",
+        caveat: "Surat faqat körinadigan yozuvni qayd etadi, laboratoriya xulosasi örnini bosmaydi.",
+        law: "İsteymolçilar huquqlari töğrisidagi qonun, 6-modda"
+      },
+      davlat_tilidagi_axborot: {
+        label: "Davlat tilidagi axborot",
+        body: "Mahsulot yorligida davlat tilidagi asosiy malumotlar mavjudligini va öqiluvçanligini tekşiring.",
+        caveat: "İçki yorliq yoki qöçimça yorliq mavjud bölsa, uni ham körib çiqiç lozim.",
+        law: "Davlat tili töğrisidagi qonun va İsteymolçilar huquqlari töğrisidagi qonun"
+      },
+      soralgan_mahsulot_va_tarkib: {
+        label: "Söralgan mahsulot va tarkib",
+        body: "Buyurtma qilingan yoki tanlangan mahsulot nomi, hajmi va tarkibi yorliqqa mos kelicani tekşiring.",
+        caveat: "Qadoq çaklini buzmasdan oldin yorliqdagi tarkib röyxatini aniql öqing.",
+        law: "İsteymolçilar huquqlari töğrisidagi qonun, 6-modda"
+      },
+      qadoq_yaxlitligi: {
+        label: "Qadoq yaxlitligi",
+        body: "Qadoqning çiçiç, oqiç yoki zavod muhrining buzilgan holatini suratga oling.",
+        caveat: "Faqat vizual dalil qayd etiladi; taşuvçilik va saqlaç tarixi ekspertizada baholanadi.",
+        law: "İsteymolçilar huquqlari töğrisidagi qonun, 6-modda"
+      },
+      boçqa_kuzatuv: {
+        label: "Boçqa kuzatuv",
+        body: "Kuzatilgan holatni qisqa va aniq tasvirlang hamda iloji bölsa dalil suratini qöçing.",
+        caveat: "Batafsil tavsif va dalil signali tezroq baholaniçiga yordam beradi.",
+        law: "İsteymolçilar huquqlari töğrisidagi qonun, 6-modda"
+      }
+    };
+
+    let selectedPhotos = []; // { name, url }
+    let expertSignals = [];
+    let rahmatPoints = 0;
+    let currentAdvisorState = null;
     let cameraStream = null;
     let facingMode = "environment";
 
-    const I18N = {
-      uz_lat: {
-        badgeVmq: "VMQ-59 • Aqlli Tekshiruv Jadvali",
-        tagline: "Do‘kondagi holatni yuboring — tizim tekshiradi va kerak bo‘lsa rejaga qo‘shadi",
-        tab1: "1. Shikoyat & Tahlil",
-        tab2: "2. Tekshiruvchilar",
-        tab3: "3. Reja Jadvali & Oylik Ishlar",
-        rahmat: "Yordam ballari",
-        ptsSuffix: " ball",
-        formTitle: "Do‘kondagi holat haqida xabar bering",
-        sampleBtn: "Namuna chek qo‘yish",
-        pickPhoto: "Rasm joylash",
-        takePhoto: "Rasmga tushirish",
-        dropTitle: "Rasmni shu yerga tashlang yoki «Rasm joylash / Rasmga tushirish»ni bosing",
-        dropSub: "Chek, narxnoma yoki mahsulot rasmi",
-        clearFile: "O‘chirish",
-        ocrReading: "Rasmdagi yozuvlar o‘qilyapti...",
-        ocrDone: "Rasmdan o‘qilgan so‘z/raqamlar:",
-        ocrAttached: "Rasm joylandi",
-        lblAttachedPhoto: "Joylangan rasm dalili",
-        photoCaption: (name) => `Fayl: ${name} — tekshiruvga ilova qilindi.`,
-        lblRegion: "Viloyat / Shahar",
-        lblCategory: "Mahsulot turi",
-        lblStore: "Do‘kon nomi *",
-        phStore: "Masalan: Mega Market",
-        lblProduct: "Mahsulot nomi *",
-        phProduct: "Masalan: Sut 1 litr",
-        lblShelf: "Peshtaxtadagi narx (so‘m)",
-        phShelf: "Masalan: 18000",
-        lblReceipt: "Chekdagi narx (so‘m)",
-        phReceipt: "Masalan: 19500",
-        lblDesc: "Nima bo‘lganini oddiy qilib yozing",
-        phDesc: "Masalan: Narxi chekda qimmat chiqdi yoki muddati shubhali...",
-        errRequired: "Iltimos, «Do‘kon nomi» va «Mahsulot nomi»ni yozing.",
-        submitBtn: "YUBORISH VA TEKSHIRISH",
-        noticeSent: (id, pts) => `<div><strong>Xabar qabul qilindi (${id})!</strong> Tekshiruvchilar tasdiqlasa, <strong>3-bo‘limdagi jadval</strong> avtomatik yangilanadi.</div><div>Sizga <strong>+10 yordam bali</strong> berildi (jami: ${pts} ball).</div>`,
-        pipelineTitle: "Xabar qanday ishlaydi (4 qadam):",
-        st1: "01. Tezkor Tahlil", st1s: "Sababni aniqlash",
-        st2: "02. Tekshiruv", st2s: "Dalilni ko‘rish",
-        st3: "03. Oylik Kuzatuv", st3s: "Ko‘p uchrasa — muhim",
-        st4: "04. Reja Jadvali", st4s: "Avtomat qo‘shiladi",
-        xaiKicker: "Tizim xulosasi",
-        waitingTitle: "Hali ma’lumot kiritilmadi",
-        waitingPill: "Ma’lumot kiriting",
-        waitingReason: "Chap tomonga do‘kon, mahsulot, narx yoki rasm kiritsangiz, sabab shu yerda ko‘rinadi.",
-        waitingFair: "Biz xaridorning ham, tadbirkorning ham haqqini adolatli ko‘rib chiqamiz — shoshilinch ayblov qo‘ymaymiz.",
-        waitingAdvice: "Chek yoki qadoq rasmini qo‘shsangiz, ish tezroq ko‘rib chiqiladi.",
-        waitingImpact: (reg, cat, m) => `«${reg}» hududida «${cat}» bo‘yicha odatdagi reja oyi: ${m}. Tasdiqlansa, dekabr oyiga qo‘shimcha tekshiruv qo‘shiladi.`,
-        lblReason: "Nima sababdan shunday bo‘ldi?",
-        lblFair: "Xolis qarash:",
-        lblAdvice: "Maslahat: ",
-        lblImpact: "Reja jadvaliga qanday ta’sir qiladi?",
-        lblLetter: "Rasmiy murojaat matni (tayyor shablon)",
-        expTitle: "Kelib tushgan xabarlarni tekshirish",
-        expSub: "Tasdiqlash bosilsa, 3-bo‘limdagi jadval hamda yillik tekshiruvlar soni o‘zi yangilanadi.",
-        expEmpty: "Hozircha tekshiruv kutayotgan xabar yo‘q.",
-        expStatus: "Tekshiruvda",
-        expBtn: "✓ Tasdiqlash va Jadvalga qo‘shish",
-        rejaBadge: "VMQ-59 • 2026-YILGI TEKSHIRUV REJA JADVALI",
-        rejaTitle: "Do‘konlardagi oziq-ovqat va boshqa mahsulotlarni tekshirish jadvali",
-        rejaDesc: "Yil boshida tasdiqlangan asosiy jadval (330 ta tekshiruv). Odamlar xabari tasdiqlanganda, zarur joyga qo‘shimcha tekshiruv o‘zi qo‘shiladi.",
-        lblMonthFilter: "Oy bo‘yicha ko‘rish",
-        monthAll: "Barcha oylar",
-        monthDec: "Dekabr (Joriy oy)",
-        legendBase: "Asosiy yillik reja",
-        legendAi: "Xabarlar asosida qo‘shilgan qo‘shimcha tekshiruv",
-        colNo: "№", colRegion: "Hudud", colAvg: "Oyiga o‘rtacha", colYear: "Yillik jami",
-        totalLabel: "JAMI (14 hudud + Markaz)",
-        totalNote: (base, ai) => `Asosiy reja: ${base} ta • Qo‘shimcha qo‘shilgan: +${ai} ta`,
-        note1: "<strong>1-izoh:</strong> VMQ-59 qarori tartibiga ko‘ra jadvalga o‘zgartirish kiritish mumkin.",
-        note3: "<strong>3-izoh:</strong> Aholi va tashkilotlar murojaatiga asosan qo‘shimcha tekshiruv o‘tkazish mumkin.",
-        mwTitle: "Har oylik bajarilgan va qo‘shilgan ishlar ro‘yxati",
-        mwSub: "Tasdiqlangan xabarlar bo‘yicha jadvalga qanday o‘zgartirish kiritilgani shu yerda ko‘rinadi.",
-        mwBadge: "O‘zi yangilanadi",
-        mwEmpty: "Hozircha tasdiqlangan o‘zgarish yo‘q. 1-bo‘limda xabar yuborib, 2-bo‘limda tasdiqlang.",
-        mwhMonth: "Sana / Oy", mwhReg: "Hudud", mwhTarget: "Do‘kon va mahsulot", mwhIssue: "Aniqlangan holat", mwhBase: "Oldingi reja oyi", mwhAi: "Jadvalga qo‘shilgan o‘zgarish", mwhSt: "Holat",
-        stDone: "Tasdiqlandi • Qo‘shildi",
-        aiAddedCell: (prod) => `DEKABR (Qo‘shimcha tekshiruv — ${prod})`,
-        aiAddedWork: (cat) => `«${cat}» bo‘limiga Dekabr tekshiruvi qo‘shildi`,
-        camTitle: "Sayt ichida rasmga tushirish",
-        switchCam: "🔄 Kamerani almashtirish",
-        cancelCam: "Bekor qilish",
-        snapCam: "📸 Rasmga olish",
-        camErr: "Kamerani ochib bo‘lmadi. Brauzer ruxsatini tekshiring yoki «Rasm joylash» tugmasidan foydalaning."
-      },
-      uz_cyr: {
-        badgeVmq: "ВМҚ-59 • Ақлли Текширув Жадвали",
-        tagline: "Дўкондаги ҳолатни юборинг — тизим текширади ва керак бўлса режага қўшади",
-        tab1: "1. Шикоят & Таҳлил",
-        tab2: "2. Текширувчилар",
-        tab3: "3. Режа Жадвали & Ойлик Ишлар",
-        rahmat: "Ёрдам баллари",
-        ptsSuffix: " балл",
-        formTitle: "Дўкондаги ҳолат ҳақида хабар беринг",
-        sampleBtn: "Намуна чек қўйиш",
-        pickPhoto: "Расм жойлаш",
-        takePhoto: "Расмга тушириш",
-        dropTitle: "Расмни шу ерга ташланг ёки «Расм жойлаш / Расмга тушириш»ни босинг",
-        dropSub: "Чек, нархнома ёки маҳсулот расми",
-        clearFile: "Ўчириш",
-        ocrReading: "Расмдаги ёзувлар ўқиляпти...",
-        ocrDone: "Расмдан ўқилган сўз/рақамлар:",
-        ocrAttached: "Расм жойланди",
-        lblAttachedPhoto: "Жойланган расм далили",
-        photoCaption: (name) => `Файл: ${name} — текширувга илова қилинди.`,
-        lblRegion: "Вилоят / Шаҳар",
-        lblCategory: "Маҳсулот тури",
-        lblStore: "Дўкон номи *",
-        phStore: "Масалан: Mega Market",
-        lblProduct: "Маҳсулот номи *",
-        phProduct: "Масалан: Сут 1 литр",
-        lblShelf: "Пештахтадаги нарх (сўм)",
-        phShelf: "Масалан: 18000",
-        lblReceipt: "Чекдаги нарх (сўм)",
-        phReceipt: "Масалан: 19500",
-        lblDesc: "Нима бўлганини оддий қилиб ёзинг",
-        phDesc: "Масалан: Нархи чекда қиммат чиқди ёки муддати шубҳали...",
-        errRequired: "Илтимос, «Дўкон номи» ва «Маҳсулот номи»ни ёзинг.",
-        submitBtn: "ЮБОРИШ ВА ТЕКШИРИШ",
-        noticeSent: (id, pts) => `<div><strong>Хабар қабул қилинди (${id})!</strong> Текширувчилар тасдиқласа, <strong>3-бўлимдаги жадвал</strong> автоматик янгиланади.</div><div>Сизга <strong>+10 ёрдам бали</strong> берилди (жами: ${pts} балл).</div>`,
-        pipelineTitle: "Хабар қандай ишлайди (4 қадам):",
-        st1: "01. Тезкор Таҳлил", st1s: "Сабабни аниқлаш",
-        st2: "02. Текширув", st2s: "Далилни кўриш",
-        st3: "03. Ойлик Кузатув", st3s: "Кўп учраса — муҳим",
-        st4: "04. Режа Жадвали", st4s: "Автомат қўшилади",
-        xaiKicker: "Тизим хулосаси",
-        waitingTitle: "Ҳали маълумот киритилмади",
-        waitingPill: "Маълумот киритинг",
-        waitingReason: "Чап томонга дўкон, маҳсулот, нарх ёки расм киритсангиз, сабаб шу ерда кўринади.",
-        waitingFair: "Биз харидорнинг ҳам, тадбиркорнинг ҳам ҳаққини адолатли кўриб чиқамиз — шошилинч айблов қўймаймиз.",
-        waitingAdvice: "Чек ёки қадоқ расмини қўшсангиз, иш тезроқ кўриб чиқилади.",
-        waitingImpact: (reg, cat, m) => `«${reg}» ҳудудида «${cat}» бўйича одатдаги режа ойи: ${m}. Тасдиқланса, декабрь ойига қўшимча текширув қўшилади.`,
-        lblReason: "Нима сабабдан шундай бўлди?",
-        lblFair: "Холис қараш:",
-        lblAdvice: "Маслаҳат: ",
-        lblImpact: "Режа жадвалига қандай таъсир қилади?",
-        lblLetter: "Расмий мурожаат матни (тайёр шаблон)",
-        expTitle: "Келиб тушган хабарларни текшириш",
-        expSub: "Тасдиқлаш босилса, 3-бўлимдаги жадвал ҳамда йиллик текширувлар сони ўзи янгиланади.",
-        expEmpty: "Ҳозирча текширув кутаётган хабар йўқ.",
-        expStatus: "Текширувда",
-        expBtn: "✓ Тасдиқлаш ва Жадвалга қўшиш",
-        rejaBadge: "ВМҚ-59 • 2026-ЙИЛГИ ТЕКШИРУВ РЕЖА ЖАДВАЛИ",
-        rejaTitle: "Дўконлардаги озиқ-овқат ва бошқа маҳсулотларни текшириш жадвали",
-        rejaDesc: "Йил бошида тасдиқланган асосий жадвал (330 та текширув). Одамлар хабари тасдиқланганда, зарур жойга қўшимча текширув ўзи қўшилади.",
-        lblMonthFilter: "Ой бўйича кўриш",
-        monthAll: "Барча ойлар",
-        monthDec: "Декабрь (Жорий ой)",
-        legendBase: "Асосий йиллик режа",
-        legendAi: "Хабарлар асосида қўшилган қўшимча текширув",
-        colNo: "№", colRegion: "Ҳудуд", colAvg: "Ойига ўртача", colYear: "Йиллик жами",
-        totalLabel: "ЖАМИ (14 ҳудуд + Марказ)",
-        totalNote: (base, ai) => `Асосий режа: ${base} та • Қўшимча қўшилган: +${ai} та`,
-        note1: "<strong>1-изоҳ:</strong> ВМҚ-59 қарори тартибига кўра жадвалга ўзгартириш киритиш мумкин.",
-        note3: "<strong>3-изоҳ:</strong> Аҳоли ва ташкилотлар мурожаатига асосан қўшимча текширув ўтказиш мумкин.",
-        mwTitle: "Ҳар ойлик бажарилган ва қўшилган ишлар рўйхати",
-        mwSub: "Тасдиқланган хабарлар бўйича жадвалга қандай ўзгартириш киритилгани шу ерда кўринади.",
-        mwBadge: "Ўзи янгиланади",
-        mwEmpty: "Ҳозирча тасдиқланган ўзгариш йўқ. 1-бўлимда хабар юбориб, 2-бўлимда тасдиқланг.",
-        mwhMonth: "Сана / Ой", mwhReg: "Ҳудуд", mwhTarget: "Дўкон ва маҳсулот", mwhIssue: "Аниқланган ҳолат", mwhBase: "Олдинги режа ойи", mwhAi: "Жадвалга қўшилган ўзгариш", mwhSt: "Ҳолат",
-        stDone: "Тасдиқланди • Қўшилди",
-        aiAddedCell: (prod) => `ДЕКАБРЬ (Қўшимча текширув — ${prod})`,
-        aiAddedWork: (cat) => `«${cat}» бўлимига Декабрь текшируви қўшилди`,
-        camTitle: "Сайт ичида расмга тушириш",
-        switchCam: "🔄 Камерани алмаштириш",
-        cancelCam: "Бекор қилиш",
-        snapCam: "📸 Расмга олиш",
-        camErr: "Камерани очиб бўлмади. Браузер рухсатини текширинг ёки «Расм жойлаш» тугмасидан фойдаланинг."
-      },
-      ru: {
-        badgeVmq: "ПКМ-59 • Умный График Проверок",
-        tagline: "Сообщите о ситуации в магазине — система проверит и при необходимости добавит в график",
-        tab1: "1. Обращение и Анализ",
-        tab2: "2. Проверка",
-        tab3: "3. График и Работы по месяцам",
-        rahmat: "Баллы помощи",
-        ptsSuffix: " бал.",
-        formTitle: "Сообщите о нарушении в магазине",
-        sampleBtn: "Загрузить пример чека",
-        pickPhoto: "Загрузить фото",
-        takePhoto: "Сфотографировать",
-        dropTitle: "Перетащите фото сюда или нажмите «Загрузить фото / Сфотографировать»",
-        dropSub: "Фото чека, ценника или товара",
-        clearFile: "Удалить",
-        ocrReading: "Читаем текст с фото...",
-        ocrDone: "Распознанные слова/цифры с фото:",
-        ocrAttached: "Фото добавлено",
-        lblAttachedPhoto: "Приложенное фото",
-        photoCaption: (name) => `Файл: ${name} — прикреплён к обращению.`,
-        lblRegion: "Регион / Город",
-        lblCategory: "Вид товара",
-        lblStore: "Название магазина *",
-        phStore: "Например: Mega Market",
-        lblProduct: "Название товара *",
-        phProduct: "Например: Молоко 1 л",
-        lblShelf: "Цена на ценнике (сум)",
-        phShelf: "Например: 18000",
-        lblReceipt: "Цена в чеке (сум)",
-        phReceipt: "Например: 19500",
-        lblDesc: "Опишите ситуацию простыми словами",
-        phDesc: "Например: В чеке цена выше ценника или сомнительный срок...",
-        errRequired: "Пожалуйста, заполните «Название магазина» и «Название товара».",
-        submitBtn: "ОТПРАВИТЬ И ПРОВЕРИТЬ",
-        noticeSent: (id, pts) => `<div><strong>Обращение принято (${id})!</strong> После подтверждения <strong>график в 3-й вкладке</strong> обновится автоматически.</div><div>Вам начислено <strong>+10 баллов помощи</strong> (всего: ${pts} бал.).</div>`,
-        pipelineTitle: "Как работает система (4 шага):",
-        st1: "01. Быстрый Анализ", st1s: "Поиск причины",
-        st2: "02. Проверка", st2s: "Оценка фактов",
-        st3: "03. Повторы за месяц", st3s: "Важность случая",
-        st4: "04. График ПКМ-59", st4s: "Автообновление",
-        xaiKicker: "Вывод системы",
-        waitingTitle: "Данные ещё не введены",
-        waitingPill: "Введите данные",
-        waitingReason: "Укажите магазин, товар, цены или фото слева — здесь появится понятное объяснение.",
-        waitingFair: "Мы учитываем интересы и покупателя, и продавца — без поспешных выводов.",
-        waitingAdvice: "Фото чека или упаковки поможет быстрее разобраться в ситуации.",
-        waitingImpact: (reg, cat, m) => `В регионе «${reg}» по категории «${cat}» базовый месяц: ${m}. При подтверждении добавится проверка в декабре.`,
-        lblReason: "В чём причина ситуации?",
-        lblFair: "Объективный взгляд:",
-        lblAdvice: "Совет: ",
-        lblImpact: "Как это влияет на график?",
-        lblLetter: "Черновик обращения",
-        expTitle: "Проверка поступивших обращений",
-        expSub: "После нажатия «Подтвердить» график в 3-й вкладке и счётчик проверок обновятся автоматически.",
-        expEmpty: "Пока нет обращений, ожидающих проверки.",
-        expStatus: "На проверке",
-        expBtn: "✓ Подтвердить и добавить в график",
-        rejaBadge: "ПКМ-59 • ГРАФИК КОНТРОЛЬНЫХ ЗАКУПОК НА 2026 ГОД",
-        rejaTitle: "График контрольных закупок товаров в розничной торговле",
-        rejaDesc: "Базовый годовой график (330 закупок). При подтверждении обращений дополнительная проверка автоматически добавляется в график.",
-        lblMonthFilter: "Фильтр по месяцу",
-        monthAll: "Все месяцы",
-        monthDec: "Декабрь (Текущий)",
-        legendBase: "Базовый годовой план",
-        legendAi: "Дополнительная проверка по обращениям",
-        colNo: "№", colRegion: "Регион", colAvg: "В среднем/мес", colYear: "Итого за год",
-        totalLabel: "ИТОГО (14 регионов + Центр)",
-        totalNote: (base, ai) => `Базовый план: ${base} • Добавлено дополнительно: +${ai}`,
-        note1: "<strong>Примечание 1:</strong> Изменения в график вносятся в порядке, установленном ПКМ-59.",
-        note3: "<strong>Примечание 3:</strong> Дополнительные контрольные закупки проводятся на основе обращений.",
-        mwTitle: "Журнал ежемесячных работ и изменений в графике",
-        mwSub: "Здесь фиксируется, какие изменения внесены в график после подтверждения обращений.",
-        mwBadge: "Обновляется сам",
-        mwEmpty: "Подтверждённых изменений пока нет. Отправьте обращение в 1-й вкладке и подтвердите во 2-й.",
-        mwhMonth: "Дата / Месяц", mwhReg: "Регион", mwhTarget: "Магазин и товар", mwhIssue: "Выявленный случай", mwhBase: "Базовый месяц", mwhAi: "Изменение в графике", mwhSt: "Статус",
-        stDone: "Подтверждено • Добавлено",
-        aiAddedCell: (prod) => `ДЕКАБРЬ (Доп. проверка — ${prod})`,
-        aiAddedWork: (cat) => `Добавлена проверка в декабре по разделу «${cat}»`,
-        camTitle: "Съёмка фото на сайте",
-        switchCam: "🔄 Сменить камеру",
-        cancelCam: "Отмена",
-        snapCam: "📸 Сделать фото",
-        camErr: "Не удалось открыть камеру. Проверьте разрешение браузера или используйте «Загрузить фото»."
-      }
-    };
-
-    const REGIONS = [
-      { key: "Buxoro viloyati", uz_lat: "Buxoro viloyati", uz_cyr: "Бухоро вилояти", ru: "Бухарская область" },
-      { key: "Navoiy viloyati", uz_lat: "Navoiy viloyati", uz_cyr: "Навоий вилояти", ru: "Навоийская область" },
-      { key: "Toshkent shahar", uz_lat: "Toshkent shahar", uz_cyr: "Тошкент шаҳар", ru: "г. Ташкент" },
-      { key: "Samarqand viloyati", uz_lat: "Samarqand viloyati", uz_cyr: "Самарқанд вилояти", ru: "Самаркандская область" },
-      { key: "Andijon viloyati", uz_lat: "Andijon viloyati", uz_cyr: "Андижон вилояти", ru: "Андижанская область" },
-      { key: "Farg'ona viloyati", uz_lat: "Farg'ona viloyati", uz_cyr: "Фарғона вилояти", ru: "Ферганская область" },
-      { key: "Namangan viloyati", uz_lat: "Namangan viloyati", uz_cyr: "Наманган вилояти", ru: "Наманганская область" },
-      { key: "Qashqadaryo viloyati", uz_lat: "Qashqadaryo viloyati", uz_cyr: "Қашқадарё вилояти", ru: "Кашкадарьинская область" },
-      { key: "Xorazm viloyati", uz_lat: "Xorazm viloyati", uz_cyr: "Хоразм вилояти", ru: "Хорезмская область" },
-      { key: "Surxondaryo viloyati", uz_lat: "Surxondaryo viloyati", uz_cyr: "Сурхондарё вилояти", ru: "Сурхандарьинская область" },
-      { key: "Jizzax viloyati", uz_lat: "Jizzax viloyati", uz_cyr: "Жиззах вилояти", ru: "Джизакская область" },
-      { key: "Sirdaryo viloyati", uz_lat: "Sirdaryo viloyati", uz_cyr: "Сирдарё вилояти", ru: "Сирдарьинская область" },
-      { key: "Toshkent viloyati", uz_lat: "Toshkent viloyati", uz_cyr: "Тошкент вилояти", ru: "Ташкентская область" },
-      { key: "Qoraqalpog'iston Respublikasi", uz_lat: "Qoraqalpog'iston Resp.", uz_cyr: "Қорақалпоғистон Респ.", ru: "Республика Каракалпакстан" }
-    ];
-
-    const CATEGORIES = {
-      sut: { uz_lat: "Sut va sut mahsulotlari", uz_cyr: "Сут ва сут маҳсулотлари", ru: "Молоко и молочные продукты" },
-      yog: { uz_lat: "O‘simlik yog‘i", uz_cyr: "Ўсимлик ёғи", ru: "Растительное масло" },
-      gosht: { uz_lat: "Go‘sht mahsulotlari", uz_cyr: "Гўшт маҳсулотлари", ru: "Мясная продукция" },
-      non: { uz_lat: "Non mahsuloti (qolipli)", uz_cyr: "Нон маҳсулоти (қолипли)", ru: "Хлеб формовой" },
-      ichimlik: { uz_lat: "Gazli va energetik ichimliklar", uz_cyr: "Газли ва энергетик ичимликлар", ru: "Газированные и энерг. напитки" },
-      un: { uz_lat: "Un va dukkakli mahsulotlar", uz_cyr: "Ун ва дуккакли маҳсулотлар", ru: "Мука и бобовые" },
-      tuz: { uz_lat: "Osh tuzi", uz_cyr: "Ош тузи", ru: "Поваренная соль" },
-      qurilish: { uz_lat: "Qurilish mollari", uz_cyr: "Қурилиш моллари", ru: "Строительные товары" }
-    };
-
-    let rejaRows = [
-      { no: 1, region: "Qoraqalpog'iston Respublikasi", avg: 2, yearPlan: 22, sut: "may", yog: "oktabr", gosht: "aprel", non: "avgust", ichimlik: "iyun, dekabr", un: "iyun", tuz: "yanvar", qurilish: "fevral", aiUpdates: {} },
-      { no: 2, region: "Andijon viloyati", avg: 2, yearPlan: 20, sut: "iyun", yog: "dekabr", gosht: "may", non: "avgust", ichimlik: "sentabr", un: "iyul", tuz: "fevral", qurilish: "mart", aiUpdates: {} },
-      { no: 3, region: "Buxoro viloyati", avg: 2, yearPlan: 25, sut: "iyul", yog: "yanvar", gosht: "iyun", non: "sentabr", ichimlik: "oktabr", un: "sentabr", tuz: "mart", qurilish: "aprel", aiUpdates: {} },
-      { no: 4, region: "Jizzax viloyati", avg: 2, yearPlan: 19, sut: "avgust", yog: "fevral", gosht: "iyul", non: "oktabr", ichimlik: "oktabr", un: "noyabr", tuz: "—", qurilish: "may", aiUpdates: {} },
-      { no: 5, region: "Qashqadaryo viloyati", avg: 2, yearPlan: 24, sut: "sentabr", yog: "mart", gosht: "avgust", non: "oktabr", ichimlik: "noyabr", un: "dekabr", tuz: "—", qurilish: "iyun", aiUpdates: {} },
-      { no: 6, region: "Navoiy viloyati", avg: 2, yearPlan: 20, sut: "oktabr", yog: "aprel", gosht: "sentabr", non: "may", ichimlik: "dekabr", un: "yanvar", tuz: "iyun", qurilish: "iyul", aiUpdates: {} },
-      { no: 7, region: "Namangan viloyati", avg: 2, yearPlan: 21, sut: "noyabr", yog: "may", gosht: "oktabr", non: "iyul", ichimlik: "fevral", un: "fevral", tuz: "iyul", qurilish: "avgust", aiUpdates: {} },
-      { no: 8, region: "Samarqand viloyati", avg: 2, yearPlan: 24, sut: "dekabr", yog: "iyun", gosht: "noyabr", non: "yanvar", ichimlik: "fevral", un: "mart", tuz: "sentabr", qurilish: "sentabr", aiUpdates: {} },
-      { no: 9, region: "Surxondaryo viloyati", avg: 2, yearPlan: 22, sut: "yanvar", yog: "iyul", gosht: "dekabr", non: "fevral", ichimlik: "mart", un: "aprel", tuz: "—", qurilish: "oktabr", aiUpdates: {} },
-      { no: 10, region: "Sirdaryo viloyati", avg: 2, yearPlan: 20, sut: "fevral", yog: "avgust", gosht: "yanvar", non: "mart", ichimlik: "aprel", un: "may", tuz: "noyabr", qurilish: "noyabr", aiUpdates: {} },
-      { no: 11, region: "Toshkent viloyati", avg: 2, yearPlan: 23, sut: "mart", yog: "sentabr", gosht: "fevral", non: "aprel", ichimlik: "may", un: "iyun", tuz: "yanvar", qurilish: "dekabr", aiUpdates: {} },
-      { no: 12, region: "Farg'ona viloyati", avg: 2, yearPlan: 22, sut: "aprel", yog: "oktabr", gosht: "mart", non: "may", ichimlik: "iyun", un: "iyul", tuz: "fevral", qurilish: "yanvar", aiUpdates: {} },
-      { no: 13, region: "Xorazm viloyati", avg: 2, yearPlan: 22, sut: "may", yog: "noyabr", gosht: "aprel", non: "dekabr", ichimlik: "iyul", un: "avgust", tuz: "—", qurilish: "fevral", aiUpdates: {} },
-      { no: 14, region: "Toshkent shahar", avg: 3, yearPlan: 34, sut: "iyun", yog: "dekabr", gosht: "may, iyul", non: "mart", ichimlik: "avgust", un: "sentabr", tuz: "sentabr", qurilish: "mart, oktabr", aiUpdates: {} },
-      { no: 15, region: "Markaziy apparat", avg: 1, yearPlan: 12, sut: "—", yog: "Har chorakda", gosht: "—", non: "—", ichimlik: "—", un: "—", tuz: "—", qurilish: "—", aiUpdates: {} }
-    ];
-
-    let monthlyPracticalWork = [];
-
-    let expertQueue = [
-      {
-        id: "FN-101",
-        region: "Buxoro viloyati",
-        colKey: "sut",
-        store: "Sharq Oziq-ovqat",
-        product: "Qadoqlangan kefir 1L",
-        issueType: "expiry",
-        letter: "Raqobat qo‘mitasiga: 'Sharq Oziq-ovqat' (Buxoro) do‘konidagi 'Qadoqlangan kefir 1L' yaroqlilik muddati bo‘yicha tekshiruv taklifi."
-      },
-      {
-        id: "FN-102",
-        region: "Samarqand viloyati",
-        colKey: "ichimlik",
-        store: "Baraka Savdo",
-        product: "Energetik ichimlik 0.5L",
-        issueType: "marking",
-        letter: "Raqobat qo‘mitasiga: 'Baraka Savdo' (Samarqand) do‘konidagi 'Energetik ichimlik 0.5L' belgisi bo‘yicha tekshiruv taklifi."
-      }
-    ];
-
-    let currentAnalysis = {};
-
-    function t() { return I18N[currentLang]; }
-
-    function getRegionLabel(key) {
-      const r = REGIONS.find(x => x.key === key);
-      if (!r) return key;
-      return r[currentLang] || r.uz_lat;
-    }
-
-    function getCategoryLabel(key) {
-      const c = CATEGORIES[key];
-      if (!c) return key;
-      return c[currentLang] || c.uz_lat;
-    }
-
-    function formatTarget(store, product) {
-      if (store && product) return `${store} — ${product}`;
-      return store || product || "";
-    }
-
-    function cleanOcrText(raw) {
-      if (!raw) return "";
-      return raw
-        .split(/\r?\n/)
-        .map(line => line.replace(/[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ0-9.,:%\-–—\s]/g, " ").replace(/\s+/g, " ").trim())
-        .filter(line => line.replace(/[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ0-9]/g, "").length >= 3)
-        .join("\n");
-    }
-
-    function setLang(lang) {
-      currentLang = lang;
-      ['uz_lat', 'uz_cyr', 'ru'].forEach(l => {
-        const btn = document.getElementById('lang-' + l);
-        btn.className = l === lang
-          ? "px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition"
-          : "px-2.5 py-1 rounded-lg text-white/85 hover:text-white transition";
-      });
-      applyStaticTranslations();
-      analyzeCurrentInput();
-      renderAll();
-    }
-
-    function applyStaticTranslations() {
-      const d = t();
-      document.getElementById('badge-vmq').textContent = d.badgeVmq;
-      document.getElementById('sub-tagline').textContent = d.tagline;
-      document.getElementById('tab-label-1').textContent = d.tab1;
-      document.getElementById('tab-label-2').textContent = d.tab2;
-      document.getElementById('tab-label-3').textContent = d.tab3;
-      document.getElementById('rahmat-label').textContent = d.rahmat;
-      document.getElementById('form-title').textContent = d.formTitle;
-      document.getElementById('btn-sample').textContent = d.sampleBtn;
-      document.getElementById('lbl-pick-photo').textContent = d.pickPhoto;
-      document.getElementById('lbl-take-photo').textContent = d.takePhoto;
-      document.getElementById('drop-title').textContent = d.dropTitle;
-      document.getElementById('drop-sub').textContent = d.dropSub;
-      document.getElementById('btn-clear-file').textContent = d.clearFile;
-      document.getElementById('lbl-attached-photo').textContent = d.lblAttachedPhoto;
-
-      document.getElementById('lbl-region').textContent = d.lblRegion;
-      document.getElementById('lbl-category').textContent = d.lblCategory;
-      document.getElementById('lbl-store').textContent = d.lblStore;
-      document.getElementById('f-store').placeholder = d.phStore;
-      document.getElementById('lbl-product').textContent = d.lblProduct;
-      document.getElementById('f-product').placeholder = d.phProduct;
-      document.getElementById('lbl-shelf').textContent = d.lblShelf;
-      document.getElementById('f-shelf').placeholder = d.phShelf;
-      document.getElementById('lbl-receipt').textContent = d.lblReceipt;
-      document.getElementById('f-receipt').placeholder = d.phReceipt;
-      document.getElementById('lbl-desc').textContent = d.lblDesc;
-      document.getElementById('f-desc').placeholder = d.phDesc;
-      document.getElementById('submit-btn').textContent = d.submitBtn;
-
-      document.getElementById('pipeline-title').textContent = d.pipelineTitle;
-      document.getElementById('st1-title').textContent = d.st1; document.getElementById('st1-sub').textContent = d.st1s;
-      document.getElementById('st2-title').textContent = d.st2; document.getElementById('st2-sub').textContent = d.st2s;
-      document.getElementById('st3-title').textContent = d.st3; document.getElementById('st3-sub').textContent = d.st3s;
-      document.getElementById('st4-title').textContent = d.st4; document.getElementById('st4-sub').textContent = d.st4s;
-
-      document.getElementById('xai-kicker').textContent = d.xaiKicker;
-      document.getElementById('lbl-reason').textContent = d.lblReason;
-      document.getElementById('lbl-fair').textContent = d.lblFair;
-      document.getElementById('lbl-advice').textContent = d.lblAdvice;
-      document.getElementById('lbl-impact').textContent = d.lblImpact;
-      document.getElementById('lbl-letter').textContent = d.lblLetter;
-
-      document.getElementById('exp-title').textContent = d.expTitle;
-      document.getElementById('exp-sub').textContent = d.expSub;
-
-      document.getElementById('reja-badge').textContent = d.rejaBadge;
-      document.getElementById('reja-title').textContent = d.rejaTitle;
-      document.getElementById('reja-desc').textContent = d.rejaDesc;
-      document.getElementById('lbl-month-filter').textContent = d.lblMonthFilter;
-      document.getElementById('legend-base').textContent = d.legendBase;
-      document.getElementById('legend-ai').textContent = d.legendAi;
-      document.getElementById('note-1').innerHTML = d.note1;
-      document.getElementById('note-3').innerHTML = d.note3;
-
-      document.getElementById('mw-title').textContent = d.mwTitle;
-      document.getElementById('mw-sub').textContent = d.mwSub;
-      document.getElementById('mw-badge').textContent = d.mwBadge;
-
-      document.getElementById('cam-title').textContent = d.camTitle;
-      document.getElementById('btn-switch-cam').textContent = d.switchCam;
-      document.getElementById('btn-cancel-cam').textContent = d.cancelCam;
-      document.getElementById('btn-snap-cam').textContent = d.snapCam;
-
-      const regSel = document.getElementById('f-region');
-      const prevReg = regSel.value || "Buxoro viloyati";
-      regSel.innerHTML = REGIONS.map(r => `<option value="${r.key}">${r[currentLang]}</option>`).join('');
-      regSel.value = prevReg;
-
-      const catSel = document.getElementById('f-category-col');
-      const prevCat = catSel.value || "sut";
-      catSel.innerHTML = Object.keys(CATEGORIES).map(k => `<option value="${k}">${CATEGORIES[k][currentLang]}</option>`).join('');
-      catSel.value = prevCat;
-
-      const monthSel = document.getElementById('month-filter');
-      const prevMonth = monthSel.value || "dekabr";
-      monthSel.innerHTML = `
-        <option value="ALL">${d.monthAll}</option>
-        <option value="dekabr">${d.monthDec}</option>
-        <option value="yanvar">${currentLang === 'ru' ? 'Январь' : currentLang === 'uz_cyr' ? 'Январ' : 'Yanvar'}</option>
-        <option value="fevral">${currentLang === 'ru' ? 'Февраль' : currentLang === 'uz_cyr' ? 'Феврал' : 'Fevral'}</option>
-        <option value="mart">${currentLang === 'ru' ? 'Март' : currentLang === 'uz_cyr' ? 'Март' : 'Mart'}</option>
-        <option value="aprel">${currentLang === 'ru' ? 'Апрель' : currentLang === 'uz_cyr' ? 'Апрел' : 'Aprel'}</option>
-        <option value="may">${currentLang === 'ru' ? 'Май' : currentLang === 'uz_cyr' ? 'Май' : 'May'}</option>
-        <option value="iyun">${currentLang === 'ru' ? 'Июнь' : currentLang === 'uz_cyr' ? 'Июн' : 'Iyun'}</option>
-        <option value="iyul">${currentLang === 'ru' ? 'Июль' : currentLang === 'uz_cyr' ? 'Июл' : 'Iyul'}</option>
-        <option value="avgust">${currentLang === 'ru' ? 'Август' : currentLang === 'uz_cyr' ? 'Август' : 'Avgust'}</option>
-        <option value="sentabr">${currentLang === 'ru' ? 'Сентябрь' : currentLang === 'uz_cyr' ? 'Сентябр' : 'Sentabr'}</option>
-        <option value="oktabr">${currentLang === 'ru' ? 'Октябрь' : currentLang === 'uz_cyr' ? 'Октябр' : 'Oktabr'}</option>
-        <option value="noyabr">${currentLang === 'ru' ? 'Ноябрь' : currentLang === 'uz_cyr' ? 'Ноябр' : 'Noyabr'}</option>
-      `;
-      monthSel.value = prevMonth;
-
-      document.getElementById('reja-thead-row').innerHTML = `
-        <th class="p-2.5 border border-rose-800/60 sticky left-0 bg-rose-900 z-10">${d.colNo}</th>
-        <th class="p-2.5 border border-rose-800/60 min-w-[175px] sticky left-8 bg-rose-900 z-10">${d.colRegion}</th>
-        <th class="p-2.5 border border-rose-800/60 text-center">${d.colAvg}</th>
-        <th class="p-2.5 border border-rose-800/60 text-center">${d.colYear}</th>
-        <th class="p-2.5 border border-rose-800/60 min-w-[140px]">${getCategoryLabel('sut')}</th>
-        <th class="p-2.5 border border-rose-800/60 min-w-[130px]">${getCategoryLabel('yog')}</th>
-        <th class="p-2.5 border border-rose-800/60 min-w-[125px]">${getCategoryLabel('gosht')}</th>
-        <th class="p-2.5 border border-rose-800/60 min-w-[115px]">${getCategoryLabel('non')}</th>
-        <th class="p-2.5 border border-rose-800/60 min-w-[135px]">${getCategoryLabel('ichimlik')}</th>
-        <th class="p-2.5 border border-rose-800/60 min-w-[115px]">${getCategoryLabel('un')}</th>
-        <th class="p-2.5 border border-rose-800/60 min-w-[100px]">${getCategoryLabel('tuz')}</th>
-        <th class="p-2.5 border border-rose-800/60 min-w-[120px]">${getCategoryLabel('qurilish')}</th>
-      `;
-
-      document.getElementById('mw-thead-row').innerHTML = `
-        <th class="p-3">${d.mwhMonth}</th>
-        <th class="p-3">${d.mwhReg}</th>
-        <th class="p-3">${d.mwhTarget}</th>
-        <th class="p-3">${d.mwhIssue}</th>
-        <th class="p-3">${d.mwhBase}</th>
-        <th class="p-3">${d.mwhAi}</th>
-        <th class="p-3">${d.mwhSt}</th>
-      `;
-    }
-
-    function switchTab(name) {
-      ['submit', 'experts', 'reja'].forEach(t => {
+    function switchTab(tabName) {
+      ['xaridor', 'ekspert', 'qomita'].forEach(t => {
         document.getElementById('view-' + t).classList.add('hidden');
-        const b = document.getElementById('tab-' + t);
-        b.classList.remove('bg-white', 'text-slate-900', 'shadow-md');
-        b.classList.add('text-white/90');
+        const btn = document.getElementById('nav-' + t);
+        btn.classList.remove('bg-[#e8f0ec]', 'text-[#115838]', 'font-bold');
+        btn.classList.add('text-slate-700', 'font-semibold');
       });
-      const v = document.getElementById('view-' + name);
-      v.classList.remove('hidden');
-      v.classList.remove('tab-anim');
-      void v.offsetWidth;
-      v.classList.add('tab-anim');
 
-      const active = document.getElementById('tab-' + name);
-      active.classList.add('bg-white', 'text-slate-900', 'shadow-md');
-      active.classList.remove('text-white/90');
-      renderAll();
+      const activeView = document.getElementById('view-' + tabName);
+      activeView.classList.remove('hidden');
+      activeView.classList.remove('tab-anim');
+      void activeView.offsetWidth;
+      activeView.classList.add('tab-anim');
+
+      const activeBtn = document.getElementById('nav-' + tabName);
+      activeBtn.classList.add('bg-[#e8f0ec]', 'text-[#115838]', 'font-bold');
+      activeBtn.classList.remove('text-slate-700', 'font-semibold');
+
+      renderCountersAndViews();
     }
 
-    /* ==================== CAMERA FUNCTIONS ==================== */
+    function toggleVmqDetails() {
+      document.getElementById('vmq-details-box').classList.toggle('hidden');
+    }
+
+    function openSampleCase() {
+      document.getElementById('inp-product').value = "Gazlangan suv 1,5 l";
+      document.getElementById('inp-store').value = "Buxoro ç.";
+      document.getElementById('inp-maker').value = "";
+      document.getElementById('inp-observed').value = "Quyosh nuriga yaqin peçtaxtada turibdi";
+      document.getElementById('inp-ocr-text').value = "Gazlangan suv • Hajmi: 1,5 litr • Saqlaç çarti: Quyosh nuridan saqlang.";
+      document.getElementById('inp-issue-type').value = "saqlac_çaroiti";
+      runAdvisorAnalysis();
+    }
+
+    function detectIssueFromText(text) {
+      const s = (text || "").toLowerCase();
+      if (s.includes("narx") || s.includes("çek") || s.includes("söm") || s.includes("сум") || s.includes("цена")) {
+        return "narx_tafovuti";
+      }
+      if (s.includes("muddat") || s.includes("sana") || s.includes("yaroqlilik") || s.includes("срок") || s.includes("годен")) {
+        return "sana_va_yaroqlilik_muddati";
+      }
+      if (s.includes("til") || s.includes("lotin") || s.includes("kirill") || s.includes("язык")) {
+        return "davlat_tilidagi_axborot";
+      }
+      if (s.includes("tarkib") || s.includes("boçqa") || s.includes("boshqa")) {
+        return "soralgan_mahsulot_va_tarkib";
+      }
+      if (s.includes("qadoq") || s.includes("oqi") || s.includes("çiq") || s.includes("упаков")) {
+        return "qadoq_yaxlitligi";
+      }
+      if (s.includes("saqla") || s.includes("quyosh") || s.includes("harorat") || s.includes("сақла") || s.includes("хранен")) {
+        return "saqlac_çaroiti";
+      }
+      return "saqlac_çaroiti";
+    }
+
+    function resolveEffectiveIssueType() {
+      const sel = document.getElementById('inp-issue-type').value;
+      if (sel && sel !== "matndan_aniqlac") return sel;
+      const combined = [
+        document.getElementById('inp-observed').value,
+        document.getElementById('inp-ocr-text').value,
+        document.getElementById('inp-product').value
+      ].join(" ");
+      return detectIssueFromText(combined);
+    }
+
+    function updateAdvisorPreview() {
+      document.getElementById('form-alert').classList.add('hidden');
+      document.getElementById('advisor-feedback').textContent = "";
+      if (currentAdvisorState) {
+        runAdvisorAnalysis(true);
+      }
+    }
+
+    function runAdvisorAnalysis(silent = false) {
+      const product = document.getElementById('inp-product').value.trim();
+      const store = document.getElementById('inp-store').value.trim();
+      const maker = document.getElementById('inp-maker').value.trim();
+      const observed = document.getElementById('inp-observed').value.trim();
+      const ocrText = document.getElementById('inp-ocr-text').value.trim();
+
+      if (!silent && !product && !store && !observed && !ocrText && selectedPhotos.length === 0) {
+        const alertEl = document.getElementById('form-alert');
+        alertEl.textContent = "İltimos, kamida mahsulot, dökon yoki kuzatuv malumotini kiriting.";
+        alertEl.classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('form-alert').classList.add('hidden');
+      const issueKey = resolveEffectiveIssueType();
+      const meta = ISSUE_META[issueKey] || ISSUE_META.saqlac_çaroiti;
+
+      currentAdvisorState = {
+        issueKey,
+        title: meta.label,
+        body: meta.body,
+        caveat: meta.caveat,
+        law: meta.law,
+        product: product || "Körsatilmagan mahsulot",
+        store: store || "Körsatilmagan dökon",
+        maker,
+        observed: observed || ocrText || meta.label,
+        ocrText,
+        photos: [...selectedPhotos]
+      };
+
+      document.getElementById('adv-intro').classList.add('hidden');
+      document.getElementById('adv-result-box').classList.remove('hidden');
+      document.getElementById('adv-title').textContent = meta.label;
+      document.getElementById('adv-body').textContent = meta.body;
+      document.getElementById('adv-caveat').textContent = meta.caveat;
+      document.getElementById('adv-law-link').textContent = meta.law;
+
+      if (!silent) {
+        document.getElementById('advisor-feedback').textContent = "Dastlabki tahlil tayyor.";
+      }
+    }
+
+    function sendToExpertDesk() {
+      if (!currentAdvisorState) {
+        runAdvisorAnalysis();
+        if (!currentAdvisorState) return;
+      }
+
+      const addRahmat = document.getElementById('chk-rahmat').checked;
+      if (addRahmat) {
+        rahmatPoints += 10;
+      }
+
+      const signal = {
+        id: "S-" + (101 + expertSignals.length),
+        createdAt: new Date().toLocaleString('uz-UZ', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
+        product: currentAdvisorState.product,
+        store: currentAdvisorState.store,
+        maker: currentAdvisorState.maker,
+        observed: currentAdvisorState.observed,
+        issueKey: currentAdvisorState.issueKey,
+        issueLabel: currentAdvisorState.title,
+        photosCount: currentAdvisorState.photos.length,
+        status: "pending" // pending | confirmed
+      };
+
+      expertSignals.unshift(signal);
+      renderCountersAndViews();
+      switchTab('ekspert');
+    }
+
+    function confirmSignal(id) {
+      const sig = expertSignals.find(s => s.id === id);
+      if (!sig || sig.status === "confirmed") return;
+      sig.status = "confirmed";
+      rahmatPoints += 5;
+      renderCountersAndViews();
+    }
+
+    /* ==================== RASMLAR VA OCR ==================== */
+    function handleFilesSelected(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      addFilesToEvidence(files);
+    }
+
+    function addFilesToEvidence(files) {
+      const remainingSlots = Math.max(0, 3 - selectedPhotos.length);
+      const batch = files.slice(0, remainingSlots);
+
+      batch.forEach(file => {
+        selectedPhotos.push({
+          name: file.name,
+          url: URL.createObjectURL(file)
+        });
+      });
+
+      renderSelectedPhotos();
+      if (batch[0]) {
+        runOcrOnFile(batch[0]);
+      }
+      updateAdvisorPreview();
+    }
+
+    function clearEvidencePhotos() {
+      selectedPhotos = [];
+      document.getElementById('inp-files').value = "";
+      renderSelectedPhotos();
+      document.getElementById('ocr-status-box').classList.add('hidden');
+      updateAdvisorPreview();
+    }
+
+    function renderSelectedPhotos() {
+      const lbl = document.getElementById('lbl-selected-files');
+      const clearBtn = document.getElementById('btn-clear-photos');
+      const thumbs = document.getElementById('photo-thumbs');
+
+      if (selectedPhotos.length === 0) {
+        lbl.textContent = "Fayl ne vybran";
+        clearBtn.classList.add('hidden');
+        thumbs.innerHTML = "";
+        return;
+      }
+
+      lbl.textContent = `${selectedPhotos.length} ta fayl tanlandı`;
+      clearBtn.classList.remove('hidden');
+      thumbs.innerHTML = selectedPhotos.map(p => `
+        <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg p-1.5 pr-2.5">
+          <img src="${p.url}" alt="${p.name}" class="w-10 h-10 rounded object-cover border border-slate-200" />
+          <span class="text-[11px] font-medium text-slate-700 max-w-[110px] truncate">${p.name}</span>
+        </div>
+      `).join('');
+    }
+
+    async function runOcrOnFile(file) {
+      const box = document.getElementById('ocr-status-box');
+      const txtEl = document.getElementById('ocr-status-text');
+      const pctEl = document.getElementById('ocr-status-pct');
+      const barEl = document.getElementById('ocr-status-bar');
+
+      box.classList.remove('hidden');
+      txtEl.textContent = "Suratdan matn öqilyapti...";
+      pctEl.textContent = "15%";
+      barEl.style.width = "15%";
+
+      try {
+        if (!window.Tesseract) return;
+        const worker = await Tesseract.createWorker('eng+rus', 1, {
+          logger: m => {
+            if (m.status === 'recognizing text') {
+              const p = Math.round(m.progress * 100);
+              pctEl.textContent = p + "%";
+              barEl.style.width = p + "%";
+            }
+          }
+        });
+        const { data: { text } } = await worker.recognize(file);
+        await worker.terminate();
+
+        const cleaned = (text || "").replace(/\s+/g, " ").trim();
+        pctEl.textContent = "100%";
+        barEl.style.width = "100%";
+        if (cleaned.length >= 3) {
+          txtEl.textContent = "Matn öqildi va maydonga joylandı.";
+          const ocrField = document.getElementById('inp-ocr-text');
+          ocrField.value = ocrField.value ? `${ocrField.value}\n${cleaned}` : cleaned;
+          updateAdvisorPreview();
+        } else {
+          txtEl.textContent = "Surat qöçildi (aniq matn topilmadi).";
+        }
+      } catch (e) {
+        txtEl.textContent = "Surat qöçildi.";
+        pctEl.textContent = "OK";
+        barEl.style.width = "100%";
+      }
+    }
+
+    /* ==================== KAMERA ==================== */
     async function openCameraModal() {
-      const modal = document.getElementById('camera-modal');
-      const errEl = document.getElementById('cam-error');
-      errEl.classList.add('hidden');
-      modal.classList.remove('hidden');
+      if (selectedPhotos.length >= 3) {
+        const alertEl = document.getElementById('form-alert');
+        alertEl.textContent = "Eng köpi bilan 3 tagaça surat qöçiç mumkin.";
+        alertEl.classList.remove('hidden');
+        return;
+      }
+      document.getElementById('cam-error').classList.add('hidden');
+      document.getElementById('camera-modal').classList.remove('hidden');
       await startCameraStream();
     }
 
@@ -934,7 +859,7 @@
       stopCameraStream();
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        errEl.textContent = t().camErr;
+        errEl.textContent = "Kamerani oçib bölmadi. «Vybrat fayly» tugmasidan foydalaning.";
         errEl.classList.remove('hidden');
         return;
       }
@@ -945,12 +870,12 @@
           audio: false
         });
         document.getElementById('cam-video').srcObject = cameraStream;
-      } catch (e) {
+      } catch (err) {
         try {
           cameraStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
           document.getElementById('cam-video').srcObject = cameraStream;
-        } catch (e2) {
-          errEl.textContent = t().camErr;
+        } catch (err2) {
+          errEl.textContent = "Kameraga ruxsat berilmadi yoki kamera topilmadi.";
           errEl.classList.remove('hidden');
         }
       }
@@ -985,443 +910,84 @@
 
       canvas.toBlob(blob => {
         if (!blob) return;
-        const fname = `kamera_${Date.now()}.jpg`;
-        const file = new File([blob], fname, { type: "image/jpeg" });
+        const file = new File([blob], `dalil_${Date.now()}.jpg`, { type: "image/jpeg" });
         closeCameraModal();
-        processFile(file);
+        addFilesToEvidence([file]);
       }, "image/jpeg", 0.92);
     }
 
-    /* ==================== FILE & OCR ==================== */
-    function handleDragOver(e) { e.preventDefault(); document.getElementById('drop-zone').classList.add('drop-active'); }
-    function handleDragLeave(e) { e.preventDefault(); document.getElementById('drop-zone').classList.remove('drop-active'); }
-    function handleDrop(e) {
-      e.preventDefault();
-      document.getElementById('drop-zone').classList.remove('drop-active');
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) processFile(e.dataTransfer.files[0]);
-    }
-    function handleFile(e) {
-      if (e.target.files && e.target.files[0]) processFile(e.target.files[0]);
-    }
-    function clearFile(e) {
-      if (e) e.stopPropagation();
-      ocrExtracted = "";
-      currentBase64 = null;
-      currentPhotoUrl = null;
-      document.getElementById('file-input').value = "";
-      document.getElementById('drop-preview').classList.add('hidden');
-      document.getElementById('drop-empty').classList.remove('hidden');
-      document.getElementById('ocr-box').classList.add('hidden');
-      document.getElementById('result-photo-card').classList.add('hidden');
-      analyzeCurrentInput();
-    }
+    /* ==================== KO'RİÇ VA HİSOBLAGİÇLAR ==================== */
+    function renderCountersAndViews() {
+      const totalCount = expertSignals.length;
+      const pendingCount = expertSignals.filter(s => s.status === "pending").length;
+      const confirmedSignals = expertSignals.filter(s => s.status === "confirmed");
 
-    function fileToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result.split(",")[1]);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
+      document.getElementById('badge-ekspert').textContent = pendingCount;
+      document.getElementById('stat-total-signals').textContent = totalCount;
+      document.getElementById('stat-pending-signals').textContent = pendingCount;
+      document.getElementById('stat-rahmat-points').textContent = rahmatPoints;
 
-    async function processFile(file) {
-      const d = t();
-      currentMime = file.type || "image/jpeg";
-      currentBase64 = await fileToBase64(file);
-      currentPhotoUrl = URL.createObjectURL(file);
-
-      document.getElementById('drop-empty').classList.add('hidden');
-      document.getElementById('drop-preview').classList.remove('hidden');
-      document.getElementById('preview-name').textContent = file.name;
-      document.getElementById('preview-img').src = currentPhotoUrl;
-
-      document.getElementById('result-photo-card').classList.remove('hidden');
-      document.getElementById('result-photo-thumb').src = currentPhotoUrl;
-      document.getElementById('result-photo-caption').textContent = d.photoCaption(file.name);
-
-      const box = document.getElementById('ocr-box');
-      const label = document.getElementById('ocr-label');
-      const pct = document.getElementById('ocr-pct');
-      const bar = document.getElementById('ocr-bar');
-      const raw = document.getElementById('ocr-text');
-
-      box.classList.remove('hidden');
-      raw.classList.add('hidden');
-      label.textContent = d.ocrReading;
-      pct.textContent = "20%";
-      bar.style.width = "20%";
-
-      try {
-        if (window.Tesseract) {
-          const worker = await Tesseract.createWorker('eng+rus', 1, {
-            logger: m => {
-              if (m.status === 'recognizing text') {
-                const p = Math.round(m.progress * 100);
-                pct.textContent = p + "%";
-                bar.style.width = p + "%";
-              }
-            }
-          });
-          const { data: { text } } = await worker.recognize(file);
-          await worker.terminate();
-          ocrExtracted = cleanOcrText(text);
-          label.textContent = d.ocrDone;
-          pct.textContent = "100%";
-          bar.style.width = "100%";
-          raw.textContent = ocrExtracted || d.ocrAttached;
-          raw.classList.remove('hidden');
-          analyzeCurrentInput();
-        }
-      } catch (e) {
-        label.textContent = d.ocrAttached;
-        pct.textContent = "OK";
-        bar.style.width = "100%";
-      }
-    }
-
-    function loadSampleEvidence() {
-      document.getElementById('f-store').value = "Mega Market";
-      document.getElementById('f-product').value = "Sut 1 litr";
-      document.getElementById('f-shelf').value = "18000";
-      document.getElementById('f-receipt').value = "19500";
-      document.getElementById('f-desc').value = "Peshtaxtada 18 000 so‘m yozilgan, chekda 19 500 so‘m chiqdi.";
-
-      const c = document.createElement('canvas');
-      c.width = 440; c.height = 240;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 440, 240);
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 17px monospace';
-      ctx.fillText('MEGA MARKET', 20, 38);
-      ctx.font = '14px monospace';
-      ctx.fillText('Tovar: Sut 1 litr', 20, 74);
-      ctx.fillText('Tsennik: 18 000 sum', 20, 108);
-      ctx.fillText('Chek:    19 500 sum', 20, 142);
-      ctx.font = 'bold 17px monospace';
-      ctx.fillText('ITOGO: 19 500 SUM', 20, 186);
-      c.toBlob(blob => {
-        const f = new File([blob], 'chek_19500.png', { type: 'image/png' });
-        processFile(f);
-      }, 'image/png');
-    }
-
-    function analyzeCurrentInput() {
-      const d = t();
-      document.getElementById('form-error').classList.add('hidden');
-      const region = document.getElementById('f-region').value || "Buxoro viloyati";
-      const colKey = document.getElementById('f-category-col').value || "sut";
-      const colTitle = getCategoryLabel(colKey);
-      const regTitle = getRegionLabel(region);
-
-      const store = document.getElementById('f-store').value.trim();
-      const product = document.getElementById('f-product').value.trim();
-      const shelfRaw = document.getElementById('f-shelf').value;
-      const receiptRaw = document.getElementById('f-receipt').value;
-      const desc = document.getElementById('f-desc').value.trim();
-
-      const row = rejaRows.find(r => r.region === region);
-      const baseMonth = row ? row[colKey] : "—";
-      const hasAnyInput = Boolean(store || product || shelfRaw || receiptRaw || desc || ocrExtracted || currentBase64);
-
-      if (!hasAnyInput) {
-        currentAnalysis = {
-          region, colKey, colTitle, regTitle, baseMonth,
-          issueType: "waiting",
-          category: d.waitingTitle,
-          pill: d.waitingPill,
-          reason: d.waitingReason,
-          explanation: d.waitingFair,
-          advice: d.waitingAdvice,
-          scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
-        };
+      const queueBox = document.getElementById('expert-queue-container');
+      if (expertSignals.length === 0) {
+        queueBox.innerHTML = `<p class="text-sm text-slate-600">Hozirça signal yöq. Xaridor oynasidan namunani oçing.</p>`;
       } else {
-        const lower = (desc + " " + ocrExtracted + " " + product).toLowerCase();
-        const shelf = shelfRaw !== "" ? parseFloat(shelfRaw) : null;
-        const receipt = receiptRaw !== "" ? parseFloat(receiptRaw) : null;
-
-        if (lower.includes("muddat") || lower.includes("yaroqlilik") || lower.includes("sana") || lower.includes("срок")) {
-          currentAnalysis = {
-            region, colKey, colTitle, regTitle, baseMonth,
-            issueType: "expiry",
-            category: currentLang === 'ru' ? "Сомнение по сроку годности" : currentLang === 'uz_cyr' ? "Яроқлилик муддатига шубҳа" : "Yaroqlilik muddatiga shubha",
-            pill: currentLang === 'ru' ? "На проверку" : currentLang === 'uz_cyr' ? "Текширувга" : "Tekshiruvga",
-            reason: currentLang === 'ru' ? "Указано подозрение на дату годности товара." : currentLang === 'uz_cyr' ? "Маҳсулот санаси ёки муддати борасида шубҳа белгиланди." : "Mahsulot sanasi yoki muddati bo‘yicha shubha qayd etildi.",
-            explanation: d.waitingFair,
-            advice: currentLang === 'ru' ? "Проверьте дату на упаковке и отправьте обращение." : currentLang === 'uz_cyr' ? "Қадоқдаги санани яхшилаб кўриб, хабарни юборинг." : "Qadoqdagi sanani yaxshilab ko‘rib, xabarni yuboring.",
-            scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
-          };
-        } else if (lower.includes("markirovka") || lower.includes("yorliq") || lower.includes("маркиров")) {
-          currentAnalysis = {
-            region, colKey, colTitle, regTitle, baseMonth,
-            issueType: "marking",
-            category: currentLang === 'ru' ? "Проблема с маркировкой" : currentLang === 'uz_cyr' ? "Маркировка билан боғлиқ ҳолат" : "Markirovka bilan bog‘liq holat",
-            pill: currentLang === 'ru' ? "На проверку" : currentLang === 'uz_cyr' ? "Текширувга" : "Tekshiruvga",
-            reason: currentLang === 'ru' ? "Замечено несоответствие маркировки товара." : currentLang === 'uz_cyr' ? "Маҳсулот белгисида номувофиқлик сезилди." : "Mahsulot belgisida nomuvofiqlik sezildi.",
-            explanation: d.waitingFair,
-            advice: currentLang === 'ru' ? "Приложите чёткое фото этикетки или кода." : currentLang === 'uz_cyr' ? "Ёрлиқ ёки коднинг аниқ расмини қўшинг." : "Yorliq yoki kodning aniq rasmini qo‘shing.",
-            scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
-          };
-        } else if (shelf !== null && receipt !== null && !isNaN(shelf) && !isNaN(receipt)) {
-          const diff = receipt - shelf;
-          const absDiff = Math.abs(diff).toLocaleString('ru-RU');
-          currentAnalysis = {
-            region, colKey, colTitle, regTitle, baseMonth,
-            issueType: "price",
-            category: currentLang === 'ru' ? "Разница цены на ценнике и в чеке" : currentLang === 'uz_cyr' ? "Пештахта ва чек нархида фарқ" : "Peshtaxta va chek narxida farq",
-            pill: `${diff >= 0 ? "+" : "-"}${absDiff} ${currentLang === 'ru' ? 'сум' : currentLang === 'uz_cyr' ? 'сўм' : 'so‘m'}`,
-            reason: currentLang === 'ru'
-              ? `На ценнике ${shelf.toLocaleString('ru-RU')} сум, а в чеке ${receipt.toLocaleString('ru-RU')} сум (разница ${absDiff} сум).`
-              : currentLang === 'uz_cyr'
-              ? `Пештахтада ${shelf.toLocaleString('ru-RU')} сўм, чекда эса ${receipt.toLocaleString('ru-RU')} сўм чиқди (фарқ ${absDiff} сўм).`
-              : `Peshtaxtada ${shelf.toLocaleString('ru-RU')} so‘m, chekda esa ${receipt.toLocaleString('ru-RU')} so‘m chiqdi (farq ${absDiff} so‘m).`,
-            explanation: currentLang === 'ru'
-              ? "Иногда кассу не успели обновить после смены цены — разберёмся спокойно и по фактам."
-              : currentLang === 'uz_cyr'
-              ? "Баъзида нарх ўзгарганда касса янгиланмай қолади — ҳолатни холис ва аниқ кўриб чиқамиз."
-              : "Ba’zida narx o‘zgarganda kassa yangilanmay qoladi — holatni xolis va aniq ko‘rib chiqamiz.",
-            advice: currentLang === 'ru'
-              ? "Сравните одинаковый ли объём/вес товара и сохраните фото чека и ценника."
-              : currentLang === 'uz_cyr'
-              ? "Маҳсулот грамми ёки литри бир хиллигини солиштиринг, чек ва нарх расмини сақланг."
-              : "Mahsulot grammi yoki litri bir xilligini solishtiring, chek va narxnoma rasmini saqlang.",
-            scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
-          };
-        } else {
-          const cleanReason = desc || ocrExtracted || formatTarget(store, product) || d.ocrAttached;
-          currentAnalysis = {
-            region, colKey, colTitle, regTitle, baseMonth,
-            issueType: "general",
-            category: currentLang === 'ru' ? "Обращение покупателя" : currentLang === 'uz_cyr' ? "Харидор хабари" : "Xaridor xabari",
-            pill: currentLang === 'ru' ? "Готово к проверке" : currentLang === 'uz_cyr' ? "Текширувга тайёр" : "Tekshiruvga tayyor",
-            reason: cleanReason,
-            explanation: d.waitingFair,
-            advice: d.waitingAdvice,
-            scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
-          };
-        }
-      }
-
-      document.getElementById('out-category').textContent = currentAnalysis.category;
-      document.getElementById('out-status-pill').textContent = currentAnalysis.pill;
-      document.getElementById('out-reason').textContent = currentAnalysis.reason;
-      document.getElementById('out-explanation').textContent = currentAnalysis.explanation;
-      document.getElementById('out-advice').textContent = currentAnalysis.advice;
-      document.getElementById('out-schedule-impact').textContent = currentAnalysis.scheduleImpact;
-
-      const targetText = formatTarget(store, product) || (currentLang === 'ru' ? "Указанный товар" : currentLang === 'uz_cyr' ? "Кўрсатилган маҳсулот" : "Ko‘rsatilgan mahsulot");
-      document.getElementById('out-letter').value =
-        currentLang === 'ru'
-          ? `В Комитет по развитию конкуренции. Регион: ${regTitle}, объект: ${targetText} (${colTitle}). Зафиксировано: [${currentAnalysis.category}]. Просим объективно рассмотреть по ПКМ-59.`
-          : currentLang === 'uz_cyr'
-          ? `Рақобат қўмитасига. Ҳудуд: ${regTitle}, объект: ${targetText} (${colTitle}). Қайд этилди: [${currentAnalysis.category}]. ВМҚ-59 асосида холис кўриб чиқиш сўралади.`
-          : `Raqobat qo‘mitasiga. Hudud: ${regTitle}, obyekt: ${targetText} (${colTitle}). Qayd etildi: [${currentAnalysis.category}]. VMQ-59 asosida xolis ko‘rib chiqish so‘raladi.`;
-    }
-
-    function submitReport() {
-      const d = t();
-      const store = document.getElementById('f-store').value.trim();
-      const product = document.getElementById('f-product').value.trim();
-      const errBox = document.getElementById('form-error');
-
-      if (!store || !product) {
-        errBox.textContent = d.errRequired;
-        errBox.classList.remove('hidden');
-        return;
-      }
-      errBox.classList.add('hidden');
-      analyzeCurrentInput();
-
-      const id = "FN-" + (103 + expertQueue.length + monthlyPracticalWork.length);
-      expertQueue.unshift({
-        id,
-        region: currentAnalysis.region,
-        colKey: currentAnalysis.colKey,
-        store,
-        product,
-        issueType: currentAnalysis.issueType,
-        customCategory: currentAnalysis.category,
-        letter: document.getElementById('out-letter').value
-      });
-
-      thanksPoints += 10;
-      const notice = document.getElementById('submit-notice');
-      notice.innerHTML = d.noticeSent(id, thanksPoints);
-      notice.classList.remove('hidden');
-      renderAll();
-    }
-
-    function approveAndUpdateSchedule(id) {
-      const idx = expertQueue.findIndex(x => x.id === id);
-      if (idx === -1) return;
-      const item = expertQueue.splice(idx, 1)[0];
-
-      const row = rejaRows.find(r => r.region === item.region);
-      const baseMonth = row ? row[item.colKey] : "—";
-      if (row) {
-        row.aiUpdates[item.colKey] = item.product;
-        row.yearPlan += 1;
-      }
-
-      const nowDate = new Date().toLocaleDateString('ru-RU');
-      monthlyPracticalWork.unshift({
-        dateStr: nowDate,
-        region: item.region,
-        target: formatTarget(item.store, item.product),
-        colKey: item.colKey,
-        issueType: item.issueType,
-        customCategory: item.customCategory,
-        baseMonth
-      });
-
-      renderAll();
-      switchTab('reja');
-    }
-
-    function renderExperts() {
-      const d = t();
-      document.getElementById('pending-badge').textContent = expertQueue.length;
-      const el = document.getElementById('experts-list');
-
-      if (expertQueue.length === 0) {
-        el.innerHTML = `<div class="text-sm text-slate-500 p-4 rounded-2xl bg-slate-50 border border-slate-200">${d.expEmpty}</div>`;
-        return;
-      }
-
-      el.innerHTML = expertQueue.map(item => {
-        const regName = getRegionLabel(item.region);
-        const catName = getCategoryLabel(item.colKey);
-        return `
-          <div class="card-3d p-4 sm:p-5 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50/70 to-white space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="font-extrabold text-slate-900 text-sm">${item.id} • ${regName} • ${formatTarget(item.store, item.product)}</div>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-200 text-amber-950">${d.expStatus}</span>
+        queueBox.innerHTML = expertSignals.map(s => `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-extrabold text-slate-900">${s.id}</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">${s.issueLabel}</span>
+                <span class="text-xs text-slate-500">${s.createdAt}</span>
+              </div>
+              <div class="text-sm font-bold text-slate-900">${s.product} — <span class="font-semibold text-slate-700">${s.store}</span></div>
+              <div class="text-xs text-slate-600">${s.observed}${s.maker ? ` • İçlab çiqaruvçi: ${s.maker}` : ""}</div>
             </div>
-            <div class="text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200">${item.letter}</div>
-            <div class="text-xs text-slate-600">${d.waitingImpact(regName, catName, rejaRows.find(r => r.region === item.region)?.[item.colKey] || "—")}</div>
-            <div class="pt-1">
-              <button onclick="approveAndUpdateSchedule('${item.id}')" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shadow-xs transition">
-                ${d.expBtn}
-              </button>
+            <div>
+              ${s.status === "confirmed"
+                ? `<span class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold">✓ Tasdiqlandı</span>`
+                : `<button type="button" onclick="confirmSignal('${s.id}')" class="px-3.5 py-2 rounded-lg bg-[#115838] hover:bg-[#0d452c] text-white text-xs font-bold transition">Signalni tasdiqlaç</button>`
+              }
             </div>
           </div>
-        `;
-      }).join('');
-    }
+        `).join('');
+      }
 
-    function renderRejaTable() {
-      const d = t();
-      const selectedMonth = document.getElementById('month-filter').value;
-      const cols = ['sut', 'yog', 'gosht', 'non', 'ichimlik', 'un', 'tuz', 'qurilish'];
-
-      let totalAiCells = 0;
-      let totalAvg = 0;
-      let totalYearPlan = 0;
-
-      rejaRows.forEach(r => {
-        totalAiCells += Object.keys(r.aiUpdates).length;
-        totalAvg += r.avg;
-        totalYearPlan += r.yearPlan;
+      // Qömita uçun takroriy holatlar (bir xil mahsulot va holat turi böyiça >= 2 tasdiqlangan signal)
+      const grouped = {};
+      confirmedSignals.forEach(s => {
+        const key = `${s.product.toLowerCase()}__${s.issueKey}`;
+        if (!grouped[key]) grouped[key] = [];
+        grouped[key].push(s);
       });
-      document.getElementById('ai-updates-badge').textContent = totalAiCells;
 
-      const tbody = document.getElementById('reja-tbody');
-      tbody.innerHTML = rejaRows.map(r => {
-        const hasRowUpdate = Object.keys(r.aiUpdates).length > 0;
-        const regLabel = getRegionLabel(r.region);
-        const cellsHtml = cols.map(k => {
-          const baseVal = r[k] || "—";
-          const aiProd = r.aiUpdates[k];
-          const combined = (baseVal + " " + (aiProd ? "dekabr" : "")).toLowerCase();
-          const matchesMonth = selectedMonth === "ALL" || combined.includes(selectedMonth);
+      const recurringGroups = Object.values(grouped).filter(arr => arr.length >= 2);
+      document.getElementById('badge-qomita').textContent = recurringGroups.length;
 
-          if (aiProd) {
-            return `
-              <td class="p-2 border border-slate-200 pulse-cell align-top">
-                <div class="text-[11px] text-slate-500 line-through">${baseVal}</div>
-                <div class="text-[11px] font-black text-amber-950 mt-0.5">${d.aiAddedCell(aiProd)}</div>
-              </td>
-            `;
-          }
-          return `
-            <td class="p-2 border border-slate-200 ${matchesMonth && selectedMonth !== 'ALL' ? 'bg-sky-50 font-bold text-sky-900' : 'text-slate-700'}">
-              ${baseVal}
-            </td>
-          `;
-        }).join('');
-
-        return `
-          <tr class="hover:bg-slate-50/90">
-            <td class="p-2 border border-slate-200 font-semibold text-slate-600 sticky left-0 bg-white z-10">${r.no}</td>
-            <td class="p-2 border border-slate-200 font-bold text-slate-900 sticky left-8 bg-white z-10">${regLabel}</td>
-            <td class="p-2 border border-slate-200 text-center font-semibold">${r.avg}</td>
-            <td class="p-2 border border-slate-200 text-center font-black ${hasRowUpdate ? 'text-amber-800 bg-amber-50' : 'text-sky-800'}">
-              ${r.yearPlan}
-            </td>
-            ${cellsHtml}
-          </tr>
-        `;
-      }).join('');
-
-      document.getElementById('reja-tfoot').innerHTML = `
-        <tr class="bg-slate-100 font-extrabold text-slate-900">
-          <td class="p-2.5 border border-slate-300 sticky left-0 bg-slate-100 z-10"></td>
-          <td class="p-2.5 border border-slate-300 sticky left-8 bg-slate-100 z-10">${d.totalLabel}</td>
-          <td class="p-2.5 border border-slate-300 text-center">${totalAvg}</td>
-          <td class="p-2.5 border border-slate-300 text-center text-sky-900">${totalYearPlan}</td>
-          <td colspan="8" class="p-2.5 border border-slate-300 text-xs font-semibold text-slate-600">
-            ${d.totalNote(330, totalAiCells)}
-          </td>
-        </tr>
-      `;
-
-      const workTbody = document.getElementById('monthly-work-tbody');
-      if (monthlyPracticalWork.length === 0) {
-        workTbody.innerHTML = `
-          <tr>
-            <td colspan="7" class="p-4 text-center text-xs text-slate-500">${d.mwEmpty}</td>
-          </tr>
+      const qomitaBox = document.getElementById('qomita-cases-container');
+      if (recurringGroups.length === 0) {
+        qomitaBox.innerHTML = `
+          <div class="rounded-lg bg-[#f2f5f3] border border-slate-200/80 px-4 py-3 text-sm text-slate-700">
+            Hozirça demo mezoniga mos takroriy holat yöq. Bitta asosli murojaat ham belgilangan tartibda alohida körib çiqiliçi mumkin.
+          </div>
         `;
       } else {
-        workTbody.innerHTML = monthlyPracticalWork.map(w => `
-          <tr class="hover:bg-slate-50">
-            <td class="p-3 font-bold text-slate-900 whitespace-nowrap">${w.dateStr}</td>
-            <td class="p-3 font-semibold text-sky-900 whitespace-nowrap">${getRegionLabel(w.region)}</td>
-            <td class="p-3 text-slate-800 font-medium">${w.target}</td>
-            <td class="p-3 text-slate-700">${w.customCategory || ""}</td>
-            <td class="p-3 text-slate-500">${w.baseMonth}</td>
-            <td class="p-3 font-bold text-amber-900 bg-amber-50/70">${d.aiAddedWork(getCategoryLabel(w.colKey))}</td>
-            <td class="p-3 whitespace-nowrap">
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900">${d.stDone}</span>
-            </td>
-          </tr>
-        `).join('');
+        qomitaBox.innerHTML = recurringGroups.map(arr => {
+          const first = arr[0];
+          const stores = [...new Set(arr.map(x => x.store))].join(", ");
+          return `
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase text-emerald-900">Asosnoma tayyor • ${arr.length} ta tasdiqlangan signal</div>
+              <div class="text-sm font-bold text-slate-900">${first.product} — ${first.issueLabel}</div>
+              <div class="text-xs text-slate-700">Dökonlar: ${stores}</div>
+            </div>
+          `;
+        }).join('');
       }
     }
 
-    function attach3dTilt() {
-      document.querySelectorAll('.card-3d').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = `perspective(1100px) rotateX(${(-y * 3.2).toFixed(2)}deg) rotateY(${(x * 3.2).toFixed(2)}deg)`;
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = `perspective(1100px) rotateX(0deg) rotateY(0deg)`;
-        });
-      });
-    }
-
-    function renderAll() {
-      document.getElementById('thanks-counter').textContent = thanksPoints + t().ptsSuffix;
-      renderExperts();
-      renderRejaTable();
-    }
-
-    applyStaticTranslations();
-    analyzeCurrentInput();
-    renderAll();
-    attach3dTilt();
+    applyA11yState();
+    renderCountersAndViews();
   </script>
 </body>
 </html>
+```[cite: 45, 46, 47, 48, 49, 50]
