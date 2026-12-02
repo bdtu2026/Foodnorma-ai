@@ -3,759 +3,669 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FoodNorma AI — Iste'molchilar huquqlari va mahsulot sifati nazorati</title>
+  <title>FoodNorma AI v4 — Gemini AI + Ko'p Bosqichli Tekshiruv</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background-color: #f3f6fb;
-      color: #0f172a;
-      line-height: 1.5;
-      padding: 14px;
-    }
-
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-    }
-
-    .card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-    }
-
-    .header-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: #1d4ed8;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 18px;
-    }
-
-    .brand h1 {
-      font-size: 21px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .brand p {
-      font-size: 13px;
-      color: #334155;
-      font-weight: 500;
-    }
-
-    .points-badge {
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      color: #78350f;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tab-btn {
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #0f172a;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: #1d4ed8;
-      color: #ffffff;
-      border-color: #1d4ed8;
-    }
-
-    .section-title {
-      font-size: 19px;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 6px;
-    }
-
-    .section-desc {
-      font-size: 14px;
-      color: #334155;
-      margin-bottom: 16px;
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 6px;
-    }
-
-    textarea, input[type="text"], select {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 14px;
-      color: #0f172a;
-      background: #ffffff;
-      margin-bottom: 14px;
-    }
-
-    .quick-samples {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .chip-btn {
-      background: #eff6ff;
-      color: #1e40af;
-      border: 1px solid #bfdbfe;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: #1d4ed8;
-      color: #ffffff;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-success {
-      background: #047857;
-      color: #ffffff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 12px;
-    }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #0f172a;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 12px;
-      margin-left: 8px;
-    }
-
-    .preview-img {
-      max-width: 240px;
-      max-height: 180px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-      margin-bottom: 12px;
-      display: block;
-    }
-
-    .result-box {
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 14px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      color: #0f172a;
-    }
-
-    .result-box h3 {
-      font-size: 16px;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 8px;
-    }
-
-    .result-box p {
-      font-size: 14px;
-      color: #1e293b;
-      margin-bottom: 8px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .stat-item {
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 14px;
-      background: #f8fafc;
-    }
-
-    .stat-label {
-      font-size: 12px;
-      color: #475569;
-      margin-bottom: 4px;
-      font-weight: 600;
-    }
-
-    .stat-value {
-      font-size: 22px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .rating-card {
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 12px;
-      background: #ffffff;
-    }
-
-    .rating-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .rating-name {
-      font-size: 16px;
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    .rating-score {
-      background: #0f172a;
-      color: #ffffff;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .rating-desc {
-      font-size: 14px;
-      color: #334155;
-      margin-bottom: 10px;
-    }
-
-    .rating-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      font-size: 13px;
-      color: #0f172a;
-      font-weight: 600;
-    }
-
-    .rule-item {
-      padding: 12px 0;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .rule-item:last-child {
-      border-bottom: none;
-    }
-
-    .rule-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 4px;
-    }
-
-    .rule-text {
-      font-size: 14px;
-      color: #1e293b;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    .status-note {
-      margin-top: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #047857;
-    }
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .gradient-brand { background: linear-gradient(135deg, #0b3954 0%, #1d5d8c 65%, #d97706 145%); }
+    .drop-active { border-color: #1d5d8c !important; background-color: #eff6ff !important; }
   </style>
 </head>
-<body>
-  <div class="container">
-    <div class="card">
-      <div class="header-top">
-        <div class="brand">
-          <div class="brand-icon">FN</div>
-          <div>
-            <h1>FoodNorma AI</h1>
-            <p>Iste'molchilar huquqlari va mahsulot sifati nazorati</p>
-          </div>
+<body class="text-slate-800 antialiased">
+
+  <!-- Top Bar -->
+  <header class="gradient-brand text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-lg">
+          FN
         </div>
-        <div class="points-badge" id="pointsDisplay">Faol iste'molchi: 145 «Rahmat» balli</div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-lg sm:text-xl tracking-tight">FoodNorma <span class="text-amber-300">AI</span></h1>
+            <span id="ai-mode-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-200 border border-amber-300/30">
+              Gemini Sozlanmagan (Fallback)
+            </span>
+          </div>
+          <p class="text-xs text-blue-100">Xaridor • Tadbirkor • Gemini AI Yordamchi • Yuqori Tekshiruv • Raqobat Qo'mitasi</p>
+        </div>
       </div>
 
-      <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('advisor', this)">AI Maslahatchi</button>
-        <button class="tab-btn" onclick="switchTab('analytics', this)">Jamoatchilik nazorati</button>
-        <button class="tab-btn" onclick="switchTab('rating', this)">Ishlab chiqaruvchilar reytingi</button>
-      </div>
+      <nav class="flex bg-slate-950/30 p-1 rounded-xl border border-white/15 text-xs sm:text-sm font-semibold">
+        <button onclick="switchTab('advisor')" id="tab-advisor" class="px-3.5 py-2 rounded-lg bg-white text-slate-900 shadow transition">
+          AI Yordamchi &amp; Xat
+        </button>
+        <button onclick="switchTab('review')" id="tab-review" class="px-3.5 py-2 rounded-lg text-white/90 hover:text-white transition flex items-center gap-1.5">
+          <span>Yuqori Tekshiruv</span>
+          <span id="pending-badge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-amber-400 text-slate-950 font-extrabold">2</span>
+        </button>
+        <button onclick="switchTab('committee')" id="tab-committee" class="px-3.5 py-2 rounded-lg text-white/90 hover:text-white transition">
+          Raqobat Qo'mitasi
+        </button>
+      </nav>
     </div>
+  </header>
 
-    <!-- 1-BO'LIM: AI MASLAHATCHI -->
-    <div id="tab-advisor" class="card">
-      <div class="section-title">Savdo nuqtasidagi holatni tekshirish</div>
-      <div class="section-desc">
-        Savol bering, narx tafovuti, yaroqlilik muddati yoki markirovka holatini yozing, rasm yuklang — tizim tahlil qilib, aniq va mantiqli javob beradi.
+  <!-- Gemini API Key Bar -->
+  <div class="bg-slate-900 text-slate-200 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 flex-1 min-w-[260px]">
+        <span class="font-bold text-amber-300 shrink-0">Gemini API Key:</span>
+        <input type="password" id="gemini-key-input" placeholder="AIzaSy... (brauzer xotirasida saqlanadi)"
+               class="w-full max-w-md rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-amber-400" />
+        <button type="button" onclick="saveGeminiKey()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold shrink-0">
+          Saqlash
+        </button>
+        <button type="button" onclick="clearGeminiKey()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 shrink-0">
+          Tozalash
+        </button>
       </div>
-
-      <div class="quick-samples">
-        <button type="button" class="chip-btn" onclick="fillSample('price')">Narx tafovuti (18 000 vs 19 500 so‘m)</button>
-        <button type="button" class="chip-btn" onclick="fillSample('expiry')">Yaroqlilik muddati savoli</button>
-        <button type="button" class="chip-btn" onclick="fillSample('label')">Markirovka ma'lumoti</button>
-        <button type="button" class="chip-btn" onclick="fillSample('question')">Erkin savol</button>
-      </div>
-
-      <label for="problemInput">Holat yoki savol</label>
-      <textarea id="problemInput" rows="3" placeholder="Masalan: Do'konda mahsulot narxi 18 000 so'm edi, kassada 19 500 so'm chiqdi. Nima qilishim kerak?"></textarea>
-
-      <label for="photoInput">Chek, narxnoma yoki mahsulot rasmi (ixtiyoriy)</label>
-      <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoChange()" style="margin-bottom: 10px; color: #0f172a;" />
-      <img id="photoPreview" class="preview-img hidden" alt="Yuklangan rasm ko'rinishi" />
-
-      <div>
-        <button type="button" class="btn-primary" id="analyzeBtn" onclick="analyzeProblem()">Tahlil qilish</button>
-      </div>
-
-      <div id="analysisResult" class="result-box hidden"></div>
-    </div>
-
-    <!-- 2-BO'LIM: JAMOATCHILIK NAZORATI -->
-    <div id="tab-analytics" class="card hidden">
-      <div class="section-title">Hududiy va umumiy monitoring ko'rsatkichlari</div>
-      <div class="section-desc">
-        Iste'molchilar murojaatlari asosida shakllantirilgan umumiy holat va bartaraf etilgan kamchiliklar statistikasi.
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-item">
-          <div class="stat-label">Jami kelib tushgan murojaat</div>
-          <div class="stat-value" id="statTotal">1 248</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-label">Bartaraf etilgan holatlar</div>
-          <div class="stat-value" id="statResolved">984</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-label">Ko'rib chiqilayotgan holatlar</div>
-          <div class="stat-value" id="statReview">176</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-label">Nazoratga olingan holatlar</div>
-          <div class="stat-value" id="statControl">88</div>
-        </div>
-      </div>
-
-      <div class="result-box">
-        <h3>Asosiy yo'nalishlar</h3>
-        <p><strong>Narx tafovuti:</strong> 38% — peshtaxta narxnomasi va kassa cheki o'rtasidagi farq.</p>
-        <p><strong>Yaroqlilik muddati va saqlash sharoiti:</strong> 32% — muddat va harorat talablariga e'tibor.</p>
-        <p><strong>Markirovka va axborot:</strong> 30% — mahsulot yorlig'idagi zarur ma'lumotlar.</p>
-      </div>
-    </div>
-
-    <!-- 3-BO'LIM: ISHLAB CHIQARUVCHILAR REYTINGI VA QOIDALAR -->
-    <div id="tab-rating" class="card hidden">
-      <div class="section-title">Ishlab chiqaruvchilar va savdo tarmoqlari reytingi</div>
-      <div class="section-desc">
-        Mahsulotlarning me'yoriy talablarga muvofiqligi va murojaatlarga munosabat ko'rsatkichi asosida shakllantiriladi.
-      </div>
-
-      <input type="text" id="searchBrand" oninput="renderBrands()" placeholder="Kompaniya yoki do'kon nomini qidiring..." />
-
-      <select id="categoryFilter" onchange="renderBrands()">
-        <option value="all">Barcha toifalar</option>
-        <option value="sut">Sut mahsulotlari</option>
-        <option value="savdo">Chakana savdo tarmog'i</option>
-        <option value="oziq">Oziq-ovqat ishlab chiqarish</option>
-      </select>
-
-      <div id="brandList"></div>
-
-      <div class="card" style="margin-top: 18px; margin-bottom: 0; background: #f8fafc;">
-        <div class="section-title">Har bir xaridor bilishi shart bo'lgan 3 ta asosiy qonuniy qoida</div>
-
-        <div class="rule-item">
-          <div class="rule-title">1. NARX TAFOVUTI QOIDASI</div>
-          <div class="rule-text">
-            Peshtaxtadagi narxnoma ommaviy oferta hisoblanadi. Kassada narx qimmat chiqsa, xaridor mahsulotni narxnomada ko'rsatilgan narxda sotib olish huquqiga ega.
-          </div>
-        </div>
-
-        <div class="rule-item">
-          <div class="rule-title">2. SIFATSIZ MAHSULOTNI ALMASHTIRISH YOKI PULINI QAYTARISH</div>
-          <div class="rule-text">
-            Nuqsonli yoki sifatsiz mahsulot aniqlanganda, xaridor uni sifatli mahsulotga almashtirishni yoki to'langan mablag'ni qaytarib olishni talab qilishi mumkin.
-          </div>
-        </div>
-
-        <div class="rule-item">
-          <div class="rule-title">3. KASSA CHEKINI TALAB QILISH</div>
-          <div class="rule-text">
-            Xarid vaqtida kassa yoki tovar chekini olish muhim — chek xarid va narxni tasdiqlovchi asosiy hujjat hisoblanadi.
-          </div>
-        </div>
+      <div class="text-[11px] text-slate-400">
+        Model: <strong class="text-slate-200">gemini-2.5-flash</strong> • Kalit kiritilsa, javoblar haqiqiy Gemini orqali keladi
       </div>
     </div>
   </div>
 
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== TAB 1: AI ASSISTANT + EVIDENCE + DISPATCH ==================== -->
+    <section id="view-advisor" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Left: Upload + AI Assistant Chat -->
+      <div class="lg:col-span-5 space-y-5">
+
+        <!-- 1. Receipt / Photo Dropzone -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-base font-bold text-slate-900">1. Dalil / Chek / Qadoq rasmi</h2>
+            <button type="button" onclick="loadSampleEvidence()" class="text-xs font-semibold text-blue-700 hover:underline">
+              Test chekni tashlash
+            </button>
+          </div>
+
+          <div id="drop-zone"
+               ondragover="handleDragOver(event)"
+               ondragleave="handleDragLeave(event)"
+               ondrop="handleDrop(event)"
+               onclick="document.getElementById('file-input').click()"
+               class="cursor-pointer rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 hover:bg-blue-50/50 transition p-4 text-center">
+            <input type="file" id="file-input" accept="image/*" capture="environment" onchange="handleFile(event)" class="hidden" />
+            <div id="drop-empty">
+              <div class="text-2xl mb-1">🧾</div>
+              <div class="text-xs sm:text-sm font-bold text-slate-800">Rasmni shu yerga tashlang yoki bosing</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Kassa cheki, narxnoma yoki qadoq yorlig'i</div>
+            </div>
+            <div id="drop-preview" class="hidden space-y-2">
+              <img id="preview-img" class="max-h-40 mx-auto rounded-lg border border-slate-200 object-contain bg-white" />
+              <div class="text-xs text-slate-600 flex items-center justify-center gap-3">
+                <span id="preview-name" class="font-semibold truncate max-w-[180px]"></span>
+                <button type="button" onclick="clearFile(event)" class="text-rose-600 font-bold hover:underline">O'chirish</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="ocr-box" class="hidden mt-3 rounded-xl bg-slate-900 text-slate-100 p-3 text-xs space-y-1">
+            <div class="flex justify-between font-semibold">
+              <span id="ocr-label" class="text-amber-300">OCR o'qilmoqda...</span>
+              <span id="ocr-pct" class="font-mono text-emerald-400">0%</span>
+            </div>
+            <div class="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden">
+              <div id="ocr-bar" class="bg-emerald-400 h-full transition-all" style="width: 0%"></div>
+            </div>
+            <pre id="ocr-text" class="hidden text-[11px] text-slate-300 whitespace-pre-wrap pt-1 max-h-20 overflow-y-auto"></pre>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 mt-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Savdo nuqtasi / Tadbirkor</label>
+              <input type="text" id="f-store" value="Buxoro Savdo Markazi" class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Mahsulot nomi</label>
+              <input type="text" id="f-product" value="Qadoqlangan sut 1L" class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Narxnoma narxi (so'm)</label>
+              <input type="number" id="f-shelf" value="18000" class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Chek narxi (so'm)</label>
+              <input type="number" id="f-receipt" value="19500" class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Interactive Gemini AI Assistant -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-base font-bold text-slate-900">2. Gemini AI Yordamchi</h2>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Xolis maslahatchi</span>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">
+            Xaridor yoki tadbirkor sifatida yozing — Gemini vaziyatni ikki tomonlama xolislik bilan tahlil qiladi.
+          </p>
+
+          <div id="chat-log" class="space-y-2.5 max-h-60 overflow-y-auto bg-slate-50 rounded-xl p-3 border border-slate-200 mb-3 text-xs sm:text-sm">
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+              <div class="font-bold text-blue-800 text-xs mb-0.5">FoodNorma Gemini Yordamchi</div>
+              Assalomu alaykum! Men xaridor va tadbirkor manfaatini xolis muvozanatlashtiruvchi AI yordamchiman. Vaziyatni yozing yoki savol bering.
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <input type="text" id="chat-input"
+                   placeholder="Masalan: Men tadbirkorman, kassa yangilanmay qolgan bo'lsa nima bo'ladi?"
+                   onkeydown="if(event.key==='Enter') sendToGemini()"
+                   class="flex-1 text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            <button type="button" id="ask-btn" onclick="sendToGemini()" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold transition">
+              So'rash
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Structured XAI Assessment + Upper Review Dispatch -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+
+          <!-- Verification Chain Stepper -->
+          <div class="mb-5">
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Tekshiruv va yuborish zanjiri:</div>
+            <div class="grid grid-cols-4 gap-2 text-center text-[11px] sm:text-xs font-bold">
+              <div class="p-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-900">
+                1. Gemini Tahlil
+                <div class="text-[10px] font-normal text-blue-700">Dalil + Xolislik</div>
+              </div>
+              <div class="p-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+                2. Yuqori Tekshiruv
+                <div class="text-[10px] font-normal text-amber-700">Ekspert ko'rib chiqadi</div>
+              </div>
+              <div class="p-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700">
+                3. Tadbirkor Izohi
+                <div class="text-[10px] font-normal text-slate-500">Tushuntirish olinadi</div>
+              </div>
+              <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                4. Raqobat Qo'mitasi
+                <div class="text-[10px] font-normal text-emerald-700">Tasdiqlangan xat</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- XAI Summary Box -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold text-blue-700 uppercase">AI Xolis Xulosasi</span>
+              <h3 id="out-category" class="text-lg sm:text-xl font-extrabold text-slate-900">Narx tafovuti / Tekshiruv kutilmoqda</h3>
+            </div>
+            <span id="out-verdict-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900">
+              Yuqori tekshiruv tavsiya etiladi
+            </span>
+          </div>
+
+          <!-- Fair Two-Sided Explanation -->
+          <div class="my-4 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-800 mb-1">Xaridor (klient) nuqtai nazaridan:</div>
+              <p id="out-consumer-view" class="text-slate-600 leading-relaxed">
+                Dalil va qonunchilik asosida xaridor huquqi hamda aniq harakat tartibi ko‘rsatiladi.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-800 mb-1">Tadbirkor / ishlab chiqaruvchi xolisligi:</div>
+              <p id="out-business-view" class="text-slate-600 leading-relaxed">
+                Darhol ayblov qo‘yilmaydi; texnik sabab yoki tadbirkor izohi hisobga olinadi.
+              </p>
+            </div>
+          </div>
+
+          <!-- Legal Reference -->
+          <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 mb-4 text-xs sm:text-sm">
+            <span class="font-bold text-blue-900">Huquqiy va tahliliy asos: </span>
+            <span id="out-law" class="text-slate-800">«Iste'molchilarning huquqlarini himoya qilish to'g'risida»gi Qonun va VMQ-59-son qaror.</span>
+          </div>
+
+          <!-- Letter Draft -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-slate-700 uppercase">
+                Yuqoriga yuboriladigan xat loyihasi (Avval tekshiruvdan o‘tadi)
+              </label>
+              <span class="text-[11px] text-slate-500">Tahrirlash mumkin</span>
+            </div>
+            <textarea id="out-letter" rows="4" class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 bg-slate-50 p-3 text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-600 focus:outline-none">O'zbekiston Respublikasi Raqobatni rivojlantirish va iste'molchilar huquqlarini himoya qilish qo'mitasiga (yuqori tekshiruv uchun yuborilmoqda). 'Buxoro Savdo Markazi' savdo nuqtasidagi 'Qadoqlangan sut 1L' mahsuloti bo'yicha holat qayd etildi. Tadbirkor izohi va dalillar bilan birga xolis tekshiruvdan o'tkazilishi so'raladi.</textarea>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+            <div class="text-xs text-slate-500">
+              Xat avval <strong>Yuqori tekshiruv</strong>ga tushadi, tasdiqlangach yuqoriga yuboriladi.
+            </div>
+            <button type="button" onclick="submitToUpperReview()" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold shadow transition">
+              ➤ Tekshiruv uchun yuqoriga yuborish
+            </button>
+          </div>
+          <div id="submit-toast" class="hidden mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: UPPER REVIEW QUEUE ==================== -->
+    <section id="view-review" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <h2 class="text-lg font-extrabold text-slate-900 mb-1">Yuqori Tekshiruv Navbati</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mb-4">
+          Yuborilgan xatlar avval shu yerda ko‘rib chiqiladi, tasdiqlangach Raqobat qo‘mitasiga o‘tadi.
+        </p>
+        <div id="review-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: COMPETITION COMMITTEE ==================== -->
+    <section id="view-committee" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <h2 class="text-lg font-extrabold text-slate-900 mb-1">Raqobat Qo'mitasiga Yuborilgan Xatlar</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mb-4">
+          Yuqori tekshiruvdan o‘tgan tasdiqlangan murojaatlar.
+        </p>
+        <div id="approved-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
   <script>
-    // Yangi Gemini API kalitni shu yerga qo'shtirnoq ichiga yozing (interfeysda ko'rinmaydi)
-    const GEMINI_API_KEY = "BU_YERGA_YANGI_GEMINI_KALITNI_YOZING";
     const GEMINI_MODEL = "gemini-2.5-flash";
+    let currentFile = null;
+    let currentBase64 = null;
+    let ocrExtracted = "";
 
-    let points = 145;
-    let totalCount = 1248;
-    let resolvedCount = 984;
-    let uploadedImageBase64 = null;
-    let uploadedImageMime = null;
+    let latestAssessment = {
+      category: "Narx tafovuti",
+      verdict: "Yuqori tekshiruv orqali aniqlashtiriladi",
+      consumerView: "Narxnoma va chek o‘rtasidagi tafovut bo‘yicha dalil qayd etildi.",
+      businessView: "Texnik xato yoki kassa bazasi yangilanmagani bo‘lishi mumkin; tadbirkor izohi bilan aniqlashtiriladi.",
+      law: "«Iste'molchilarning huquqlarini himoya qilish to'g'risida»gi Qonun va VMQ-59-son qaror."
+    };
 
-    const brands = [
+    let lettersQueue = [
       {
-        name: "Musaffo Sut Mahsulotlari",
-        category: "sut",
-        categoryLabel: "Sut mahsulotlari",
-        score: "4.9",
-        desc: "Murojaatlarga tezkor munosabat bildiradi va mahsulot sifat ko'rsatkichlarini muntazam yangilab boradi.",
-        rate: "98%",
-        responseTime: "2 soat"
+        id: "XAT-101",
+        store: "Sharq Oziq-ovqat",
+        product: "Qadoqlangan kefir",
+        category: "Yaroqlilik muddati",
+        stage: "Yuqori tekshiruvda",
+        fairNote: "Shoshilinch ayblov qo‘yilmasdan ekspert tekshiruviga yuborildi.",
+        letterText: "O'zbekiston Respublikasi Raqobat qo'mitasiga (tekshiruvga). 'Sharq Oziq-ovqat' do'konidagi 'Qadoqlangan kefir' holati bo'yicha xolis tekshiruv o'tkazish so'raladi."
       },
       {
-        name: "Korzinka Supermarketlar Tarmog'i",
-        category: "savdo",
-        categoryLabel: "Chakana savdo tarmog'i",
-        score: "4.8",
-        desc: "Narx tafovuti holatlari aniqlanganda kassada tezkor tekshiruv va tuzatish choralari ko'riladi.",
-        rate: "96%",
-        responseTime: "1.5 soat"
-      },
-      {
-        name: "Buxoro Don va Oziq-ovqat",
-        category: "oziq",
-        categoryLabel: "Oziq-ovqat ishlab chiqarish",
-        score: "4.5",
-        desc: "Qadoqlash va markirovka bo'yicha kelib tushgan tavsiyalar asosida ishlab chiqarish jarayonini takomillashtiradi.",
-        rate: "91%",
-        responseTime: "6 soat"
+        id: "XAT-102",
+        store: "Baraka Savdo",
+        product: "Import shokolad",
+        category: "Markirovka",
+        stage: "Yuqori tekshiruvda",
+        fairNote: "Tadbirkor tushuntiruvi va hujjatlari bilan birga ko‘rib chiqiladi.",
+        letterText: "O'zbekiston Respublikasi Raqobat qo'mitasiga (tekshiruvga). 'Baraka Savdo' savdo nuqtasidagi 'Import shokolad' yorlig'ini o'rganish so'raladi."
       }
     ];
 
-    function handlePhotoChange() {
-      const fileInput = document.getElementById("photoInput");
-      const preview = document.getElementById("photoPreview");
-      const file = fileInput.files && fileInput.files[0];
+    let approvedLetters = [
+      {
+        id: "XAT-099",
+        store: "Buxoro Market #2",
+        product: "Kungaboqar yog'i 1L",
+        category: "Narx tafovuti",
+        stage: "Tekshiruvdan o'tdi → Raqobat qo'mitasiga yuborildi",
+        letterText: "Tasdiqlangan xat: Dalillar bilan tasdiqlandi va kamchilikni bartaraf etishga yo'naltirildi."
+      }
+    ];
 
-      if (!file) {
-        uploadedImageBase64 = null;
-        uploadedImageMime = null;
-        preview.classList.add("hidden");
+    function initKeyUi() {
+      const saved = localStorage.getItem("foodnorma_gemini_key") || "";
+      document.getElementById("gemini-key-input").value = saved;
+      updateAiBadge(Boolean(saved));
+    }
+
+    function saveGeminiKey() {
+      const k = document.getElementById("gemini-key-input").value.trim();
+      if (!k) return;
+      localStorage.setItem("foodnorma_gemini_key", k);
+      updateAiBadge(true);
+      appendChat("Tizim", "Gemini API kalit saqlandi. Endi so‘rovlar haqiqiy Gemini (" + GEMINI_MODEL + ") ga yuboriladi.", false);
+    }
+
+    function clearGeminiKey() {
+      localStorage.removeItem("foodnorma_gemini_key");
+      document.getElementById("gemini-key-input").value = "";
+      updateAiBadge(false);
+    }
+
+    function updateAiBadge(isConnected) {
+      const badge = document.getElementById("ai-mode-badge");
+      if (isConnected) {
+        badge.textContent = "Gemini AI Ulangan (" + GEMINI_MODEL + ")";
+        badge.className = "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-400/25 text-emerald-200 border border-emerald-300/40";
+      } else {
+        badge.textContent = "Gemini Kalit Kiritilmagan";
+        badge.className = "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-200 border border-amber-300/30";
+      }
+    }
+
+    function switchTab(name) {
+      ['advisor', 'review', 'committee'].forEach(t => {
+        document.getElementById('view-' + t).classList.add('hidden');
+        const b = document.getElementById('tab-' + t);
+        b.classList.remove('bg-white', 'text-slate-900', 'shadow');
+        b.classList.add('text-white/90');
+      });
+      document.getElementById('view-' + name).classList.remove('hidden');
+      const active = document.getElementById('tab-' + name);
+      active.classList.add('bg-white', 'text-slate-900', 'shadow');
+      active.classList.remove('text-white/90');
+      renderQueues();
+    }
+
+    function handleDragOver(e) { e.preventDefault(); document.getElementById('drop-zone').classList.add('drop-active'); }
+    function handleDragLeave(e) { e.preventDefault(); document.getElementById('drop-zone').classList.remove('drop-active'); }
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById('drop-zone').classList.remove('drop-active');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) processFile(e.dataTransfer.files[0]);
+    }
+    function handleFile(e) {
+      if (e.target.files && e.target.files[0]) processFile(e.target.files[0]);
+    }
+    function clearFile(e) {
+      e.stopPropagation();
+      currentFile = null;
+      currentBase64 = null;
+      ocrExtracted = "";
+      document.getElementById('file-input').value = "";
+      document.getElementById('drop-preview').classList.add('hidden');
+      document.getElementById('drop-empty').classList.remove('hidden');
+      document.getElementById('ocr-box').classList.add('hidden');
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(",")[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function processFile(file) {
+      currentFile = file;
+      currentBase64 = await fileToBase64(file);
+
+      document.getElementById('drop-empty').classList.add('hidden');
+      document.getElementById('drop-preview').classList.remove('hidden');
+      document.getElementById('preview-name').textContent = file.name;
+      document.getElementById('preview-img').src = URL.createObjectURL(file);
+
+      const box = document.getElementById('ocr-box');
+      const label = document.getElementById('ocr-label');
+      const pct = document.getElementById('ocr-pct');
+      const bar = document.getElementById('ocr-bar');
+      const raw = document.getElementById('ocr-text');
+
+      box.classList.remove('hidden');
+      raw.classList.add('hidden');
+      label.textContent = "OCR o'qilmoqda...";
+      pct.textContent = "20%";
+      bar.style.width = "20%";
+
+      try {
+        if (window.Tesseract) {
+          const worker = await Tesseract.createWorker('eng+rus', 1, {
+            logger: m => {
+              if (m.status === 'recognizing text') {
+                const p = Math.round(m.progress * 100);
+                pct.textContent = p + "%";
+                bar.style.width = p + "%";
+              }
+            }
+          });
+          const { data: { text } } = await worker.recognize(file);
+          await worker.terminate();
+          ocrExtracted = text.trim();
+          label.textContent = "Rasmdan matn o'qildi:";
+          pct.textContent = "100%";
+          bar.style.width = "100%";
+          raw.textContent = ocrExtracted || "(Matn ajratildi)";
+          raw.classList.remove('hidden');
+        }
+      } catch (e) {
+        label.textContent = "Rasm biriktirildi";
+        pct.textContent = "OK";
+        bar.style.width = "100%";
+      }
+    }
+
+    function loadSampleEvidence() {
+      const c = document.createElement('canvas');
+      c.width = 440; c.height = 280;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 440, 280);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 18px monospace';
+      ctx.fillText('BUXORO SAVDO MARKAZI', 24, 40);
+      ctx.font = '15px monospace';
+      ctx.fillText('KASSA CHEKI #1048', 24, 72);
+      ctx.fillText('Mahsulot: Qadoqlangan sut 1L', 24, 110);
+      ctx.fillText('Narxnoma: 18 000 sum', 24, 145);
+      ctx.fillText('Kassa:    19 500 sum', 24, 175);
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText('JAMI: 19 500 SUM', 24, 220);
+      c.toBlob(blob => {
+        const f = new File([blob], 'test_chek_19500.png', { type: 'image/png' });
+        processFile(f);
+      }, 'image/png');
+    }
+
+    function appendChat(sender, msg, isUser) {
+      const log = document.getElementById('chat-log');
+      const div = document.createElement('div');
+      div.className = isUser
+        ? "bg-blue-700 text-white p-2.5 rounded-xl ml-8 text-xs sm:text-sm"
+        : "bg-white text-slate-800 p-2.5 rounded-xl border border-slate-200 mr-4 text-xs sm:text-sm";
+      div.innerHTML = `<div class="font-bold text-[11px] opacity-80 mb-0.5">${sender}</div>${msg}`;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    async function sendToGemini() {
+      const inp = document.getElementById("chat-input");
+      const userText = inp.value.trim();
+      if (!userText) return;
+
+      appendChat("Siz", userText, true);
+      inp.value = "";
+
+      const apiKey = (document.getElementById("gemini-key-input").value || localStorage.getItem("foodnorma_gemini_key") || "").trim();
+      if (!apiKey) {
+        appendChat(
+          "FoodNorma Gemini Yordamchi",
+          "Haqiqiy Gemini javob berishi uchun yuqoridagi <strong>Gemini API Key</strong> maydoniga kalitingizni kiriting va <strong>Saqlash</strong> tugmasini bosing.",
+          false
+        );
         return;
       }
 
-      uploadedImageMime = file.type || "image/jpeg";
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const dataUrl = e.target.result;
-        preview.src = dataUrl;
-        preview.classList.remove("hidden");
-        uploadedImageBase64 = dataUrl.split(",")[1] || null;
-      };
-      reader.readAsDataURL(file);
-    }
+      const btn = document.getElementById("ask-btn");
+      btn.disabled = true;
+      btn.textContent = "O'ylanmoqda...";
 
-    function switchTab(tabName, btn) {
-      document.getElementById("tab-advisor").classList.add("hidden");
-      document.getElementById("tab-analytics").classList.add("hidden");
-      document.getElementById("tab-rating").classList.add("hidden");
+      const store = document.getElementById("f-store").value;
+      const product = document.getElementById("f-product").value;
+      const shelf = document.getElementById("f-shelf").value;
+      const receipt = document.getElementById("f-receipt").value;
 
-      document.getElementById("tab-" + tabName).classList.remove("hidden");
+      const systemPrompt = `
+Siz FoodNorma AI platformasining xolis yordamchisiz.
+Asosiy tamoyilingiz:
+1) Na xaridorning asossiz ayblovini darhol haqiqat deb qabul qiling, na tadbirkorni yomonlang yoki chetlab o'ting.
+2) Ikki tomonni ham xolis ko'rib chiqing: xaridor huquqi va tadbirkor/ishlab chiqaruvchi tomonidagi ehtimoliy texnik/tashkiliy sabablarni (kassa yangilanmagani, yorliq noaniqligi, yetkazib beruvchi xatosi) muvozanatli baholang.
+3) Har qanday rasmiy murojaat yoki xat avval yuqori tekshiruvdan (ekspert/nazorat) o'tishi kerakligini eslatib turing.
+4) Javobni O'zbek tilida, aniq va samimiy bering.
 
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-    }
+Faqat quyidagi JSON formatda javob qaytaring (boshqa ortiqcha matn qo'shmang):
+{
+  "chat_reply": "Foydalanuvchiga to'g'ridan-to'g'ri xolis javob",
+  "category": "Holat toifasi",
+  "verdict": "Qisqa xulosa",
+  "consumer_view": "Xaridor nuqtai nazaridan xolis izoh",
+  "business_view": "Tadbirkor nuqtai nazaridan xolis izoh",
+  "law": "Qonunchilik va tekshiruv asosi",
+  "letter_draft": "Yuqori tekshiruvga yuboriladigan xat loyihasi"
+}
+      `.trim();
 
-    function fillSample(type) {
-      const input = document.getElementById("problemInput");
-      if (type === "price") {
-        input.value = "Do'konda mahsulot narxi 18 000 so'm edi, kassada esa 19 500 so'm to'ladim. Nima qilishim kerak?";
-      } else if (type === "expiry") {
-        input.value = "Mahsulot qadog'ida yaroqlilik muddatini aniq ko'ra olmadim, bu mahsulot sifatsizmi?";
-      } else if (type === "label") {
-        input.value = "Qadoqdagi markirovka ma'lumotlari o'qilmaydigan holatda bosilgan.";
-      } else if (type === "question") {
-        input.value = "Agar kassada chek berilmasa yoki narx noto'g'ri urilsa, xaridor qanday yo'l tutishi kerak?";
-      }
-    }
+      const contextText = `
+Savdo nuqtasi: ${store}
+Mahsulot: ${product}
+Narxnoma narxi: ${shelf} so'm
+Chek narxi: ${receipt} so'm
+OCR matni: ${ocrExtracted || "Yo'q"}
+Foydalanuvchi xabari: ${userText}
+      `.trim();
 
-    function extractNumbers(text) {
-      const matches = text.match(/\d[\d\s]{1,12}/g) || [];
-      return matches
-        .map(s => parseInt(s.replace(/\s+/g, ""), 10))
-        .filter(n => !Number.isNaN(n) && n > 0);
-    }
-
-    function smartLogicAI(text, hasImage) {
-      const lower = text.toLowerCase();
-      const nums = extractNumbers(text);
-
-      let problemType = "Iste'mol holati va huquqiy maslahat";
-      let detail = hasImage
-        ? "Matn va yuklangan rasm asosida holat dastlabki tekshirildi."
-        : "Kiritilgan matn mazmuni va savol mohiyati tahlil qilindi.";
-      let advice = "Xarid cheki va mahsulot rasmini saqlang, sotuvchidan aniq tushuntirish so'rang. Holat hal etilmasa, murojaatni rasmiylashtiring.";
-
-      if (nums.length >= 2 && (lower.includes("narx") || lower.includes("kassa") || lower.includes("so'm") || lower.includes("som") || lower.includes("to'la") || lower.includes("tola"))) {
-        const diff = Math.abs(nums[1] - nums[0]);
-        problemType = `Narx tafovuti (${diff.toLocaleString("uz-UZ")} so'm farq)`;
-        detail = `Ko'rsatilgan birinchi qiymat (${nums[0].toLocaleString("uz-UZ")} so'm) va ikkinchi qiymat (${nums[1].toLocaleString("uz-UZ")} so'm) o'rtasida ${diff.toLocaleString("uz-UZ")} so'm tafovut aniqlandi.`;
-        advice = "Mahsulot nomi, hajmi va birligi bir xil ekanligini solishtiring, narxnoma hamda kassa chekini rasmga olib saqlang va sotuvchidan farqni bartaraf etishni so'rang.";
-      } else if (lower.includes("narx") || lower.includes("kassa") || lower.includes("chek")) {
-        problemType = "Narx yoki kassa hisob-kitobi masalasi";
-        detail = "Narxnoma va kassa cheki o'rtasidagi moslikni tekshirish talab etiladi.";
-        advice = "Kassa chekini oling, peshtaxtadagi narx bilan solishtiring va tafovut bo'lsa sotuvchiga aniqlashtirish uchun murojaat qiling.";
-      } else if (lower.includes("muddat") || lower.includes("yaroqlilik") || lower.includes("sana")) {
-        problemType = "Yaroqlilik muddati va sana aniqligi";
-        detail = "Yaroqlilik muddati ko'rinmayotgan yoki shubha uyg'otayotgan holat aniqlandi. Bu darhol sifatsizlikni anglatmaydi, lekin qo'shimcha tekshiruv zarur.";
-        advice = "Qadoqning barcha tomonidagi ishlab chiqarish va yaroqlilik sanalarini tekshiring; aniq bo'lmasa, mahsulotni olishdan oldin aniqlik kiriting.";
-      } else if (lower.includes("markirovka") || lower.includes("qadoq") || lower.includes("yorliq")) {
-        problemType = "Markirovka va qadoq ma'lumotlari";
-        detail = "Mahsulot yorlig'i yoki markirovkasidagi ma'lumotlarning o'qilishi yoki to'liqligi bo'yicha holat qayd etildi.";
-        advice = "Markirovka va mahsulot qadog'ini aniq rasmga olib, ishlab chiqaruvchi hamda mahsulot turini ko'rsatgan holda tekshiruvga yuboring.";
-      } else if (lower.includes("qaytar") || lower.includes("almashtir") || lower.includes("sifatsiz") || lower.includes("nuqson")) {
-        problemType = "Sifatsiz yoki nuqsonli mahsulot bo'yicha huquq";
-        detail = "Sifatsiz yoki talabga javob bermaydigan mahsulot aniqlanganda xaridorning almashtirish yoki mablag'ni qaytarish huquqi bilan bog'liq holat.";
-        advice = "Kassa chekini va mahsulot nuqsonini tasdiqlovchi rasm/videoni saqlang, sotuvchiga talabingizni bildiring.";
-      }
-
-      return {
-        problemType,
-        detail,
-        advice
-      };
-    }
-
-    async function callGeminiAPI(apiKey, text, base64Img, mimeType) {
-      const promptText = [
-        "Sen FoodNorma AI — iste'molchilar huquqlari va mahsulot sifati bo'yicha aqlli maslahatchisan.",
-        "Foydalanuvchi murojaatini yoki savolini o'zbek tilida tahlil qil.",
-        "Javobni faqat quyidagi JSON formatida qaytar (boshqa ortiqcha matn yozma):",
-        '{"problemType":"...","detail":"...","advice":"..."}',
-        "Foydalanuvchi matni: " + text
-      ].join("\n");
-
-      const parts = [{ text: promptText }];
-      if (base64Img) {
+      const parts = [{ text: contextText }];
+      if (currentBase64 && currentFile) {
         parts.push({
           inlineData: {
-            mimeType: mimeType || "image/jpeg",
-            data: base64Img
+            mimeType: currentFile.type || "image/jpeg",
+            data: currentBase64
           }
         });
       }
 
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const response = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts }]
-        })
-      });
-
-      if (!response.ok) {
-        throw new Error("Gemini API error");
-      }
-
-      const data = await response.json();
-      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-      const cleaned = rawText.replace(/```json|```/gi, "").trim();
-
       try {
-        const parsed = JSON.parse(cleaned);
-        return {
-          problemType: parsed.problemType || "AI tahlil xulosasi",
-          detail: parsed.detail || cleaned,
-          advice: parsed.advice || "Holat bo'yicha dalillarni saqlang va tegishli tartibda murojaat qiling."
-        };
-      } catch {
-        return {
-          problemType: "AI maslahat javobi",
-          detail: cleaned || "Javob olindi.",
-          advice: "Chek, narxnoma va mahsulot rasmini saqlab qo'ying."
-        };
-      }
-    }
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+              contents: [{ role: "user", parts }],
+              generationConfig: { responseMimeType: "application/json", temperature: 0.4 }
+            })
+          }
+        );
 
-    async function analyzeProblem() {
-      const text = document.getElementById("problemInput").value.trim();
-      const box = document.getElementById("analysisResult");
-      const btn = document.getElementById("analyzeBtn");
-
-      if (!text && !uploadedImageBase64) {
-        box.classList.remove("hidden");
-        box.innerHTML = "<h3>Ma'lumot kiriting</h3><p>Tahlil qilish uchun holatni yozing yoki rasm yuklang.</p>";
-        return;
-      }
-
-      const effectiveText = text || "Yuklangan rasmni iste'molchi huquqlari va mahsulot sifati nuqtai nazaridan tahlil qiling.";
-      const hasValidKey = GEMINI_API_KEY && GEMINI_API_KEY !== "BU_YERGA_YANGI_GEMINI_KALITNI_YOZING";
-
-      btn.disabled = true;
-      btn.textContent = "Tahlil qilinmoqda...";
-      box.classList.remove("hidden");
-      box.innerHTML = "<h3>Tahlil jarayonida...</h3><p>Tizim holatni ko'rib chiqmoqda.</p>";
-
-      let outcome;
-      if (hasValidKey) {
-        try {
-          outcome = await callGeminiAPI(GEMINI_API_KEY, effectiveText, uploadedImageBase64, uploadedImageMime);
-        } catch {
-          outcome = smartLogicAI(effectiveText, Boolean(uploadedImageBase64));
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error?.message || "Gemini API xatosi");
         }
-      } else {
-        outcome = smartLogicAI(effectiveText, Boolean(uploadedImageBase64));
-      }
 
-      btn.disabled = false;
-      btn.textContent = "Tahlil qilish";
+        const rawJson = data.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+        const parsed = JSON.parse(rawJson);
 
-      box.innerHTML = `
-        <h3>Tahlil xulosasi</h3>
-        <p><strong>Aniqlangan holat:</strong> ${escapeHtml(outcome.problemType)}</p>
-        <p><strong>Sabab va izoh:</strong> ${escapeHtml(outcome.detail)}</p>
-        <p><strong>Tavsiya:</strong> ${escapeHtml(outcome.advice)}</p>
-        <button type="button" class="btn-success" onclick="submitReport()">Yuborish</button>
-        <button type="button" class="btn-secondary" onclick="copyComplaint('${escapeAttr(outcome.problemType)}')">Murojaat matnini nusxalash</button>
-        <div id="reportStatus" class="status-note"></div>
-      `;
-    }
+        appendChat("FoodNorma Gemini Yordamchi", parsed.chat_reply || "Javob olindi.", false);
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+        latestAssessment = {
+          category: parsed.category || "Xolis tahlil",
+          verdict: parsed.verdict || "Tekshiruvga yo'naltiriladi",
+          consumerView: parsed.consumer_view || latestAssessment.consumerView,
+          businessView: parsed.business_view || latestAssessment.businessView,
+          law: parsed.law || latestAssessment.law
+        };
 
-    function escapeAttr(str) {
-      return String(str).replace(/'/g, "").replace(/"/g, "");
-    }
-
-    function submitReport() {
-      points += 25;
-      totalCount += 1;
-      resolvedCount += 1;
-
-      document.getElementById("pointsDisplay").textContent = `Faol iste'molchi: ${points} «Rahmat» balli`;
-      document.getElementById("statTotal").textContent = totalCount.toLocaleString("uz-UZ");
-      document.getElementById("statResolved").textContent = resolvedCount.toLocaleString("uz-UZ");
-
-      const statusEl = document.getElementById("reportStatus");
-      if (statusEl) {
-        statusEl.textContent = "Murojaat qabul qilindi. Sizga +25 «Rahmat» balli qo'shildi.";
+        document.getElementById("out-category").textContent = latestAssessment.category;
+        document.getElementById("out-verdict-badge").textContent = latestAssessment.verdict;
+        document.getElementById("out-consumer-view").textContent = latestAssessment.consumerView;
+        document.getElementById("out-business-view").textContent = latestAssessment.businessView;
+        document.getElementById("out-law").textContent = latestAssessment.law;
+        if (parsed.letter_draft) {
+          document.getElementById("out-letter").value = parsed.letter_draft;
+        }
+      } catch (err) {
+        appendChat("Xato", "Gemini bilan bog'lanishda xato: " + err.message, false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "So'rash";
       }
     }
 
-    function copyComplaint(title) {
-      const text = `Murojaat: ${title}. Savdo nuqtasida aniqlangan holat bo'yicha qonunchilik doirasida tegishli chora ko'rilishini so'rayman.`;
-      navigator.clipboard?.writeText(text);
-      const statusEl = document.getElementById("reportStatus");
-      if (statusEl) {
-        statusEl.textContent = "Murojaat matni nusxalandi.";
-      }
-    }
+    function submitToUpperReview() {
+      const store = document.getElementById('f-store').value || "Savdo nuqtasi";
+      const product = document.getElementById('f-product').value || "Mahsulot";
+      const letterText = document.getElementById('out-letter').value;
 
-    function renderBrands() {
-      const q = document.getElementById("searchBrand").value.trim().toLowerCase();
-      const cat = document.getElementById("categoryFilter").value;
-      const list = document.getElementById("brandList");
-
-      const filtered = brands.filter(item => {
-        const matchCat = cat === "all" || item.category === cat;
-        const matchQuery = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
-        return matchCat && matchQuery;
+      const newId = "XAT-" + (103 + lettersQueue.length + approvedLetters.length);
+      lettersQueue.unshift({
+        id: newId,
+        store,
+        product,
+        category: latestAssessment.category,
+        stage: "Yuqori tekshiruvda",
+        fairNote: latestAssessment.businessView,
+        letterText
       });
 
-      if (filtered.length === 0) {
-        list.innerHTML = `<div class="rating-card"><p class="rating-desc">Mos natija topilmadi.</p></div>`;
-        return;
-      }
-
-      list.innerHTML = filtered.map(item => `
-        <div class="rating-card">
-          <div class="rating-top">
-            <span class="rating-name">${item.name}</span>
-            <span class="rating-score">★ ${item.score}</span>
-          </div>
-          <p class="rating-desc"><strong>Toifa:</strong> ${item.categoryLabel} — ${item.desc}</p>
-          <div class="rating-meta">
-            <span>Hal etish darajasi: ${item.rate}</span>
-            <span>O'rtacha javob vaqti: ${item.responseTime}</span>
-          </div>
-        </div>
-      `).join("");
+      renderQueues();
+      const toast = document.getElementById('submit-toast');
+      toast.textContent = `${newId} raqamli xat «Yuqori tekshiruv»ga yuborildi. Tasdiqlangach Raqobat qo‘mitasiga o‘tadi.`;
+      toast.classList.remove('hidden');
     }
 
-    renderBrands();
+    function approveLetter(id) {
+      const idx = lettersQueue.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const item = lettersQueue.splice(idx, 1)[0];
+      item.stage = "Tekshiruvdan o'tdi → Raqobat qo'mitasiga yuborildi";
+      approvedLetters.unshift(item);
+      renderQueues();
+    }
+
+    function returnForClarification(id) {
+      const item = lettersQueue.find(x => x.id === id);
+      if (!item) return;
+      item.stage = "Qo'shimcha izoh / tadbirkor tushuntiruvi kutilmoqda";
+      renderQueues();
+    }
+
+    function renderQueues() {
+      document.getElementById('pending-badge').textContent = lettersQueue.length;
+      const revEl = document.getElementById('review-list');
+      if (lettersQueue.length === 0) {
+        revEl.innerHTML = `<div class="text-sm text-slate-500 p-4 rounded-xl bg-slate-50 border border-slate-200">Hozircha tekshiruv kutayotgan xat yo'q.</div>`;
+      } else {
+        revEl.innerHTML = lettersQueue.map(item => `
+          <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/40 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-bold text-slate-900 text-sm">${item.id} • ${item.store} — <span class="text-blue-800">${item.category}</span></div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-200 text-amber-950">${item.stage}</span>
+            </div>
+            <div class="text-xs text-slate-700 bg-white p-2.5 rounded-lg border border-slate-200">${item.letterText}</div>
+            <div class="text-xs text-slate-600"><strong>Xolis izoh:</strong> ${item.fairNote}</div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button onclick="approveLetter('${item.id}')" class="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
+                ✓ Tekshiruvdan o'tkazish va yuqoriga yuborish
+              </button>
+              <button onclick="returnForClarification('${item.id}')" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold">
+                ↻ Izoh so'rash
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const appEl = document.getElementById('approved-list');
+      appEl.innerHTML = approvedLetters.map(item => `
+        <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/30 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-slate-900 text-sm">${item.id} • ${item.store} (${item.product})</div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">${item.stage}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700">${item.letterText}</p>
+        </div>
+      `).join('');
+    }
+
+    initKeyUi();
+    renderQueues();
   </script>
 </body>
 </html>
