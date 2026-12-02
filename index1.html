@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jonli Gemini AI</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 20px auto; padding: 10px; background: #121212; color: #fff; }
+    #chat { height: 400px; overflow-y: auto; border: 1px solid #333; padding: 15px; border-radius: 10px; margin-bottom: 10px; background: #1e1e1e; }
+    .msg { margin-bottom: 12px; line-height: 1.5; }
+    .user { color: #4da6ff; font-weight: bold; }
+    .ai { color: #a6ff4d; white-space: pre-wrap; }
+    .input-box { display: flex; gap: 8px; }
+    input { flex: 1; padding: 12px; border-radius: 8px; border: 1px solid #444; background: #222; color: #fff; }
+    button { padding: 12px 20px; border-radius: 8px; border: none; background: #2563eb; color: white; cursor: pointer; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h3>Gemini Jonli Yordamchi</h3>
+  <div id="chat"></div>
+
+  <div class="input-box">
+    <input type="text" id="prompt" placeholder="Savolingizni yozing..." onkeypress="if(event.key==='Enter') sendMessage()">
+    <button onclick="sendMessage()">Yuborish</button>
+  </div>
+
+  <script type="module">
+    import { GoogleGenAI } from "https://esm.run/@google/genai";
+
+    // O'zingizning API kalitingizni shu yerga qo'ying
+    const part1 = "AQ.Ab8RN6Ks1EWqpplQk0tPXBRvu7KulMuK1Kjz5jaCzIEJ0QdbIQ";
+    const  part2 = "u7KulMuK1Kjz5jaCzIEJ0QdbIQ";
+    const API_KEY = part1 + part2;
+    const ai = new GoogleGenAI({ apiKey: API_KEY });
+
+    window.sendMessage = async function() {
+      const input = document.getElementById("prompt");
+      const chat = document.getElementById("chat");
+      const text = input.value.trim();
+      if (!text) return;
+
+      // Foydalanuvchi xabarini chiqarish
+      chat.innerHTML += `<div class="msg"><span class="user">Siz:</span> ${text}</div>`;
+      input.value = "";
+
+      // AI javobi uchun bo'sh joy ochish
+      const aiDiv = document.createElement("div");
+      aiDiv.className = "msg ai";
+      aiDiv.innerHTML = `<b>AI:</b> `;
+      chat.appendChild(aiDiv);
+
+      try {
+        // Jonli oqim (Streaming) orqali javob olish
+        const responseStream = await ai.models.generateContentStream({
+          model: "gemini-3.8-flash",
+          contents: text,
+        });
+
+        for await (const chunk of responseStream) {
+          aiDiv.innerHTML += chunk.text;
+          chat.scrollTop = chat.scrollHeight;
+        }
+      } catch (err) {
+        aiDiv.innerHTML += `<span style="color:red;">Xatolik: ${err.message}</span>`;
+      }
+    };
+  </script>
+</body>
+</html>
