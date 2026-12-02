@@ -102,7 +102,7 @@
 
       <div class="flex items-center gap-2.5 flex-wrap">
         <div class="flex bg-slate-950/45 p-1 rounded-xl border border-white/15 text-[11px] font-extrabold">
-          <button onclick="setLang('uz_lat')" id="lang-uz_lat" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition">O‘zbekcha</button>
+          <button onclick="setLang('uz_lat')" id="lang-uz_lat" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition">Özbekçe</button>
           <button onclick="setLang('uz_cyr')" id="lang-uz_cyr" class="px-2.5 py-1 rounded-lg text-white/85 hover:text-white transition">Ўзбекча</button>
           <button onclick="setLang('ru')" id="lang-ru" class="px-2.5 py-1 rounded-lg text-white/85 hover:text-white transition">Русский</button>
         </div>
@@ -120,10 +120,10 @@
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
 
-    <!-- ==================== 1-BO‘LIM: SHIKOYAT VA TAHLIL ==================== -->
+    <!-- ==================== 1-BÖLİM: ŞİKOYAT VA TAHLİL ==================== -->
     <section id="view-submit" class="grid grid-cols-1 lg:grid-cols-12 gap-6 tab-anim">
 
-      <!-- Chap: Xabar yuborish formasi -->
+      <!-- Çap: Xabar yuboriş forması -->
       <div class="lg:col-span-5 space-y-5">
         <div class="card-3d bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200/90 space-y-4">
           <div class="flex items-center justify-between gap-2">
@@ -132,7 +132,7 @@
             </button>
           </div>
 
-          <!-- Rasm joylash + Sayt ichida rasmga tushirish -->
+          <!-- Rasm joylaç + Sayt içinde rasmga tüçiriç -->
           <div class="grid grid-cols-2 gap-2.5">
             <button type="button" onclick="document.getElementById('file-input').click()" id="btn-pick-photo"
                     class="py-2.5 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
@@ -146,7 +146,7 @@
             </button>
           </div>
 
-          <!-- Tezkor holat tugmalari -->
+          <!-- Tezkor holat tugmaları -->
           <div class="flex flex-wrap gap-1.5">
             <button type="button" onclick="applyQuickTag('price')" id="tag-price"
                     class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-900 transition"></button>
@@ -230,7 +230,7 @@
         </div>
       </div>
 
-      <!-- O‘ng: Tahlil va VMQ-59 jadvalga ta’sir -->
+      <!-- Öng: Tahlil va VMQ-59 jadvalga ta'sir -->
       <div class="lg:col-span-7 space-y-5">
         <div class="card-3d bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200/90 space-y-5">
 
@@ -303,7 +303,7 @@
       </div>
     </section>
 
-    <!-- ==================== 2-BO‘LIM: TEKSHIRUVCHILAR ==================== -->
+    <!-- ==================== 2-BÖLİM: TEKŞİRUVÇILAR ==================== -->
     <section id="view-experts" class="hidden space-y-5 tab-anim">
       <div class="card-3d bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200/90">
         <h2 id="exp-title" class="text-lg sm:text-xl font-black text-slate-900 mb-1"></h2>
@@ -312,7 +312,7 @@
       </div>
     </section>
 
-    <!-- ==================== 3-BO‘LIM: REJA JADVALI VA OYLIK ISHLAR ==================== -->
+    <!-- ==================== 3-BÖLİM: REJA JADVALI VA OYLİK İŞLAR ==================== -->
     <section id="view-reja" class="hidden space-y-6 tab-anim">
 
       <div class="card-3d bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200/90 space-y-4">
@@ -422,91 +422,91 @@
 
     const I18N = {
       uz_lat: {
-        badgeVmq: "VMQ-59 • Aqlli Tekshiruv Jadvali",
-        tagline: "Do‘kondagi holatni yuboring — tizim tekshiradi va kerak bo‘lsa rejaga qo‘shadi",
-        tab1: "1. Shikoyat va Tahlil",
-        tab2: "2. Tekshiruvchilar",
-        tab3: "3. Reja Jadvali va Oylik Ishlar",
+        badgeVmq: "VMQ-59 • Aqlli Tekşiruv Jadvali",
+        tagline: "Dökondagi holatni yuboring — tizim tekşiradi va kerak bölsa rejaga qöşadi",
+        tab1: "1. Şikoyat va Tahlil",
+        tab2: "2. Tekşiruvçilar",
+        tab3: "3. Reja Jadvali va Oylik İşlar",
         rahmat: "Yordam ballari",
         ptsSuffix: " ball",
-        formTitle: "Do‘kondagi holat haqida xabar bering",
-        sampleBtn: "Namuna chek qo‘yish",
-        pickPhoto: "Rasm joylash",
-        takePhoto: "Rasmga tushirish",
+        formTitle: "Dökondagi holat haqida xabar bering",
+        sampleBtn: "Namuna çek qöyiş",
+        pickPhoto: "Rasm joylaş",
+        takePhoto: "Rasmga tüçiriç",
         tagPrice: "Narx farqi",
-        tagExpiry: "Muddat shubhali",
+        tagExpiry: "Muddat çubhali",
         tagMarking: "Belgi / markirovka",
-        dropTitle: "Rasmni shu yerga tashlang yoki «Rasm joylash / Rasmga tushirish»ni bosing",
-        dropSub: "Chek, narxnoma yoki mahsulot rasmi",
-        clearFile: "O‘chirish",
-        ocrReading: "Rasmdagi yozuvlar o‘qilyapti...",
-        ocrDone: "Rasmdan o‘qilgan so‘z va raqamlar:",
-        ocrAttached: "Rasm joylandi",
+        dropTitle: "Rasmni çu yerga taşlang yoki «Rasm joylaş / Rasmga tüçiriç»ni bosing",
+        dropSub: "Çek, narxnoma yoki mahsulot rasmi",
+        clearFile: "Öçiriç",
+        ocrReading: "Rasmdagi yozuvlar öqilyapti...",
+        ocrDone: "Rasmdan öqilgan söz va raqamlar:",
+        ocrAttached: "Rasm joylandı",
         lblAttachedPhoto: "Joylangan rasm dalili",
-        photoCaption: (name) => `Fayl: ${name} — tekshiruvga ilova qilindi.`,
-        lblRegion: "Viloyat / Shahar",
+        photoCaption: (name) => `Fayl: ${name} — tekşiruvga ilova qilındı.`,
+        lblRegion: "Viloyat / Çahar",
         lblCategory: "Mahsulot turi",
-        lblStore: "Do‘kon nomi *",
+        lblStore: "Dökon nomi *",
         phStore: "Masalan: Mega Market",
         lblProduct: "Mahsulot nomi *",
         phProduct: "Masalan: Sut 1 litr",
-        lblShelf: "Peshtaxtadagi narx (so‘m)",
+        lblShelf: "Peçtaxtadagi narx (söm)",
         phShelf: "Masalan: 18000",
-        lblReceipt: "Chekdagi narx (so‘m)",
+        lblReceipt: "Çekdagi narx (söm)",
         phReceipt: "Masalan: 19500",
-        lblDesc: "Nima bo‘lganini oddiy qilib yozing",
-        phDesc: "Masalan: Narxi chekda qimmat chiqdi yoki muddati shubhali...",
-        errRequired: "Iltimos, «Do‘kon nomi» va «Mahsulot nomi»ni yozing.",
-        submitBtn: "YUBORISH VA TEKSHIRISH",
-        noticeSent: (id, pts) => `<div><strong>Xabar qabul qilindi (${id})!</strong> Tekshiruvchilar tasdiqlasa, <strong>3-bo‘limdagi jadval</strong> avtomatik yangilanadi.</div><div>Sizga <strong>+10 yordam bali</strong> berildi (jami: ${pts} ball).</div>`,
-        pipelineTitle: "Xabar qanday ishlaydi (4 qadam):",
-        st1: "01. Tezkor Tahlil", st1s: "Sababni aniqlash",
-        st2: "02. Tekshiruv", st2s: "Dalilni ko‘rish",
-        st3: "03. Oylik Kuzatuv", st3s: "Ko‘p uchrasa — muhim",
-        st4: "04. Reja Jadvali", st4s: "Avtomat qo‘shiladi",
-        xaiKicker: "Tizim xulosasi",
-        waitingTitle: "Hali ma’lumot kiritilmadi",
-        waitingPill: "Ma’lumot kiriting",
-        waitingReason: "Chap tomonga do‘kon, mahsulot, narx yoki rasm kiritsangiz, sabab shu yerda ko‘rinadi.",
-        waitingFair: "Biz xaridorning ham, tadbirkorning ham haqqini adolatli ko‘rib chiqamiz — shoshilinch ayblov qo‘ymaymiz.",
-        waitingAdvice: "Chek yoki qadoq rasmini qo‘shsangiz, ish tezroq ko‘rib chiqiladi.",
-        waitingImpact: (reg, cat, m) => `«${reg}» hududida «${cat}» bo‘yicha odatdagi reja oyi: ${m}. Tasdiqlansa, dekabr oyiga qo‘shimcha tekshiruv qo‘shiladi.`,
-        lblReason: "Nima sababdan shunday bo‘ldi?",
-        lblFair: "Xolis qarash:",
+        lblDesc: "Nima bölganini oddiy qilib yozing",
+        phDesc: "Masalan: Narxi çekda qimmat çiqdi yoki muddati çubhali...",
+        errRequired: "İltimos, «Dökon nomi» va «Mahsulot nomi»ni yozing.",
+        submitBtn: "YUBORİÇ VA TEKŞİRİÇ",
+        noticeSent: (id, pts) => `<div><strong>Xabar qabul qilındı (${id})!</strong> Tekşiruvçilar tasdiqlasa, <strong>3-bölimdagi jadval</strong> avtomatik yangilanadi.</div><div>Sizga <strong>+10 yordam bali</strong> berildi (jami: ${pts} ball).</div>`,
+        pipelineTitle: "Xabar qanday işlaydi (4 qadam):",
+        st1: "01. Tezkor Tahlil", st1s: "Sababni aniql aç",
+        st2: "02. Tekşiruv", st2s: "Dalilni köriç",
+        st3: "03. Oylik Kuzatuv", st3s: "Köp uçrasa — muhim",
+        st4: "04. Reja Jadvali", st4s: "Avtomat qöşiladi",
+        xaiKicker: "Tizim xulosası",
+        waitingTitle: "Hali malumot kiritilmadi",
+        waitingPill: "Malumot kiriting",
+        waitingReason: "Çap tomonga dökon, mahsulot, narx yoki rasm kiritsangiz, sabab çu yerda körinadi.",
+        waitingFair: "Biz xaridorning ham, tadbirkorning ham haqqini adolatli körib çiqamiz — çoçilinç ayblov qöymaymiz.",
+        waitingAdvice: "Çek yoki qadoq rasmini qöşsangiz, iş tezroq körib çiqiladi.",
+        waitingImpact: (reg, cat, m) => `«${reg}» hududida «${cat}» böyiça odatdagi reja oyi: ${m}. Tasdiqlansa, dekabr oyiga qöçimça tekşiruv qöşiladi.`,
+        lblReason: "Nima sababdan çunday böldi?",
+        lblFair: "Xolis qaraç:",
         lblAdvice: "Maslahat: ",
-        lblImpact: "Reja jadvaliga qanday ta’sir qiladi?",
-        lblLetter: "Rasmiy murojaat matni (tayyor shablon)",
-        expTitle: "Kelib tushgan xabarlarni tekshirish",
-        expSub: "Tasdiqlash bosilsa, 3-bo‘limdagi jadval hamda yillik tekshiruvlar soni o‘zi yangilanadi.",
-        expEmpty: "Hozircha tekshiruv kutayotgan xabar yo‘q.",
-        expStatus: "Tekshiruvda",
-        expBtn: "✓ Tasdiqlash va Jadvalga qo‘shish",
-        rejaBadge: "VMQ-59 • 2026-YILGI TEKSHIRUV REJA JADVALI",
-        rejaTitle: "Do‘konlardagi oziq-ovqat va boshqa mahsulotlarni tekshirish jadvali",
-        rejaDesc: "Yil boshida tasdiqlangan asosiy jadval (330 ta tekshiruv). Odamlar xabari tasdiqlanganda, zarur joyga qo‘shimcha tekshiruv o‘zi qo‘shiladi.",
-        lblMonthFilter: "Oy bo‘yicha ko‘rish",
-        monthAll: "Barcha oylar",
+        lblImpact: "Reja jadvaliga qanday tasir qiladi?",
+        lblLetter: "Rasmiy murojaat matni (tayyor çablon)",
+        expTitle: "Kelib tüçgan xabarlarni tekşiriç",
+        expSub: "Tasdiqlac bosilsa, 3-bölimdagi jadval hamda yillik tekşiruvlar soni özi yangilanadi.",
+        expEmpty: "Hozirça tekşiruv kutayotgan xabar yöq.",
+        expStatus: "Tekşiruvda",
+        expBtn: "✓ Tasdiqlac va Jadvalga qöçiç",
+        rejaBadge: "VMQ-59 • 2026-YİLGİ TEKŞİRUV REJA JADVALİ",
+        rejaTitle: "Dökonlardagi oziq-ovqat va boçqa mahsulotlarni tekşiriç jadvali",
+        rejaDesc: "Yil boçida tasdiqlangan asosiy jadval (330 ta tekşiruv). Odamlar xabari tasdiqlanganda, zarur joyga qöçimça tekşiruv özi qöşiladi.",
+        lblMonthFilter: "Oy böyiça köriç",
+        monthAll: "Barça oylar",
         monthDec: "Dekabr (Joriy oy)",
         legendBase: "Asosiy yillik reja",
-        legendAi: "Xabarlar asosida qo‘shilgan qo‘shimcha tekshiruv",
-        colNo: "№", colRegion: "Hudud", colAvg: "Oyiga o‘rtacha", colYear: "Yillik jami",
-        totalLabel: "JAMI (14 hudud + Markaz)",
-        totalNote: (base, ai) => `Asosiy reja: ${base} ta • Qo‘shimcha qo‘shilgan: +${ai} ta`,
-        note1: "<strong>1-izoh:</strong> VMQ-59 qarori tartibiga ko‘ra jadvalga o‘zgartirish kiritish mumkin.",
-        note3: "<strong>3-izoh:</strong> Aholi va tashkilotlar murojaatiga asosan qo‘shimcha tekshiruv o‘tkazish mumkin.",
-        mwTitle: "Har oylik bajarilgan va qo‘shilgan ishlar ro‘yxati",
-        mwSub: "Tasdiqlangan xabarlar bo‘yicha jadvalga qanday o‘zgartirish kiritilgani shu yerda ko‘rinadi.",
-        mwBadge: "O‘zi yangilanadi",
-        mwEmpty: "Hozircha tasdiqlangan o‘zgarish yo‘q. 1-bo‘limda xabar yuborib, 2-bo‘limda tasdiqlang.",
-        mwhMonth: "Sana / Oy", mwhReg: "Hudud", mwhTarget: "Do‘kon va mahsulot", mwhIssue: "Aniqlangan holat", mwhBase: "Oldingi reja oyi", mwhAi: "Jadvalga qo‘shilgan o‘zgarish", mwhSt: "Holat",
-        stDone: "Tasdiqlandi • Qo‘shildi",
-        aiAddedCell: (prod) => `DEKABR (Qo‘shimcha tekshiruv — ${prod})`,
-        aiAddedWork: (cat) => `«${cat}» bo‘limiga Dekabr tekshiruvi qo‘shildi`,
-        camTitle: "Sayt ichida rasmga tushirish",
-        switchCam: "🔄 Kamerani almashtirish",
-        cancelCam: "Bekor qilish",
-        snapCam: "📸 Rasmga olish",
-        camErr: "Kamerani ochib bo‘lmadi. Brauzer ruxsatini tekshiring yoki «Rasm joylash» tugmasidan foydalaning."
+        legendAi: "Xabarlar asosida qöçilgan qöçimça tekşiruv",
+        colNo: "№", colRegion: "Hudud", colAvg: "Oyiga örtaca", colYear: "Yillik jami",
+        totalLabel: "JAMİ (14 hudud + Markaz)",
+        totalNote: (base, ai) => `Asosiy reja: ${base} ta • Qöçimça qöçilgan: +${ai} ta`,
+        note1: "<strong>1-izoh:</strong> VMQ-59 qarori tartibiga köra jadvalga özgaritiç kiritiç mumkin.",
+        note3: "<strong>3-izoh:</strong> Aholi va taşkilotlar murojaatiga asosan qöçimça tekşiruv ötkaziç mumkin.",
+        mwTitle: "Har oylik bajarilgan va qöçilgan işlar röyxati",
+        mwSub: "Tasdiqlangan xabarlar böyiça jadvalga qanday özgaritiç kiritilgani çu yerda körinadi.",
+        mwBadge: "Özi yangilanadi",
+        mwEmpty: "Hozirça tasdiqlangan özgaric yöq. 1-bölimda xabar yuborib, 2-bölimda tasdiqlang.",
+        mwhMonth: "Sana / Oy", mwhReg: "Hudud", mwhTarget: "Dökon va mahsulot", mwhIssue: "Aniqlangan holat", mwhBase: "Oldingi reja oyi", mwhAi: "Jadvalga qöçilgan özgaric", mwhSt: "Holat",
+        stDone: "Tasdiqlandı • Qöşıldı",
+        aiAddedCell: (prod) => `DEKABR (Qöçimça tekşiruv — ${prod})`,
+        aiAddedWork: (cat) => `«${cat}» bölimiga Dekabr tekşiruvi qöşıldı`,
+        camTitle: "Sayt içinde rasmga tüçiriç",
+        switchCam: "🔄 Kamerani almaçtiriç",
+        cancelCam: "Bekor qiliç",
+        snapCam: "📸 Rasmga oliç",
+        camErr: "Kamerani oçib bölmadi. Brauzer ruxsatini tekşiring yoki «Rasm joylaş» tugmasidan foydalaning."
       },
       uz_cyr: {
         badgeVmq: "ВМҚ-59 • Ақлли Текширув Жадвали",
@@ -687,29 +687,29 @@
     const REGIONS = [
       { key: "Buxoro viloyati", uz_lat: "Buxoro viloyati", uz_cyr: "Бухоро вилояти", ru: "Бухарская область" },
       { key: "Navoiy viloyati", uz_lat: "Navoiy viloyati", uz_cyr: "Навоий вилояти", ru: "Навоийская область" },
-      { key: "Toshkent shahar", uz_lat: "Toshkent shahar", uz_cyr: "Тошкент шаҳар", ru: "г. Ташкент" },
+      { key: "Toshkent shahar", uz_lat: "Toçkent çahar", uz_cyr: "Тошкент шаҳар", ru: "г. Ташкент" },
       { key: "Samarqand viloyati", uz_lat: "Samarqand viloyati", uz_cyr: "Самарқанд вилояти", ru: "Самаркандская область" },
       { key: "Andijon viloyati", uz_lat: "Andijon viloyati", uz_cyr: "Андижон вилояти", ru: "Андижанская область" },
-      { key: "Farg'ona viloyati", uz_lat: "Farg‘ona viloyati", uz_cyr: "Фарғона вилояти", ru: "Ферганская область" },
+      { key: "Farg'ona viloyati", uz_lat: "Farğona viloyati", uz_cyr: "Фарғона вилояти", ru: "Ферганская область" },
       { key: "Namangan viloyati", uz_lat: "Namangan viloyati", uz_cyr: "Наманган вилояти", ru: "Наманганская область" },
-      { key: "Qashqadaryo viloyati", uz_lat: "Qashqadaryo viloyati", uz_cyr: "Қашқадарё вилояти", ru: "Кашкадарьинская область" },
+      { key: "Qashqadaryo viloyati", uz_lat: "Qaşqadaryo viloyati", uz_cyr: "Қашқадарё вилояти", ru: "Кашкадарьинская область" },
       { key: "Xorazm viloyati", uz_lat: "Xorazm viloyati", uz_cyr: "Хоразм вилояти", ru: "Хорезмская область" },
       { key: "Surxondaryo viloyati", uz_lat: "Surxondaryo viloyati", uz_cyr: "Сурхондарё вилояти", ru: "Сурхандарьинская область" },
       { key: "Jizzax viloyati", uz_lat: "Jizzax viloyati", uz_cyr: "Жиззах вилояти", ru: "Джизакская область" },
       { key: "Sirdaryo viloyati", uz_lat: "Sirdaryo viloyati", uz_cyr: "Сирдарё вилояти", ru: "Сирдарьинская область" },
-      { key: "Toshkent viloyati", uz_lat: "Toshkent viloyati", uz_cyr: "Тошкент вилояти", ru: "Ташкентская область" },
-      { key: "Qoraqalpog'iston Respublikasi", uz_lat: "Qoraqalpog‘iston Resp.", uz_cyr: "Қорақалпоғистон Респ.", ru: "Республика Каракалпакстан" }
+      { key: "Toshkent viloyati", uz_lat: "Toçkent viloyati", uz_cyr: "Тошкент вилояти", ru: "Ташкентская область" },
+      { key: "Qoraqalpog'iston Respublikasi", uz_lat: "Qoraqalpöğiston Resp.", uz_cyr: "Қорақалпоғистон Респ.", ru: "Республика Каракалпакстан" }
     ];
 
     const CATEGORIES = {
       sut: { uz_lat: "Sut va sut mahsulotlari", uz_cyr: "Сут ва сут маҳсулотлари", ru: "Молоко и молочные продукты" },
-      yog: { uz_lat: "O‘simlik yog‘i", uz_cyr: "Ўсимлик ёғи", ru: "Растительное масло" },
-      gosht: { uz_lat: "Go‘sht mahsulotlari", uz_cyr: "Гўшт маҳсулотлари", ru: "Мясная продукция" },
+      yog: { uz_lat: "Ösimlik yöği", uz_cyr: "Ўсимлик ёғи", ru: "Растительное масло" },
+      gosht: { uz_lat: "Göçt mahsulotlari", uz_cyr: "Гўшт маҳсулотлари", ru: "Мясная продукция" },
       non: { uz_lat: "Non mahsuloti (qolipli)", uz_cyr: "Нон маҳсулоти (қолипли)", ru: "Хлеб формовой" },
-      ichimlik: { uz_lat: "Gazli va energetik ichimliklar", uz_cyr: "Газли ва энергетик ичимликлар", ru: "Газированные и энерг. напитки" },
+      ichimlik: { uz_lat: "Gazli va energetik içimliklar", uz_cyr: "Газли ва энергетик ичимликлар", ru: "Газированные и энерг. напитки" },
       un: { uz_lat: "Un va dukkakli mahsulotlar", uz_cyr: "Ун ва дуккакли маҳсулотлар", ru: "Мука и бобовые" },
-      tuz: { uz_lat: "Osh tuzi", uz_cyr: "Ош тузи", ru: "Поваренная соль" },
-      qurilish: { uz_lat: "Qurilish mollari", uz_cyr: "Қурилиш моллари", ru: "Строительные товары" }
+      tuz: { uz_lat: "Oç tuzi", uz_cyr: "Ош тузи", ru: "Поваренная соль" },
+      qurilish: { uz_lat: "Quriliç mollari", uz_cyr: "Қурилиш моллари", ru: "Строительные товары" }
     };
 
     let rejaRows = [
@@ -727,7 +727,7 @@
       { no: 12, region: "Farg'ona viloyati", avg: 2, yearPlan: 22, sut: "aprel", yog: "oktabr", gosht: "mart", non: "may", ichimlik: "iyun", un: "iyul", tuz: "fevral", qurilish: "yanvar", aiUpdates: {} },
       { no: 13, region: "Xorazm viloyati", avg: 2, yearPlan: 22, sut: "may", yog: "noyabr", gosht: "aprel", non: "dekabr", ichimlik: "iyul", un: "avgust", tuz: "—", qurilish: "fevral", aiUpdates: {} },
       { no: 14, region: "Toshkent shahar", avg: 3, yearPlan: 34, sut: "iyun", yog: "dekabr", gosht: "may, iyul", non: "mart", ichimlik: "avgust", un: "sentabr", tuz: "sentabr", qurilish: "mart, oktabr", aiUpdates: {} },
-      { no: 15, region: "Markaziy apparat", avg: 1, yearPlan: 12, sut: "—", yog: "Har chorakda", gosht: "—", non: "—", ichimlik: "—", un: "—", tuz: "—", qurilish: "—", aiUpdates: {} }
+      { no: 15, region: "Markaziy apparat", avg: 1, yearPlan: 12, sut: "—", yog: "Har çorakda", gosht: "—", non: "—", ichimlik: "—", un: "—", tuz: "—", qurilish: "—", aiUpdates: {} }
     ];
 
     let monthlyPracticalWork = [];
@@ -737,19 +737,19 @@
         id: "FN-101",
         region: "Buxoro viloyati",
         colKey: "sut",
-        store: "Sharq Oziq-ovqat",
+        store: "Çarq Oziq-ovqat",
         product: "Qadoqlangan kefir 1L",
         issueType: "expiry",
-        letter: "Raqobat qo‘mitasiga: «Sharq Oziq-ovqat» (Buxoro) do‘konidagi «Qadoqlangan kefir 1L» yaroqlilik muddati bo‘yicha tekshiruv taklifi."
+        letter: "Raqobat qömitasiga: «Çarq Oziq-ovqat» (Buxoro) dökonidagi «Qadoqlangan kefir 1L» yaroqlilik muddati böyiça tekşiruv taklifi."
       },
       {
         id: "FN-102",
         region: "Samarqand viloyati",
         colKey: "ichimlik",
         store: "Baraka Savdo",
-        product: "Energetik ichimlik 0.5L",
+        product: "Energetik içimlik 0.5L",
         issueType: "marking",
-        letter: "Raqobat qo‘mitasiga: «Baraka Savdo» (Samarqand) do‘konidagi «Energetik ichimlik 0.5L» belgisi bo‘yicha tekshiruv taklifi."
+        letter: "Raqobat qömitasiga: «Baraka Savdo» (Samarqand) dökonidagi «Energetik içimlik 0.5L» belgisi böyiça tekşiruv taklifi."
       }
     ];
 
@@ -778,8 +778,8 @@
       if (!raw) return "";
       return raw
         .split(/\r?\n/)
-        .map(line => line.replace(/[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ0-9.,:%\-–—’‘\s]/g, " ").replace(/\s+/g, " ").trim())
-        .filter(line => line.replace(/[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ0-9]/g, "").length >= 3)
+        .map(line => line.replace(/[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳÇçĞğÖöŞş0-9.,:%\-–—’‘\s]/g, " ").replace(/\s+/g, " ").trim())
+        .filter(line => line.replace(/[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳÇçĞğÖöŞş0-9]/g, "").length >= 3)
         .join("\n");
     }
 
@@ -790,13 +790,13 @@
           ? "Цена на ценнике и в чеке отличается."
           : currentLang === 'uz_cyr'
           ? "Пештахта ва чек нархида фарқ бор."
-          : "Peshtaxta va chek narxida farq bor.";
+          : "Peçtaxta va çek narxida farq bor.";
       } else if (type === 'expiry') {
         descEl.value = currentLang === 'ru'
           ? "Сомнительный срок годности на упаковке."
           : currentLang === 'uz_cyr'
           ? "Қадоқдаги яроқлилик муддати шубҳали."
-          : "Qadoqdagi yaroqlilik muddati shubhali.";
+          : "Qadoqdagi yaroqlilik muddati çubhali.";
       } else if (type === 'marking') {
         descEl.value = currentLang === 'ru'
           ? "Проблема с маркировкой товара."
@@ -908,8 +908,8 @@
         <option value="mart">${currentLang === 'ru' ? 'Март' : currentLang === 'uz_cyr' ? 'Март' : 'Mart'}</option>
         <option value="aprel">${currentLang === 'ru' ? 'Апрель' : currentLang === 'uz_cyr' ? 'Апрел' : 'Aprel'}</option>
         <option value="may">${currentLang === 'ru' ? 'Май' : currentLang === 'uz_cyr' ? 'Май' : 'May'}</option>
-        <option value="iyun">${currentLang === 'ru' ? 'Июнь' : currentLang === 'uz_cyr' ? 'Июн' : 'Iyun'}</option>
-        <option value="iyul">${currentLang === 'ru' ? 'Июль' : currentLang === 'uz_cyr' ? 'Июл' : 'Iyul'}</option>
+        <option value="iyun">${currentLang === 'ru' ? 'Июнь' : currentLang === 'uz_cyr' ? 'Июн' : 'İyun'}</option>
+        <option value="iyul">${currentLang === 'ru' ? 'Июль' : currentLang === 'uz_cyr' ? 'Июл' : 'İyul'}</option>
         <option value="avgust">${currentLang === 'ru' ? 'Август' : currentLang === 'uz_cyr' ? 'Август' : 'Avgust'}</option>
         <option value="sentabr">${currentLang === 'ru' ? 'Сентябрь' : currentLang === 'uz_cyr' ? 'Сентябр' : 'Sentabr'}</option>
         <option value="oktabr">${currentLang === 'ru' ? 'Октябрь' : currentLang === 'uz_cyr' ? 'Октябр' : 'Oktabr'}</option>
@@ -1035,7 +1035,7 @@
       }, "image/jpeg", 0.92);
     }
 
-    /* ==================== FAYL VA MATN O‘QISH ==================== */
+    /* ==================== FAYL VA MATN ÖQİÇ ==================== */
     function handleDragOver(e) { e.preventDefault(); document.getElementById('drop-zone').classList.add('drop-active'); }
     function handleDragLeave(e) { e.preventDefault(); document.getElementById('drop-zone').classList.remove('drop-active'); }
     function handleDrop(e) {
@@ -1128,7 +1128,7 @@
       document.getElementById('f-product').value = "Sut 1 litr";
       document.getElementById('f-shelf').value = "18000";
       document.getElementById('f-receipt').value = "19500";
-      document.getElementById('f-desc').value = "Peshtaxtada 18 000 so‘m yozilgan, chekda 19 500 so‘m chiqdi.";
+      document.getElementById('f-desc').value = "Peçtaxtada 18 000 söm yozilgan, çekda 19 500 söm çiqdi.";
 
       const c = document.createElement('canvas');
       c.width = 440; c.height = 240;
@@ -1186,48 +1186,48 @@
           currentAnalysis = {
             region, colKey, colTitle, regTitle, baseMonth,
             issueType: "expiry",
-            category: currentLang === 'ru' ? "Сомнение по сроку годности" : currentLang === 'uz_cyr' ? "Яроқлилик муддатига шубҳа" : "Yaroqlilik muddatiga shubha",
-            pill: currentLang === 'ru' ? "На проверку" : currentLang === 'uz_cyr' ? "Текширувга" : "Tekshiruvga",
-            reason: currentLang === 'ru' ? "Указано подозрение на дату годности товара." : currentLang === 'uz_cyr' ? "Маҳсулот санаси ёки муддати борасида шубҳа белгиланди." : "Mahsulot sanasi yoki muddati bo‘yicha shubha qayd etildi.",
+            category: currentLang === 'ru' ? "Сомнение по сроку годности" : currentLang === 'uz_cyr' ? "Яроқлилик муддатига шубҳа" : "Yaroqlilik muddatiga çubha",
+            pill: currentLang === 'ru' ? "На проверку" : currentLang === 'uz_cyr' ? "Текширувга" : "Tekşiruvga",
+            reason: currentLang === 'ru' ? "Указано подозрение на дату годности товара." : currentLang === 'uz_cyr' ? "Маҳсулот санаси ёки муддати борасида шубҳа белгиланди." : "Mahsulot sanasi yoki muddati böyiça çubha qayd etildi.",
             explanation: d.waitingFair,
-            advice: currentLang === 'ru' ? "Проверьте дату на упаковке и отправьте обращение." : currentLang === 'uz_cyr' ? "Қадоқдаги санани яхшилаб кўриб, хабарни юборинг." : "Qadoqdagi sanani yaxshilab ko‘rib, xabarni yuboring.",
+            advice: currentLang === 'ru' ? "Проверьте дату на упаковке и отправьте обращение." : currentLang === 'uz_cyr' ? "Қадоқдаги санани яхшилаб кўриб, хабарни юборинг." : "Qadoqdagi sanani yaxşilab körib, xabarni yuboring.",
             scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
           };
         } else if (lower.includes("markirovka") || lower.includes("yorliq") || lower.includes("belgi") || lower.includes("маркиров")) {
           currentAnalysis = {
             region, colKey, colTitle, regTitle, baseMonth,
             issueType: "marking",
-            category: currentLang === 'ru' ? "Проблема с маркировкой" : currentLang === 'uz_cyr' ? "Маркировка билан боғлиқ ҳолат" : "Markirovka bilan bog‘liq holat",
-            pill: currentLang === 'ru' ? "На проверку" : currentLang === 'uz_cyr' ? "Текширувга" : "Tekshiruvga",
+            category: currentLang === 'ru' ? "Проблема с маркировкой" : currentLang === 'uz_cyr' ? "Маркировка билан боғлиқ ҳолат" : "Markirovka bilan boğliq holat",
+            pill: currentLang === 'ru' ? "На проверку" : currentLang === 'uz_cyr' ? "Текширувга" : "Tekşiruvga",
             reason: currentLang === 'ru' ? "Замечено несоответствие маркировки товара." : currentLang === 'uz_cyr' ? "Маҳсулот белгисида номувофиқлик сезилди." : "Mahsulot belgisida nomuvofiqlik sezildi.",
             explanation: d.waitingFair,
-            advice: currentLang === 'ru' ? "Приложите чёткое фото этикетки или кода." : currentLang === 'uz_cyr' ? "Ёрлиқ ёки коднинг аниқ расмини қўшинг." : "Yorliq yoki kodning aniq rasmini qo‘shing.",
+            advice: currentLang === 'ru' ? "Приложите чёткое фото этикетки или кода." : currentLang === 'uz_cyr' ? "Ёрлиқ ёки коднинг аниқ расмини қўшинг." : "Yorliq yoki kodning aniq rasmini qöçing.",
             scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
           };
         } else if (shelf !== null && receipt !== null && !isNaN(shelf) && !isNaN(receipt)) {
           const diff = receipt - shelf;
           const absDiff = Math.abs(diff).toLocaleString('ru-RU');
-          const sumWord = currentLang === 'ru' ? 'сум' : currentLang === 'uz_cyr' ? 'сўм' : 'so‘m';
+          const sumWord = currentLang === 'ru' ? 'сум' : currentLang === 'uz_cyr' ? 'сўм' : 'söm';
           currentAnalysis = {
             region, colKey, colTitle, regTitle, baseMonth,
             issueType: "price",
-            category: currentLang === 'ru' ? "Разница цены на ценнике и в чеке" : currentLang === 'uz_cyr' ? "Пештахта ва чек нархида фарқ" : "Peshtaxta va chek narxida farq",
+            category: currentLang === 'ru' ? "Разница цены на ценнике и в чеке" : currentLang === 'uz_cyr' ? "Пештахта ва чек нархида фарқ" : "Peçtaxta va çek narxida farq",
             pill: `${diff >= 0 ? "+" : "-"}${absDiff} ${sumWord}`,
             reason: currentLang === 'ru'
               ? `На ценнике ${shelf.toLocaleString('ru-RU')} сум, а в чеке ${receipt.toLocaleString('ru-RU')} сум (разница ${absDiff} сум).`
               : currentLang === 'uz_cyr'
               ? `Пештахтада ${shelf.toLocaleString('ru-RU')} сўм, чекда эса ${receipt.toLocaleString('ru-RU')} сўм чиқди (фарқ ${absDiff} сўм).`
-              : `Peshtaxtada ${shelf.toLocaleString('ru-RU')} so‘m, chekda esa ${receipt.toLocaleString('ru-RU')} so‘m chiqdi (farq ${absDiff} so‘m).`,
+              : `Peçtaxtada ${shelf.toLocaleString('ru-RU')} söm, çekda esa ${receipt.toLocaleString('ru-RU')} söm çiqdi (farq ${absDiff} söm).`,
             explanation: currentLang === 'ru'
               ? "Иногда кассу не успели обновить после смены цены — разберёмся спокойно и по фактам."
               : currentLang === 'uz_cyr'
               ? "Баъзида нарх ўзгарганда касса янгиланмай қолади — ҳолатни холис ва аниқ кўриб чиқамиз."
-              : "Ba’zida narx o‘zgarganda kassa yangilanmay qoladi — holatni xolis va aniq ko‘rib chiqamiz.",
+              : "Bazida narx özarganda kassa yangilanmay qoladi — holatni xolis va aniq körib çiqamiz.",
             advice: currentLang === 'ru'
               ? "Сравните одинаковый ли объём/вес товара и сохраните фото чека и ценника."
               : currentLang === 'uz_cyr'
               ? "Маҳсулот грамми ёки литри бир хиллигини солиштиринг, чек ва нарх расмини сақланг."
-              : "Mahsulot grammi yoki litri bir xilligini solishtiring, chek va narxnoma rasmini saqlang.",
+              : "Mahsulot grammi yoki litri bir xilligini soliştring, çek va narxnoma rasmini saqlang.",
             scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
           };
         } else {
@@ -1236,7 +1236,7 @@
             region, colKey, colTitle, regTitle, baseMonth,
             issueType: "general",
             category: currentLang === 'ru' ? "Обращение покупателя" : currentLang === 'uz_cyr' ? "Харидор хабари" : "Xaridor xabari",
-            pill: currentLang === 'ru' ? "Готово к проверке" : currentLang === 'uz_cyr' ? "Текширувга тайёр" : "Tekshiruvga tayyor",
+            pill: currentLang === 'ru' ? "Готово к проверке" : currentLang === 'uz_cyr' ? "Текширувга тайёр" : "Tekşiruvga tayyor",
             reason: cleanReason,
             explanation: d.waitingFair,
             advice: d.waitingAdvice,
@@ -1252,13 +1252,13 @@
       document.getElementById('out-advice').textContent = currentAnalysis.advice;
       document.getElementById('out-schedule-impact').textContent = currentAnalysis.scheduleImpact;
 
-      const targetText = formatTarget(store, product) || (currentLang === 'ru' ? "Указанный товар" : currentLang === 'uz_cyr' ? "Кўрсатилган маҳсулот" : "Ko‘rsatilgan mahsulot");
+      const targetText = formatTarget(store, product) || (currentLang === 'ru' ? "Указанный товар" : currentLang === 'uz_cyr' ? "Кўрсатилган маҳсулот" : "Körsatilgan mahsulot");
       document.getElementById('out-letter').value =
         currentLang === 'ru'
           ? `В Комитет по развитию конкуренции. Регион: ${regTitle}, объект: ${targetText} (${colTitle}). Зафиксировано: [${currentAnalysis.category}]. Просим объективно рассмотреть по ПКМ-59.`
           : currentLang === 'uz_cyr'
           ? `Рақобат қўмитасига. Ҳудуд: ${regTitle}, объект: ${targetText} (${colTitle}). Қайд этилди: [${currentAnalysis.category}]. ВМҚ-59 асосида холис кўриб чиқиш сўралади.`
-          : `Raqobat qo‘mitasiga. Hudud: ${regTitle}, obyekt: ${targetText} (${colTitle}). Qayd etildi: [${currentAnalysis.category}]. VMQ-59 asosida xolis ko‘rib chiqish so‘raladi.`;
+          : `Raqobat qömitasiga. Hudud: ${regTitle}, obyekt: ${targetText} (${colTitle}). Qayd etildi: [${currentAnalysis.category}]. VMQ-59 asosida xolis körib çiqiş söriladi.`;
     }
 
     function submitReport() {
