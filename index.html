@@ -426,10 +426,10 @@
       <div id="apiSettingsBox" class="settings-box hidden">
         <div class="section-title" style="font-size: 15px;">Gemini API ulash (ixtiyoriy)</div>
         <div class="small-muted">
-          Agar Gemini API kalit kiritsangiz, tizim Gemini modeliga ulanib, matn va rasmni tahlil qiladi. Kalit kiritilmasa, avtomatik aqlli mantiqiy AI rejimida ishlaydi.
+          Agar Gemini API kalit kiritsangiz, tizim haqiqiy Gemini modeliga ulanib, matn va rasmni chuqur tahlil qiladi. Kalit kiritilmasa, avtomatik aqlli mantiqiy AI rejimida ishlaydi.
         </div>
         <label for="geminiKeyInput">Gemini API Key</label>
-        <input type="password" id="geminiKeyInput" placeholder="API kalitni kiriting..." />
+        <input type="password" id="geminiKeyInput" placeholder="AIza..." />
         <div class="btn-row">
           <button type="button" class="btn-primary" onclick="saveApiKey()">Kalitni saqlash</button>
           <button type="button" class="btn-outline" onclick="clearApiKey()">Kalitni o'chirish (Aqlli rejim)</button>
@@ -586,7 +586,7 @@
       }
       localStorage.setItem(STORAGE_KEY, val);
       updateModeBadge();
-      status.textContent = "API kalit saqlandi. Endi so'rovlar Gemini orqali tahlil qilinadi.";
+      status.textContent = "Gemini API kalit saqlandi. Endi so'rovlar Gemini orqali tahlil qilinadi.";
     }
 
     function clearApiKey() {
@@ -650,6 +650,7 @@
         .filter(n => !Number.isNaN(n) && n > 0);
     }
 
+    // 1) Aqlli zaxira mantiqiy AI dvigateli
     function smartLogicAI(text, hasImage) {
       const lower = text.toLowerCase();
       const nums = extractNumbers(text);
@@ -676,7 +677,7 @@
       } else if (lower.includes("markirovka") || lower.includes("qadoq") || lower.includes("yorliq")) {
         problemType = "Markirovka va qadoq ma'lumotlari";
         detail = "Mahsulot yorlig'i yoki markirovkasidagi ma'lumotlarning o'qilishi yoki to'liqligi bo'yicha holat qayd etildi.";
-        advice = "Markirovka va mahsulot qadog'ini aniq rasmga olib, ishlab chiqaruvchi hamda mahsulot turini ko'rsatgan holda tekshiruvga yuboring.";
+        advice = "Markirovka va mahsulot qadog'ini aniq rasmga oling, ishlab chiqaruvchi hamda mahsulot turini ko'rsatgan holda tekshiruvga yuboring.";
       } else if (lower.includes("qaytar") || lower.includes("almashtir") || lower.includes("sifatsiz") || lower.includes("nuqson")) {
         problemType = "Sifatsiz yoki nuqsonli mahsulot bo'yicha huquq";
         detail = "Sifatsiz yoki talabga javob bermaydigan mahsulot aniqlanganda xaridorning almashtirish yoki mablag'ni qaytarish huquqi bilan bog'liq holat.";
@@ -691,6 +692,7 @@
       };
     }
 
+    // 2) Haqiqiy Gemini API chaqiruvi
     async function callGeminiAPI(apiKey, text, base64Img, mimeType) {
       const promptText = [
         "Sen FoodNorma AI — iste'molchilar huquqlari va mahsulot sifati bo'yicha aqlli maslahatchisan.",
@@ -770,7 +772,7 @@
           outcome = await callGeminiAPI(apiKey, effectiveText, uploadedImageBase64, uploadedImageMime);
         } catch {
           outcome = smartLogicAI(effectiveText, Boolean(uploadedImageBase64));
-          outcome.detail += " (API vaqtincha ulanmagani sababli aqlli zaxira AI javob berdi.)";
+          outcome.detail += " (Gemini API vaqtincha ulanmagani sababli aqlli zaxira AI javob berdi.)";
         }
       } else {
         outcome = smartLogicAI(effectiveText, Boolean(uploadedImageBase64));
