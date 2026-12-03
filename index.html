@@ -1,8 +1,3 @@
-
-
-
-Значок HTML-файла
-foodnorma_ai_full
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -358,28 +353,6 @@ foodnorma_ai_full
                           class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
               </div>
 
-              <!-- Qo‘shimcha izoh va dalil rasmi bloki -->
-              <div id="extra-evidence-box" class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-3">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <label id="lbl-simple-story" for="simple-story-input" class="text-xs font-extrabold text-slate-800"></label>
-                  <span id="reviewer-request-tag" class="hidden text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950"></span>
-                </div>
-
-                <textarea id="simple-story-input" rows="2" oninput="analyzeCurrentInput()"
-                          class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
-
-                <div>
-                  <label id="lbl-extra-photo" for="extra-evidence-file" class="block text-xs font-bold text-slate-700 mb-1"></label>
-                  <input type="file" id="extra-evidence-file" accept="image/*" onchange="handleExtraEvidenceFile(event)"
-                         class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-100 file:text-sky-900 hover:file:bg-sky-200 cursor-pointer" />
-                  <div id="extra-evidence-preview" class="mt-2.5 hidden flex items-center gap-3">
-                    <img id="extra-evidence-img" src="" alt="Dalil rasmi" class="h-24 rounded-xl object-cover border border-slate-200 shadow-xs bg-white" />
-                    <button type="button" onclick="clearExtraEvidenceFile()" id="btn-clear-extra-photo"
-                            class="text-xs font-bold text-rose-600 hover:underline"></button>
-                  </div>
-                </div>
-              </div>
-
               <div>
                 <label id="lbl-label-text" class="block text-[11px] font-bold text-slate-600 mb-1"></label>
                 <textarea id="f-label-text" rows="2" oninput="analyzeCurrentInput()"
@@ -695,7 +668,6 @@ foodnorma_ai_full
     let currentMime = "image/jpeg";
     let currentPhotoUrl = null;
     let attachedPhotos = [];
-    let extraEvidenceDataUrl = "";
     let cameraStream = null;
     let facingMode = "environment";
 
@@ -831,11 +803,6 @@ foodnorma_ai_full
         phReceipt: "Masalan: 19500",
         lblDesc: "Nima bo‘lganini oddiy qilib yozing",
         phDesc: "Masalan: Narxi chekda qimmat chiqdi yoki muddati shubhali...",
-        lblSimpleStory: "Nima bo‘lganini oddiy qilib yozing (dalil uchun / tekshiruvchi so‘rasa)",
-        phSimpleStory: "Masalan: Peshtaxtada 14 000 so‘m yozilgan, chekda 16 500 so‘m chiqdi va rasm qo‘shdim...",
-        reviewerRequestTag: "Tekshiruvchi dalil so‘ragan",
-        lblExtraPhoto: "Rasm qo‘yish dalil uchun (qo‘shimcha rasm)",
-        btnClearExtraPhoto: "Rasmni olib tashlash",
         lblLabelText: "Yorliq, narxnoma yoki chekdan o‘qilgan matn",
         phLabelText: "Suratdan o‘qing yoki yozuvni aynan ko‘chiring",
         lblChkRahmat: "Sinov profilida “Rahmat” ballini hisoblash",
@@ -874,7 +841,6 @@ foodnorma_ai_full
         expStatusAsked: "Dalil so‘raldi",
         expStatusClosed: "Asossiz deb yopildi",
         expViewEvidence: "Dalillarni ko‘rish",
-        expClientEvidenceTitle: "Xaridor yozgan izoh va dalil rasmi",
         expEvidencePh: "Qaysi dalil xulosangizga asos bo‘ldi?",
         expBtnConfirm: "Dalilni tasdiqlash",
         expBtnAskEvidence: "Dalil so‘rash",
@@ -1004,11 +970,6 @@ foodnorma_ai_full
         phReceipt: "Масалан: 19500",
         lblDesc: "Нима бўлганини оддий қилиб ёзинг",
         phDesc: "Масалан: Нархи чекда қиммат чиқди ёки муддати шубҳали...",
-        lblSimpleStory: "Нима бўлганини оддий қилиб ёзинг (далил учун / текширувчи сўраса)",
-        phSimpleStory: "Масалан: Пештахтада 14 000 сўм ёзилган, чекда 16 500 сўм чиқди ва расм қўшдим...",
-        reviewerRequestTag: "Текширувчи далил сўраган",
-        lblExtraPhoto: "Расм қўйиш далил учун (қўшимча расм)",
-        btnClearExtraPhoto: "Расмни олиб ташлаш",
         lblLabelText: "Ёрлиқ, нархнома ёки чекдан ўқилган матн",
         phLabelText: "Суратдан ўқинг ёки ёзувни айнан кўчиринг",
         lblChkRahmat: "Синов профилида «Раҳмат» балини ҳисоблаш",
@@ -1047,7 +1008,6 @@ foodnorma_ai_full
         expStatusAsked: "Далил сўралди",
         expStatusClosed: "Асоссиз деб ёпилди",
         expViewEvidence: "Далилларни кўриш",
-        expClientEvidenceTitle: "Харидор ёзган изоҳ ва далил расми",
         expEvidencePh: "Қайси далил хулосангизга асос бўлди?",
         expBtnConfirm: "Далилни тасдиқлаш",
         expBtnAskEvidence: "Далил сўраш",
@@ -1177,11 +1137,6 @@ foodnorma_ai_full
         phReceipt: "Например: 19500",
         lblDesc: "Опишите ситуацию простыми словами",
         phDesc: "Например: В чеке цена выше ценника или сомнительный срок...",
-        lblSimpleStory: "Опишите простыми словами, что произошло (для доказательства / по запросу проверяющего)",
-        phSimpleStory: "Например: На ценнике 14 000 сум, в чеке 16 500 сум, прикрепил фото-доказательство...",
-        reviewerRequestTag: "Проверяющий запросил доказательства",
-        lblExtraPhoto: "Добавить фото для доказательства (доп. фото)",
-        btnClearExtraPhoto: "Убрать фото",
         lblLabelText: "Текст с этикетки, ценника или чека",
         phLabelText: "Прочитайте с фото или скопируйте надпись",
         lblChkRahmat: "Учитывать баллы «Рахмат» в тестовом профиле",
@@ -1220,7 +1175,6 @@ foodnorma_ai_full
         expStatusAsked: "Запрошены док-ва",
         expStatusClosed: "Закрыт как необоснованный",
         expViewEvidence: "Посмотреть доказательства",
-        expClientEvidenceTitle: "Пояснение покупателя и фото-доказательство",
         expEvidencePh: "Какое доказательство легло в основу вашего вывода?",
         expBtnConfirm: "Подтвердить доказательство",
         expBtnAskEvidence: "Запросить доказательства",
@@ -1338,8 +1292,6 @@ foodnorma_ai_full
         maker: "",
         issueType: "storage",
         status: "new",
-        simpleNote: "",
-        extraEvidenceImage: "",
         evidenceNote: "",
         expertNote: "",
         fixNote: "",
@@ -1356,8 +1308,6 @@ foodnorma_ai_full
         maker: "",
         issueType: "storage",
         status: "reasoned",
-        simpleNote: "",
-        extraEvidenceImage: "",
         evidenceNote: "Yorliq va kuzatuv qayd etildi.",
         expertNote: "Yorliq va kuzatuv qoydi ko‘rib chiqildi.",
         fixNote: "",
@@ -1369,14 +1319,6 @@ foodnorma_ai_full
     let currentAnalysis = {};
 
     function t() { return I18N[currentLang]; }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-    }
 
     function getRegionLabel(key) {
       const r = REGIONS.find(x => x.key === key);
@@ -1398,50 +1340,6 @@ foodnorma_ai_full
     function formatTarget(store, product) {
       if (store && product) return `${store} — ${product}`;
       return store || product || "";
-    }
-
-    function syncReviewerRequestBadge() {
-      const tag = document.getElementById('reviewer-request-tag');
-      if (!tag) return;
-      const hasAsked = expertQueue.some(x => x.status === 'asked');
-      if (hasAsked) {
-        tag.classList.remove('hidden');
-      } else {
-        tag.classList.add('hidden');
-      }
-    }
-
-    function handleExtraEvidenceFile(event) {
-      const file = event.target.files?.[0];
-      const previewWrap = document.getElementById('extra-evidence-preview');
-      const previewImg = document.getElementById('extra-evidence-img');
-
-      if (!file) {
-        extraEvidenceDataUrl = "";
-        previewWrap.classList.add('hidden');
-        analyzeCurrentInput();
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        extraEvidenceDataUrl = e.target.result || "";
-        previewImg.src = extraEvidenceDataUrl;
-        previewWrap.classList.remove('hidden');
-        analyzeCurrentInput();
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearExtraEvidenceFile() {
-      extraEvidenceDataUrl = "";
-      const fileEl = document.getElementById('extra-evidence-file');
-      const previewWrap = document.getElementById('extra-evidence-preview');
-      const previewImg = document.getElementById('extra-evidence-img');
-      if (fileEl) fileEl.value = "";
-      if (previewImg) previewImg.src = "";
-      if (previewWrap) previewWrap.classList.add('hidden');
-      analyzeCurrentInput();
     }
 
     /* ==================== ROL VA KIRISH NAZORATI ==================== */
@@ -1520,13 +1418,10 @@ foodnorma_ai_full
     function cleanOcrText(raw) {
       if (!raw) return "";
       return raw
-        .split(/
-?
-/)
+        .split(/\r?\n/)
         .map(line => line.replace(/[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳÇçĞğÖöŞş0-9.,:%\-–—’‘\s]/g, " ").replace(/\s+/g, " ").trim())
         .filter(line => line.replace(/[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳÇçĞğÖöŞş0-9]/g, "").length >= 3)
-        .join("
-");
+        .join("\n");
     }
 
     function applyQuickTag(type) {
@@ -1648,11 +1543,6 @@ foodnorma_ai_full
       document.getElementById('f-receipt').placeholder = d.phReceipt;
       document.getElementById('lbl-desc').textContent = d.lblDesc;
       document.getElementById('f-desc').placeholder = d.phDesc;
-      document.getElementById('lbl-simple-story').textContent = d.lblSimpleStory;
-      document.getElementById('simple-story-input').placeholder = d.phSimpleStory;
-      document.getElementById('reviewer-request-tag').textContent = d.reviewerRequestTag;
-      document.getElementById('lbl-extra-photo').textContent = d.lblExtraPhoto;
-      document.getElementById('btn-clear-extra-photo').textContent = d.btnClearExtraPhoto;
       document.getElementById('lbl-label-text').textContent = d.lblLabelText;
       document.getElementById('f-label-text').placeholder = d.phLabelText;
       document.getElementById('lbl-chk-rahmat').textContent = d.lblChkRahmat;
@@ -1968,8 +1858,7 @@ foodnorma_ai_full
           raw.classList.remove('hidden');
           if (ocrExtracted) {
             const lblField = document.getElementById('f-label-text');
-            lblField.value = lblField.value ? `${lblField.value}
-${ocrExtracted}` : ocrExtracted;
+            lblField.value = lblField.value ? `${lblField.value}\n${ocrExtracted}` : ocrExtracted;
           }
           analyzeCurrentInput();
         }
@@ -2021,12 +1910,11 @@ ${ocrExtracted}` : ocrExtracted;
       const shelfRaw = document.getElementById('f-shelf').value;
       const receiptRaw = document.getElementById('f-receipt').value;
       const desc = document.getElementById('f-desc').value.trim();
-      const simpleStory = (document.getElementById('simple-story-input')?.value || "").trim();
       const labelText = document.getElementById('f-label-text').value.trim();
 
       const row = rejaRows.find(r => r.region === region);
       const baseMonth = row ? row[colKey] : "—";
-      const hasAnyInput = Boolean(store || product || shelfRaw || receiptRaw || desc || simpleStory || extraEvidenceDataUrl || labelText || ocrExtracted || currentBase64);
+      const hasAnyInput = Boolean(store || product || shelfRaw || receiptRaw || desc || labelText || ocrExtracted || currentBase64);
 
       if (!hasAnyInput) {
         currentAnalysis = {
@@ -2040,7 +1928,7 @@ ${ocrExtracted}` : ocrExtracted;
           scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
         };
       } else {
-        const lower = (desc + " " + simpleStory + " " + labelText + " " + ocrExtracted + " " + product).toLowerCase();
+        const lower = (desc + " " + labelText + " " + ocrExtracted + " " + product).toLowerCase();
         const shelf = shelfRaw !== "" ? parseFloat(shelfRaw) : null;
         const receipt = receiptRaw !== "" ? parseFloat(receiptRaw) : null;
 
@@ -2157,7 +2045,7 @@ ${ocrExtracted}` : ocrExtracted;
             scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
           };
         } else {
-          const cleanReason = simpleStory || desc || labelText || ocrExtracted || formatTarget(store, product) || d.ocrAttached;
+          const cleanReason = desc || labelText || ocrExtracted || formatTarget(store, product) || d.ocrAttached;
           currentAnalysis = {
             region, colKey, colTitle, regTitle, baseMonth, maker,
             issueType: selectedIssue === "other" ? "other" : "general",
@@ -2193,8 +2081,6 @@ ${ocrExtracted}` : ocrExtracted;
       const store = document.getElementById('f-store').value.trim();
       const product = document.getElementById('f-product').value.trim();
       const maker = document.getElementById('f-maker').value.trim();
-      const simpleStory = (document.getElementById('simple-story-input')?.value || "").trim();
-      const desc = document.getElementById('f-desc').value.trim();
       const errBox = document.getElementById('form-error');
 
       if (!store || !product) {
@@ -2204,9 +2090,6 @@ ${ocrExtracted}` : ocrExtracted;
       }
       errBox.classList.add('hidden');
       analyzeCurrentInput();
-
-      const combinedSimpleNote = simpleStory || desc || "";
-      const combinedEvidenceImg = extraEvidenceDataUrl || currentPhotoUrl || "";
 
       const id = "FN-" + (103 + expertQueue.length + monthlyPracticalWork.length);
       expertQueue.unshift({
@@ -2219,8 +2102,6 @@ ${ocrExtracted}` : ocrExtracted;
         maker,
         issueType: currentAnalysis.issueType,
         status: "new",
-        simpleNote: combinedSimpleNote,
-        extraEvidenceImage: combinedEvidenceImg,
         evidenceNote: "",
         expertNote: "",
         fixNote: "",
@@ -2242,28 +2123,6 @@ ${ocrExtracted}` : ocrExtracted;
     /* ==================== EKSPERT STOLI AMALLARI ==================== */
     function getExpertItem(id) {
       return expertQueue.find(x => x.id === id);
-    }
-
-    function renderClientEvidenceBlock(item, d) {
-      if (!item.simpleNote && !item.extraEvidenceImage) return "";
-      return `
-        <div class="p-3.5 rounded-2xl bg-sky-50/80 border border-sky-200 space-y-2.5">
-          <div class="text-[11px] font-extrabold text-sky-900 uppercase tracking-wide">
-            ${d.expClientEvidenceTitle}
-          </div>
-          ${item.simpleNote ? `
-            <p class="text-xs sm:text-sm text-slate-800 bg-white p-2.5 rounded-xl border border-sky-200/80 whitespace-pre-line">
-              ${escapeHtml(item.simpleNote)}
-            </p>
-          ` : ""}
-          ${item.extraEvidenceImage ? `
-            <div>
-              <img src="${item.extraEvidenceImage}" alt="Dalil rasmi"
-                   class="max-h-44 rounded-xl border border-slate-200 object-contain bg-white shadow-xs" />
-            </div>
-          ` : ""}
-        </div>
-      `;
     }
 
     function confirmExpertEvidence(id) {
@@ -2354,7 +2213,6 @@ ${ocrExtracted}` : ocrExtracted;
 
     function renderExperts() {
       const d = t();
-      syncReviewerRequestBadge();
       const activeCount = expertQueue.filter(x => x.status === 'new' || x.status === 'asked').length;
       document.getElementById('pending-badge').textContent = activeCount;
       document.getElementById('exp-stat-total').textContent = expertQueue.length;
@@ -2386,13 +2244,11 @@ ${ocrExtracted}` : ocrExtracted;
           ? d.expStatusAsked
           : d.expStatusNew;
 
-        const clientEvidenceHtml = renderClientEvidenceBlock(item, d);
-
         if (isReasoned) {
           return `
             <div class="py-5 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="text-base font-black text-slate-900">${escapeHtml(item.product)}</div>
+                <div class="text-base font-black text-slate-900">${item.product}</div>
                 <div class="flex items-center gap-2">
                   <button type="button" onclick="toggleEditExpert('${item.id}', true)"
                           class="px-3 py-1 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">
@@ -2407,10 +2263,8 @@ ${ocrExtracted}` : ocrExtracted;
               </div>
 
               <div class="text-xs text-slate-500 font-medium">
-                ${escapeHtml(item.id)} • ${escapeHtml(item.store)}, ${escapeHtml(item.cityLabel || regName)} • ${escapeHtml(issueText)} • ${currentLang === 'ru' ? 'Условный образец' : currentLang === 'uz_cyr' ? 'Шартли намуна' : 'Shartli namuna'}
+                ${item.id} • ${item.store}, ${item.cityLabel || regName} • ${issueText} • ${currentLang === 'ru' ? 'Условный образец' : currentLang === 'uz_cyr' ? 'Шартли намуна' : 'Shartli namuna'}
               </div>
-
-              ${clientEvidenceHtml}
 
               <div class="text-xs font-bold text-slate-700">▸ ${d.expViewEvidence}</div>
 
@@ -2418,13 +2272,13 @@ ${ocrExtracted}` : ocrExtracted;
                 <div class="space-y-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
                   <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">${d.expNoteLabel}</label>
-                    <input type="text" id="edit-note-${item.id}" value="${escapeHtml(item.expertNote || "")}"
+                    <input type="text" id="edit-note-${item.id}" value="${(item.expertNote || "").replace(/"/g, '&quot;')}"
                            class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 bg-white px-3 py-2" />
                   </div>
                   <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">${d.expDraftLabel}</label>
                     <textarea id="edit-letter-${item.id}" rows="2"
-                              class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 bg-white px-3 py-2">${escapeHtml(item.letter)}</textarea>
+                              class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 bg-white px-3 py-2">${item.letter}</textarea>
                   </div>
                   <div class="flex gap-2">
                     <button type="button" onclick="saveEditExpert('${item.id}')"
@@ -2434,23 +2288,23 @@ ${ocrExtracted}` : ocrExtracted;
                   </div>
                 </div>
               ` : `
-                ${item.expertNote ? `<div class="text-xs sm:text-sm text-slate-800">${d.expNoteLabel} ${escapeHtml(item.expertNote)}</div>` : ""}
+                ${item.expertNote ? `<div class="text-xs sm:text-sm text-slate-800">${d.expNoteLabel} ${item.expertNote}</div>` : ""}
                 <div class="rounded-xl bg-emerald-50/70 border border-emerald-200/70 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800">
-                  <span class="font-bold">${d.expDraftLabel}</span> ${escapeHtml(item.letter)}
+                  <span class="font-bold">${d.expDraftLabel}</span> ${item.letter}
                 </div>
               `}
 
               <div class="pt-1 space-y-2">
                 <label class="block text-xs font-bold text-slate-700">${d.expFixLabel}</label>
                 <textarea id="fix-input-${item.id}" rows="2" placeholder="${d.expFixPh}"
-                          class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-slate-400">${escapeHtml(item.fixNote || "")}</textarea>
+                          class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-slate-400">${item.fixNote || ""}</textarea>
                 <div>
                   <button type="button" onclick="recordExpertFix('${item.id}')"
                           class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
                     ${d.expBtnRecordFix}
                   </button>
                 </div>
-                ${item.fixNote ? `<div class="text-xs text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">${escapeHtml(item.fixNote)}</div>` : ""}
+                ${item.fixNote ? `<div class="text-xs text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">${item.fixNote}</div>` : ""}
               </div>
             </div>
           `;
@@ -2459,7 +2313,7 @@ ${ocrExtracted}` : ocrExtracted;
         return `
           <div class="py-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="text-base font-black text-slate-900">${escapeHtml(item.product)}</div>
+              <div class="text-base font-black text-slate-900">${item.product}</div>
               <div class="flex items-center gap-2">
                 <button type="button" onclick="toggleEditExpert('${item.id}', true)"
                         class="px-3 py-1 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">
@@ -2474,17 +2328,15 @@ ${ocrExtracted}` : ocrExtracted;
             </div>
 
             <div class="text-xs text-slate-500 font-medium">
-              ${escapeHtml(item.id)} • ${escapeHtml(item.store)}, ${escapeHtml(item.cityLabel || regName)} • ${escapeHtml(issueText)} • ${currentLang === 'ru' ? 'Условный образец' : currentLang === 'uz_cyr' ? 'Шартли намуна' : 'Shartli namuna'}
+              ${item.id} • ${item.store}, ${item.cityLabel || regName} • ${issueText} • ${currentLang === 'ru' ? 'Условный образец' : currentLang === 'uz_cyr' ? 'Шартли намуна' : 'Shartli namuna'}
             </div>
-
-            ${clientEvidenceHtml}
 
             <div class="text-xs font-bold text-slate-700">▸ ${d.expViewEvidence}</div>
 
             ${item.editing ? `
               <div class="space-y-2 bg-slate-50 p-3 rounded-2xl border border-slate-200">
                 <textarea id="edit-letter-${item.id}" rows="2"
-                          class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 bg-white px-3 py-2">${escapeHtml(item.letter)}</textarea>
+                          class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 bg-white px-3 py-2">${item.letter}</textarea>
                 <div class="flex gap-2">
                   <button type="button" onclick="saveEditExpert('${item.id}')"
                           class="px-3.5 py-1.5 rounded-xl bg-emerald-800 text-white text-xs font-bold">${d.expBtnSaveEdit}</button>
@@ -2493,13 +2345,13 @@ ${ocrExtracted}` : ocrExtracted;
                 </div>
               </div>
             ` : `
-              <div class="text-xs text-slate-700 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">${escapeHtml(item.letter)}</div>
+              <div class="text-xs text-slate-700 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">${item.letter}</div>
             `}
 
-            ${item.expertNote ? `<div class="text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-200 px-3.5 py-2 rounded-xl">${d.expNoteLabel} ${escapeHtml(item.expertNote)}</div>` : ""}
+            ${item.expertNote ? `<div class="text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-200 px-3.5 py-2 rounded-xl">${d.expNoteLabel} ${item.expertNote}</div>` : ""}
 
             <textarea id="ev-input-${item.id}" rows="2" placeholder="${d.expEvidencePh}"
-                      class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-700">${escapeHtml(item.evidenceNote || "")}</textarea>
+                      class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-700">${item.evidenceNote || ""}</textarea>
 
             <div class="flex flex-wrap items-center gap-2.5 pt-1">
               <button type="button" onclick="confirmExpertEvidence('${item.id}')"
@@ -2625,7 +2477,7 @@ ${ocrExtracted}` : ocrExtracted;
           <tr class="hover:bg-slate-50">
             <td class="p-3 font-bold text-slate-900 whitespace-nowrap">${w.dateStr}</td>
             <td class="p-3 font-semibold text-sky-900 whitespace-nowrap">${getRegionLabel(w.region)}</td>
-            <td class="p-3 text-slate-800 font-medium">${escapeHtml(w.target)}${w.maker ? ` (${escapeHtml(w.maker)})` : ""}</td>
+            <td class="p-3 text-slate-800 font-medium">${w.target}${w.maker ? ` (${w.maker})` : ""}</td>
             <td class="p-3 text-slate-700">${getIssueTypeLabel(w.issueType)}</td>
             <td class="p-3 text-slate-500">${w.baseMonth}</td>
             <td class="p-3 font-bold text-amber-900 bg-amber-50/70">${d.aiAddedWork(getCategoryLabel(w.colKey))}</td>
