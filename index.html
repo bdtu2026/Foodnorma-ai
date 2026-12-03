@@ -285,153 +285,223 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Chap: Xabar yuborish formasi -->
+          <!-- Chap: 2 bosqichli Wizard forma -->
           <div class="lg:col-span-5 space-y-5">
             <div class="card-3d bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200/90 space-y-4">
+
+              <!-- Sarlavha va Bosqich ko'rsatkichi -->
               <div class="flex items-center justify-between gap-2">
-                <h2 id="form-title" class="text-base sm:text-lg font-extrabold text-slate-900"></h2>
-                <button type="button" onclick="loadSampleEvidence()" id="btn-sample" class="text-xs font-bold text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 px-3 py-1.5 rounded-xl transition">
-                </button>
-              </div>
-
-              <!-- Rasm joylash + Sayt ichida rasmga tushirish -->
-              <div class="grid grid-cols-2 gap-2.5">
-                <button type="button" onclick="document.getElementById('file-input').click()" id="btn-pick-photo"
-                        class="py-2.5 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
-                  <span>🖼️</span>
-                  <span id="lbl-pick-photo"></span>
-                </button>
-                <button type="button" onclick="openCameraModal()" id="btn-take-photo"
-                        class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-xs transition">
-                  <span>📷</span>
-                  <span id="lbl-take-photo"></span>
-                </button>
-              </div>
-
-              <!-- Tezkor holat tugmalari -->
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="applyQuickTag('price')" id="tag-price"
-                        class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-900 transition"></button>
-                <button type="button" onclick="applyQuickTag('expiry')" id="tag-expiry"
-                        class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-950 transition"></button>
-                <button type="button" onclick="applyQuickTag('marking')" id="tag-marking"
-                        class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-950 transition"></button>
-                <button type="button" onclick="applyQuickTag('storage')"
-                        class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-100 text-slate-700 hover:text-teal-950 transition">Saqlash sharoiti</button>
-              </div>
-
-              <div id="drop-zone"
-                   ondragover="handleDragOver(event)"
-                   ondragleave="handleDragLeave(event)"
-                   ondrop="handleDrop(event)"
-                   onclick="document.getElementById('file-input').click()"
-                   class="cursor-pointer rounded-2xl border-2 border-dashed border-sky-300 bg-gradient-to-br from-sky-50/70 to-teal-50/50 hover:border-sky-500 transition p-4 text-center">
-                <input type="file" id="file-input" accept="image/*" multiple onchange="handleFile(event)" class="hidden" />
-                <div id="drop-empty">
-                  <div class="text-3xl mb-1">🧾</div>
-                  <div id="drop-title" class="text-xs sm:text-sm font-extrabold text-slate-800"></div>
-                  <div id="drop-sub" class="text-[11px] text-slate-500 mt-0.5"></div>
+                <div>
+                  <h2 id="form-title" class="text-base sm:text-lg font-extrabold text-slate-900">Do‘kondagi holat haqida xabar</h2>
+                  <p id="wizard-step-subtitle" class="text-[11px] font-semibold text-slate-500">1-qadam: Faqat rasm va qisqa izoh</p>
                 </div>
-                <div id="drop-preview" class="hidden space-y-2">
-                  <img id="preview-img" class="max-h-40 mx-auto rounded-xl border border-slate-200 object-contain bg-white shadow-xs" />
-                  <div id="extra-thumbs" class="flex flex-wrap justify-center gap-1.5"></div>
-                  <div class="text-xs text-slate-600 flex items-center justify-center gap-3">
-                    <span id="preview-name" class="font-semibold truncate max-w-[180px]"></span>
-                    <button type="button" onclick="clearFile(event)" id="btn-clear-file" class="text-rose-600 font-bold hover:underline"></button>
+                <div class="flex items-center gap-1.5">
+                  <span id="step-pill-1" class="px-2.5 py-1 rounded-full text-[11px] font-black bg-sky-600 text-white">1 / 2</span>
+                  <button type="button" onclick="loadSampleEvidence()" id="btn-sample"
+                          class="text-xs font-bold text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 px-3 py-1.5 rounded-xl transition">
+                    Namuna
+                  </button>
+                </div>
+              </div>
+
+              <!-- ==================== 1-QADAM: MINIMAL REJIM ==================== -->
+              <div id="wizard-step-1" class="space-y-3.5">
+                <!-- Rasm joylash + Kamera -->
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" onclick="document.getElementById('file-input').click()"
+                          class="py-2.5 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+                    <span>🖼️</span>
+                    <span id="lbl-pick-photo">Rasm joylash</span>
+                  </button>
+                  <button type="button" onclick="openCameraModal()"
+                          class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-xs transition">
+                    <span>📷</span>
+                    <span id="lbl-take-photo">Rasmga tushirish</span>
+                  </button>
+                </div>
+
+                <input type="file" id="file-input" accept="image/*" multiple onchange="handleFileSelect(event)" class="hidden" />
+
+                <!-- Drag & drop rasm maydoni -->
+                <div id="drop-zone"
+                     ondragover="handleDragOver(event)"
+                     ondragleave="handleDragLeave(event)"
+                     ondrop="handleDrop(event)"
+                     onclick="document.getElementById('file-input').click()"
+                     class="cursor-pointer border-2 border-dashed border-slate-300 hover:border-sky-500 rounded-2xl p-4 text-center transition bg-slate-50/70">
+                  <div id="drop-placeholder" class="space-y-1">
+                    <div class="text-2xl">🧾</div>
+                    <div id="drop-title" class="text-xs sm:text-sm font-bold text-slate-700">Chek, narxnoma yoki mahsulot rasmini qo‘shing</div>
+                    <div id="drop-sub" class="text-[11px] text-slate-500">AI rasmdan mahsulot, narx va matnni o‘zi o‘qiydi</div>
+                  </div>
+                  <div id="drop-preview" class="hidden space-y-2">
+                    <img id="preview-img" src="" alt="Yuklangan rasm" class="max-h-44 mx-auto rounded-xl object-contain bg-white" />
+                    <div id="extra-thumbs" class="flex flex-wrap justify-center gap-1.5"></div>
+                    <div class="text-xs text-slate-600 flex items-center justify-center gap-3">
+                      <span id="preview-name" class="font-semibold truncate max-w-[180px]"></span>
+                      <button type="button" onclick="clearFile(event)" id="btn-clear-file" class="text-rose-600 font-bold hover:underline">O‘chirish</button>
+                    </div>
                   </div>
                 </div>
+
+                <div id="ocr-box" class="hidden rounded-2xl bg-slate-900 text-slate-100 p-3 text-xs space-y-1.5">
+                  <div class="flex justify-between font-semibold">
+                    <span id="ocr-label" class="text-amber-300"></span>
+                    <span id="ocr-pct" class="font-mono text-emerald-400">0%</span>
+                  </div>
+                  <div class="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                    <div id="ocr-bar" class="bg-emerald-400 h-full transition-all" style="width: 0%"></div>
+                  </div>
+                  <pre id="ocr-text" class="hidden text-[11px] text-slate-300 whitespace-pre-wrap pt-1 max-h-20 overflow-y-auto"></pre>
+                </div>
+
+                <!-- Qisqa izoh + Ovozli kiritish tugmasi -->
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="text-xs font-bold text-slate-700">Qisqa izoh (nima bo‘ldi?)</label>
+                    <button type="button" onclick="toggleVoiceNote()" id="btn-voice-note"
+                            class="text-[11px] font-extrabold text-indigo-700 hover:text-indigo-900 bg-indigo-50 px-2.5 py-1 rounded-lg flex items-center gap-1 transition">
+                      <span>🎙️</span>
+                      <span id="voice-status-lbl">Ovoz bilan aytish</span>
+                    </button>
+                  </div>
+                  <textarea id="input-quick-note" rows="2"
+                            placeholder="Masalan: Peshtaxtada 12 000 so‘m yozilgan, kassada 13 500 so‘m urildi..."
+                            oninput="syncQuickNoteToAnalysis()"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none text-sm"></textarea>
+                </div>
+
+                <!-- 2-qadamga o'tish tugmasi -->
+                <button type="button" onclick="goToWizardStep2()"
+                        class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-700 to-teal-700 hover:from-sky-800 hover:to-teal-800 text-white font-black text-sm shadow-md transition active:scale-[0.99] flex items-center justify-center gap-2">
+                  <span>Tekshirish va yuborish</span>
+                  <span>→</span>
+                </button>
               </div>
 
-              <p class="text-[11px] text-slate-500">
-                3 tagacha surat. Chekdagi karta raqami va shaxsiy ma’lumotlarni oldindan berkiting.
-              </p>
+              <!-- ==================== 2-QADAM: AVTO-TO‘LDIRILGAN TASDIQLASH ==================== -->
+              <div id="wizard-step-2" class="hidden space-y-3.5 tab-anim">
 
-              <div id="ocr-box" class="hidden rounded-2xl bg-slate-900 text-slate-100 p-3 text-xs space-y-1.5">
-                <div class="flex justify-between font-semibold">
-                  <span id="ocr-label" class="text-amber-300"></span>
-                  <span id="ocr-pct" class="font-mono text-emerald-400">0%</span>
+                <!-- Orqaga qaytish + Avto-to'ldirildi xabari -->
+                <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">
+                  <span class="text-[11px] font-bold text-emerald-900">✨ Ma’lumotlar joylashuv va rasm asosida to‘ldirildi</span>
+                  <button type="button" onclick="goToWizardStep1()" class="text-[11px] font-black text-sky-700 hover:underline">
+                    ← Orqaga
+                  </button>
                 </div>
-                <div class="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden">
-                  <div id="ocr-bar" class="bg-emerald-400 h-full transition-all" style="width: 0%"></div>
+
+                <!-- Viloyat / Shahar (Geolokatsiya + Avto-saqlash) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <div class="flex items-center justify-between mb-1">
+                      <label class="text-xs font-bold text-slate-700">Viloyat / Shahar</label>
+                      <button type="button" onclick="detectUserRegion(true)" id="btn-geo-detect"
+                              class="text-[10px] font-extrabold text-sky-700 hover:underline">
+                        📍 Aniqlash
+                      </button>
+                    </div>
+                    <select id="input-region" onchange="saveUserDefaults(); updateSystemSummary()"
+                            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-sky-500 outline-none text-xs sm:text-sm font-semibold">
+                      <option value="Buxoro viloyati">Buxoro viloyati</option>
+                      <option value="Toshkent shahar">Toshkent shahar</option>
+                      <option value="Navoiy viloyati">Navoiy viloyati</option>
+                      <option value="Samarqand viloyati">Samarqand viloyati</option>
+                      <option value="Farg'ona viloyati">Farg‘ona viloyati</option>
+                      <option value="Andijon viloyati">Andijon viloyati</option>
+                    </select>
+                    <div id="geo-hint" class="text-[10px] text-slate-500 mt-0.5">Avtomatik tanlangan</div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Mahsulot turi</label>
+                    <select id="input-category" onchange="updateSystemSummary()"
+                            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-sky-500 outline-none text-xs sm:text-sm font-semibold">
+                      <option value="sut">Sut va sut mahsulotlari</option>
+                      <option value="gosht">Go‘sht mahsulotlari</option>
+                      <option value="non">Non mahsuloti (qolipli)</option>
+                      <option value="ichimlik">Gazli va energetik ichimliklar</option>
+                      <option value="yog">O‘simlik yog‘i</option>
+                    </select>
+                  </div>
                 </div>
-                <pre id="ocr-text" class="hidden text-[11px] text-slate-300 whitespace-pre-wrap pt-1 max-h-20 overflow-y-auto"></pre>
+
+                <!-- Do'kon nomi + Tezkor tanlov (yaqin/oldingi do'konlar) -->
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Do‘kon nomi</label>
+                  <input type="text" id="input-shop" placeholder="Masalan: Mega Market"
+                         oninput="updateSystemSummary()"
+                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-sky-500 outline-none text-sm font-medium" />
+                  <div id="quick-shops-list" class="flex flex-wrap gap-1.5 mt-1.5">
+                    <!-- JS orqali avvalgi va yaqin do'konlar chiqadi -->
+                  </div>
+                </div>
+
+                <!-- Mahsulot nomi -->
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Mahsulot nomi</label>
+                  <input type="text" id="input-product" placeholder="Masalan: Sut 1 litr (3.2%)"
+                         oninput="updateSystemSummary()"
+                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-sky-500 outline-none text-sm font-medium" />
+                </div>
+
+                <!-- Avtomatik Narx Farqi Kalkulyatori -->
+                <div class="rounded-2xl bg-slate-50 border border-slate-200/90 p-3 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-slate-800">Narx tekshiruvi (ixtiyoriy)</span>
+                    <span id="price-diff-badge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-black"></span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Peshtaxtadagi narx</label>
+                      <input type="number" id="input-shelf-price" placeholder="12000"
+                             oninput="calculatePriceDiff()"
+                             class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:border-sky-500 outline-none text-sm font-bold" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Chekdagi narx</label>
+                      <input type="number" id="input-receipt-price" placeholder="13500"
+                             oninput="calculatePriceDiff()"
+                             class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:border-sky-500 outline-none text-sm font-bold" />
+                    </div>
+                  </div>
+                  <p id="price-diff-note" class="hidden text-[11px] font-semibold text-amber-800 bg-amber-100/80 px-2.5 py-1.5 rounded-lg"></p>
+                </div>
+
+                <!-- Qo'shimcha texnik maydonlar (Sukut bo'yicha yashirin) -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                  <button type="button" onclick="toggleAdvancedFields()"
+                          class="w-full px-3.5 py-2.5 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 transition">
+                    <span>⚙️ Qo‘shimcha maydonlar (ixtiyoriy)</span>
+                    <span id="adv-chevron" class="text-slate-500 transition-transform">▼</span>
+                  </button>
+
+                  <div id="advanced-fields-body" class="hidden p-3.5 space-y-3 bg-white border-t border-slate-200">
+                    <div>
+                      <label class="block text-[11px] font-bold text-slate-600 mb-1">Ishlab chiqaruvchi / Brend</label>
+                      <input type="text" id="input-manufacturer" placeholder="Masalan: Pure Milky / Lactel"
+                             oninput="updateSystemSummary()"
+                             class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-sky-500 outline-none text-xs sm:text-sm" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold text-slate-600 mb-1">Yorliq / chekdan o‘qilgan matn (OCR)</label>
+                      <textarea id="input-ocr-text" rows="2" placeholder="Rasmdan avtomatik o‘qilgan matn shu yerda chiqadi..."
+                                oninput="updateSystemSummary()"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:border-sky-500 outline-none text-xs font-mono"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="form-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-2.5 text-xs font-bold text-rose-800"></div>
+
+                <!-- Yakuniy bir tugma bilan yuborish -->
+                <button type="button" onclick="submitFinalReport()"
+                        class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-lg transition active:scale-[0.99]">
+                  ✓ Tasdiqlash va yuborish
+                </button>
+
+                <div id="submit-notice" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-950 space-y-1"></div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label id="lbl-region" class="block text-[11px] font-bold text-slate-600 mb-1"></label>
-                  <select id="f-region" onchange="analyzeCurrentInput()" class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2.5 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
-                </div>
-                <div>
-                  <label id="lbl-category" class="block text-[11px] font-bold text-slate-600 mb-1"></label>
-                  <select id="f-category-col" onchange="analyzeCurrentInput()" class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2.5 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
-                </div>
-                <div>
-                  <label id="lbl-store" class="block text-[11px] font-bold text-slate-600 mb-1"></label>
-                  <input type="text" id="f-store" oninput="analyzeCurrentInput()" class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500" />
-                </div>
-                <div>
-                  <label id="lbl-product" class="block text-[11px] font-bold text-slate-600 mb-1"></label>
-                  <input type="text" id="f-product" oninput="analyzeCurrentInput()" class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Ishlab chiqaruvchi (ma’lum bo‘lsa)</label>
-                  <input type="text" id="f-maker" oninput="analyzeCurrentInput()" placeholder="Masalan: Zavod nomi"
-                         class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Holat turi</label>
-                  <select id="f-issue-type" onchange="analyzeCurrentInput()"
-                          class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2.5 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
-                    <option value="auto">Matndan aniqlash</option>
-                    <option value="storage">Saqlash sharoiti</option>
-                    <option value="price">Narx tafovuti</option>
-                    <option value="expiry">Sana va yaroqlilik muddati</option>
-                    <option value="lang">Davlat tilidagi axborot</option>
-                    <option value="composition">So‘ralgan mahsulot va tarkib</option>
-                    <option value="packaging">Qadoq yaxlitligi</option>
-                    <option value="other">Boshqa kuzatuv</option>
-                  </select>
-                </div>
-                <div>
-                  <label id="lbl-shelf" class="block text-[11px] font-bold text-slate-600 mb-1"></label>
-                  <input type="number" id="f-shelf" oninput="analyzeCurrentInput()" class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500" />
-                </div>
-                <div>
-                  <label id="lbl-receipt" class="block text-[11px] font-bold text-slate-600 mb-1"></label>
-                  <input type="number" id="f-receipt" oninput="analyzeCurrentInput()" class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500" />
-                </div>
-              </div>
-
-              <div>
-                <label id="lbl-desc" class="block text-[11px] font-bold text-slate-600 mb-1"></label>
-                <textarea id="f-desc" rows="2" oninput="analyzeCurrentInput()"
-                          class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
-              </div>
-
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Yorliq, narxnoma yoki chekdan o‘qilgan matn</label>
-                <textarea id="f-label-text" rows="2" oninput="analyzeCurrentInput()"
-                          placeholder="Suratdan o‘qing yoki yozuvni aynan ko‘chiring"
-                          class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
-              </div>
-
-              <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1">
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" id="chk-rahmat-profile" checked class="w-4 h-4 rounded border-slate-300 text-sky-700" />
-                  <span class="text-xs font-bold text-slate-900">Sinov profilida “Rahmat” ballini hisoblash</span>
-                </label>
-                <p class="text-[11px] text-slate-500 pl-6">
-                  OneID ulanishi rejalashtirilgan. Demo login yoki parol so‘ramaydi.
-                </p>
-              </div>
-
-              <div id="form-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-2.5 text-xs font-bold text-rose-800"></div>
-
-              <button type="button" id="submit-btn" onclick="submitReport()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-700 via-blue-700 to-teal-700 hover:brightness-110 text-white text-sm font-black shadow-lg transition active:scale-[0.99]">
-              </button>
-
-              <div id="submit-notice" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-950 space-y-1"></div>
             </div>
           </div>
 
@@ -694,6 +764,8 @@
     let attachedPhotos = [];
     let cameraStream = null;
     let facingMode = "environment";
+    let voiceRecognition = null;
+    let isListeningVoice = false;
 
     /* ==================== MAXSUS IMKONIYATLAR HOLATI ==================== */
     let a11yScale = 1.0;
@@ -763,35 +835,19 @@
         tab3: "3. Reja Jadvali va Oylik Ishlar",
         rahmat: "Yordam ballari",
         ptsSuffix: " ball",
-        formTitle: "Do‘kondagi holat haqida xabar bering",
-        sampleBtn: "Namuna chek qo‘yish",
+        formTitle: "Do‘kondagi holat haqida xabar",
+        sampleBtn: "Namuna",
         pickPhoto: "Rasm joylash",
         takePhoto: "Rasmga tushirish",
-        tagPrice: "Narx farqi",
-        tagExpiry: "Muddat shubhali",
-        tagMarking: "Belgi / markirovka",
-        dropTitle: "Rasmni shu yerga tashlang yoki «Rasm joylash / Rasmga tushirish»ni bosing",
-        dropSub: "Chek, narxnoma yoki mahsulot rasmi",
+        dropTitle: "Chek, narxnoma yoki mahsulot rasmini qo‘shing",
+        dropSub: "AI rasmdan mahsulot, narx va matnni o‘zi o‘qiydi",
         clearFile: "O‘chirish",
         ocrReading: "Rasmdagi yozuvlar o‘qilyapti...",
         ocrDone: "Rasmdan o‘qilgan so‘z va raqamlar:",
         ocrAttached: "Rasm joylandi",
         lblAttachedPhoto: "Joylangan rasm dalili",
         photoCaption: (name) => `Fayl: ${name} — tekshiruvga ilova qilindi.`,
-        lblRegion: "Viloyat / Shahar",
-        lblCategory: "Mahsulot turi",
-        lblStore: "Do‘kon nomi *",
-        phStore: "Masalan: Mega Market",
-        lblProduct: "Mahsulot nomi *",
-        phProduct: "Masalan: Sut 1 litr",
-        lblShelf: "Peshtaxtadagi narx (so‘m)",
-        phShelf: "Masalan: 18000",
-        lblReceipt: "Chekdagi narx (so‘m)",
-        phReceipt: "Masalan: 19500",
-        lblDesc: "Nima bo‘lganini oddiy qilib yozing",
-        phDesc: "Masalan: Narxi chekda qimmat chiqdi yoki muddati shubhali...",
-        errRequired: "Iltimos, «Do‘kon nomi» va «Mahsulot nomi»ni yozing.",
-        submitBtn: "YUBORISH VA TEKSHIRISH",
+        errRequired: "Iltimos, «Do‘kon nomi» va «Mahsulot nomi»ni kiriting.",
         noticeSent: (id, pts, earned) => `<div><strong>Xabar qabul qilindi (${id})!</strong> Tekshiruvchilar tasdiqlasa, <strong>3-bo‘limdagi jadval</strong> avtomatik yangilanadi.</div><div>${earned ? `Sizga <strong>+10 yordam bali</strong> berildi (jami: ${pts} ball).` : `Jami ball: ${pts} ball.`}</div>`,
         pipelineTitle: "Xabar qanday ishlaydi (4 qadam):",
         st1: "01. Tezkor Tahlil", st1s: "Sababni aniqlash",
@@ -857,35 +913,19 @@
         tab3: "3. Режа Жадвали ва Ойлик Ишлар",
         rahmat: "Ёрдам баллари",
         ptsSuffix: " балл",
-        formTitle: "Дўкондаги ҳолат ҳақида хабар беринг",
-        sampleBtn: "Намуна чек қўйиш",
+        formTitle: "Дўкондаги ҳолат ҳақида хабар",
+        sampleBtn: "Намуна",
         pickPhoto: "Расм жойлаш",
         takePhoto: "Расмга тушириш",
-        tagPrice: "Нарх фарқи",
-        tagExpiry: "Муддат шубҳали",
-        tagMarking: "Белги / маркировка",
-        dropTitle: "Расмни шу ерга ташланг ёки «Расм жойлаш / Расмга тушириш»ни босинг",
-        dropSub: "Чек, нархнома ёки маҳсулот расми",
+        dropTitle: "Чек, нархнома ёки маҳсулот расмини қўшинг",
+        dropSub: "AI расмдан маҳсулот, нарх ва матнни ўзи ўқийди",
         clearFile: "Ўчириш",
         ocrReading: "Расмдаги ёзувлар ўқиляпти...",
         ocrDone: "Расмдан ўқилган сўз ва рақамлар:",
         ocrAttached: "Расм жойланди",
         lblAttachedPhoto: "Жойланган расм далили",
         photoCaption: (name) => `Файл: ${name} — текширувга илова қилинди.`,
-        lblRegion: "Вилоят / Шаҳар",
-        lblCategory: "Маҳсулот тури",
-        lblStore: "Дўкон номи *",
-        phStore: "Масалан: Mega Market",
-        lblProduct: "Маҳсулот номи *",
-        phProduct: "Масалан: Сут 1 литр",
-        lblShelf: "Пештахтадаги нарх (сўм)",
-        phShelf: "Масалан: 18000",
-        lblReceipt: "Чекдаги нарх (сўм)",
-        phReceipt: "Масалан: 19500",
-        lblDesc: "Нима бўлганини оддий қилиб ёзинг",
-        phDesc: "Масалан: Нархи чекда қиммат чиқди ёки муддати шубҳали...",
-        errRequired: "Илтимос, «Дўкон номи» ва «Маҳсулот номи»ни ёзинг.",
-        submitBtn: "ЮБОРИШ ВА ТЕКШИРИШ",
+        errRequired: "Илтимос, «Дўкон номи» ва «Маҳсулот номи»ни киритинг.",
         noticeSent: (id, pts, earned) => `<div><strong>Хабар қабул қилинди (${id})!</strong> Текширувчилар тасдиқласа, <strong>3-бўлимдаги жадвал</strong> автоматик янгиланади.</div><div>${earned ? `Сизга <strong>+10 ёрдам бали</strong> берилди (жами: ${pts} балл).` : `Жами балл: ${pts} балл.`}</div>`,
         pipelineTitle: "Хабар қандай ишлайди (4 қадам):",
         st1: "01. Тезкор Таҳлил", st1s: "Сабабни аниқлаш",
@@ -951,35 +991,19 @@
         tab3: "3. График и Работы по месяцам",
         rahmat: "Баллы помощи",
         ptsSuffix: " бал.",
-        formTitle: "Сообщите о нарушении в магазине",
-        sampleBtn: "Загрузить пример чека",
+        formTitle: "Сообщение о ситуации в магазине",
+        sampleBtn: "Пример",
         pickPhoto: "Загрузить фото",
         takePhoto: "Сфотографировать",
-        tagPrice: "Разница цены",
-        tagExpiry: "Срок годности",
-        tagMarking: "Маркировка",
-        dropTitle: "Перетащите фото сюда или нажмите «Загрузить фото / Сфотографировать»",
-        dropSub: "Фото чека, ценника или товара",
+        dropTitle: "Добавьте фото чека, ценника или товара",
+        dropSub: "Система поможет распознать текст и данные с фото",
         clearFile: "Удалить",
         ocrReading: "Читаем текст с фото...",
         ocrDone: "Распознанные слова и цифры с фото:",
         ocrAttached: "Фото добавлено",
         lblAttachedPhoto: "Приложенное фото",
         photoCaption: (name) => `Файл: ${name} — прикреплён к обращению.`,
-        lblRegion: "Регион / Город",
-        lblCategory: "Вид товара",
-        lblStore: "Название магазина *",
-        phStore: "Например: Mega Market",
-        lblProduct: "Название товара *",
-        phProduct: "Например: Молоко 1 л",
-        lblShelf: "Цена на ценнике (сум)",
-        phShelf: "Например: 18000",
-        lblReceipt: "Цена в чеке (сум)",
-        phReceipt: "Например: 19500",
-        lblDesc: "Опишите ситуацию простыми словами",
-        phDesc: "Например: В чеке цена выше ценника или сомнительный срок...",
         errRequired: "Пожалуйста, заполните «Название магазина» и «Название товара».",
-        submitBtn: "ОТПРАВИТЬ И ПРОВЕРИТЬ",
         noticeSent: (id, pts, earned) => `<div><strong>Обращение принято (${id})!</strong> После подтверждения <strong>график в 3-й вкладке</strong> обновится автоматически.</div><div>${earned ? `Вам начислено <strong>+10 баллов помощи</strong> (всего: ${pts} бал.).` : `Всего баллов: ${pts} бал.`}</div>`,
         pipelineTitle: "Как работает система (4 шага):",
         st1: "01. Быстрый Анализ", st1s: "Поиск причины",
@@ -1140,47 +1164,332 @@
         .join("\n");
     }
 
-    function applyQuickTag(type) {
-      const descEl = document.getElementById('f-desc');
-      const typeSel = document.getElementById('f-issue-type');
-      if (type === 'price') {
-        typeSel.value = 'price';
-        descEl.value = currentLang === 'ru'
-          ? "Цена на ценнике и в чеке отличается."
-          : currentLang === 'uz_cyr'
-          ? "Пештахта ва чек нархида фарқ бор."
-          : "Peshtaxta va chek narxida farq bor.";
-      } else if (type === 'expiry') {
-        typeSel.value = 'expiry';
-        descEl.value = currentLang === 'ru'
-          ? "Сомнительный срок годности на упаковке."
-          : currentLang === 'uz_cyr'
-          ? "Қадоқдаги яроқлилик муддати шубҳали."
-          : "Qadoqdagi yaroqlilik muddati shubhali.";
-      } else if (type === 'marking') {
-        typeSel.value = 'lang';
-        descEl.value = currentLang === 'ru'
-          ? "Проблема с маркировкой товара."
-          : currentLang === 'uz_cyr'
-          ? "Маҳсулот маркировкасида номувофиқлик бор."
-          : "Mahsulot markirovkasida nomuvofiqlik bor.";
-      } else if (type === 'storage') {
-        typeSel.value = 'storage';
-        descEl.value = "Quyosh nurida noto‘g‘ri saqlanmoqda (yorliqda quyosh nuridan saqlang deb yozilgan).";
+    /* ==================== WIZARD BOSQICHLARI VA YORDAMCHI FUNKSIYALAR ==================== */
+    function goToWizardStep2() {
+      autoFillFromQuickNoteAndOcr();
+      renderQuickShops();
+      calculatePriceDiff();
+      document.getElementById('wizard-step-1').classList.add('hidden');
+      document.getElementById('wizard-step-2').classList.remove('hidden');
+      document.getElementById('wizard-step-subtitle').textContent = "2-qadam: Ma’lumotlarni tekshirish va yuborish";
+      document.getElementById('step-pill-1').textContent = "2 / 2";
+      updateSystemSummary();
+    }
+
+    function goToWizardStep1() {
+      document.getElementById('wizard-step-2').classList.add('hidden');
+      document.getElementById('wizard-step-1').classList.remove('hidden');
+      document.getElementById('wizard-step-subtitle').textContent = "1-qadam: Faqat rasm va qisqa izoh";
+      document.getElementById('step-pill-1').textContent = "1 / 2";
+    }
+
+    function toggleAdvancedFields() {
+      const body = document.getElementById('advanced-fields-body');
+      const chev = document.getElementById('adv-chevron');
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !isHidden);
+      chev.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function renderQuickShops() {
+      const wrap = document.getElementById('quick-shops-list');
+      if (!wrap) return;
+      const saved = JSON.parse(localStorage.getItem('fn_recent_shops') || '[]');
+      const defaults = ["Mega Market", "Korzinka", "Havas", "Sharq Oziq-ovqat"];
+      const list = [...new Set([...saved, ...defaults])].slice(0, 5);
+      wrap.innerHTML = list.map(name => `
+        <button type="button" onclick="selectQuickShop('${name.replace(/'/g, "\\'")}')"
+                class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-900 transition">
+          ${name}
+        </button>
+      `).join('');
+    }
+
+    function selectQuickShop(name) {
+      document.getElementById('input-shop').value = name;
+      updateSystemSummary();
+    }
+
+    function saveUserDefaults() {
+      const reg = document.getElementById('input-region').value;
+      localStorage.setItem('fn_default_region', reg);
+      document.getElementById('geo-hint').textContent = "Saqlandi";
+    }
+
+    function detectUserRegion(showFeedback = false) {
+      const sel = document.getElementById('input-region');
+      const hint = document.getElementById('geo-hint');
+      const savedReg = localStorage.getItem('fn_default_region');
+      if (savedReg && sel.querySelector(`option[value="${savedReg}"]`)) {
+        sel.value = savedReg;
       }
-      analyzeCurrentInput();
+      if (navigator.geolocation && showFeedback) {
+        hint.textContent = "Aniqlanmoqda...";
+        navigator.geolocation.getCurrentPosition(
+          () => {
+            hint.textContent = "Joylashuv tasdiqlandi";
+            updateSystemSummary();
+          },
+          () => {
+            hint.textContent = "Avtomatik tanlangan";
+          },
+          { timeout: 3000 }
+        );
+      } else {
+        hint.textContent = "Avtomatik tanlangan";
+      }
+      updateSystemSummary();
+    }
+
+    function calculatePriceDiff() {
+      const shelfVal = document.getElementById('input-shelf-price').value;
+      const receiptVal = document.getElementById('input-receipt-price').value;
+      const badge = document.getElementById('price-diff-badge');
+      const note = document.getElementById('price-diff-note');
+
+      if (shelfVal === "" || receiptVal === "") {
+        badge.classList.add('hidden');
+        note.classList.add('hidden');
+        updateSystemSummary();
+        return;
+      }
+
+      const shelf = parseFloat(shelfVal);
+      const receipt = parseFloat(receiptVal);
+      if (isNaN(shelf) || isNaN(receipt)) return;
+
+      const diff = receipt - shelf;
+      badge.classList.remove('hidden');
+      note.classList.remove('hidden');
+
+      if (diff > 0) {
+        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-black bg-rose-100 text-rose-800";
+        badge.textContent = `+${diff.toLocaleString('ru-RU')} so‘m farq`;
+        note.textContent = `Chekdagi narx peshtaxtaga nisbatan ${diff.toLocaleString('ru-RU')} so‘mga yuqori.`;
+      } else if (diff < 0) {
+        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-100 text-emerald-800";
+        badge.textContent = `${diff.toLocaleString('ru-RU')} so‘m farq`;
+        note.textContent = `Chekdagi narx peshtaxtaga nisbatan ${Math.abs(diff).toLocaleString('ru-RU')} so‘mga arzon.`;
+      } else {
+        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-black bg-slate-200 text-slate-800";
+        badge.textContent = "0 so‘m farq";
+        note.textContent = "Peshtaxta va chek narxi bir xil.";
+      }
+      updateSystemSummary();
+    }
+
+    function autoFillFromQuickNoteAndOcr() {
+      const note = document.getElementById('input-quick-note').value.trim();
+      const ocr = document.getElementById('input-ocr-text').value.trim() || ocrExtracted;
+      const combined = `${note}\n${ocr}`.toLowerCase();
+
+      const catSel = document.getElementById('input-category');
+      if (combined.includes('sut') || combined.includes('kefir')) catSel.value = 'sut';
+      else if (combined.includes('yog‘') || combined.includes('yog ') || combined.includes('масло')) catSel.value = 'yog';
+      else if (combined.includes('go‘sht') || combined.includes('мясо')) catSel.value = 'gosht';
+      else if (combined.includes('non') || combined.includes('хлеб')) catSel.value = 'non';
+      else if (combined.includes('suv') || combined.includes('ichimlik') || combined.includes('энергет')) catSel.value = 'ichimlik';
+
+      const nums = (note + " " + ocr).replace(/\s+/g, ' ').match(/\d[\d\s]{2,8}/g);
+      if (nums && nums.length >= 2) {
+        const n1 = parseInt(nums[0].replace(/\s+/g, ''), 10);
+        const n2 = parseInt(nums[1].replace(/\s+/g, ''), 10);
+        if (!document.getElementById('input-shelf-price').value && n1 >= 500) {
+          document.getElementById('input-shelf-price').value = n1;
+        }
+        if (!document.getElementById('input-receipt-price').value && n2 >= 500) {
+          document.getElementById('input-receipt-price').value = n2;
+        }
+      }
+    }
+
+    function syncQuickNoteToAnalysis() {
+      updateSystemSummary();
+    }
+
+    function updateSystemSummary() {
+      const reg = document.getElementById('input-region').value || "Buxoro viloyati";
+      const colKey = document.getElementById('input-category').value || "sut";
+      const shop = document.getElementById('input-shop').value.trim();
+      const product = document.getElementById('input-product').value.trim();
+      const maker = document.getElementById('input-manufacturer').value.trim();
+      const ocr = document.getElementById('input-ocr-text').value.trim();
+      const note = document.getElementById('input-quick-note').value.trim();
+      const shelf = document.getElementById('input-shelf-price').value;
+      const receipt = document.getElementById('input-receipt-price').value;
+
+      const regTitle = getRegionLabel(reg);
+      const colTitle = getCategoryLabel(colKey);
+      const row = rejaRows.find(r => r.region === reg);
+      const baseMonth = row ? row[colKey] : "—";
+      const hasAny = Boolean(shop || product || maker || ocr || note || shelf || receipt || currentBase64);
+
+      if (!hasAny) {
+        const d = t();
+        currentAnalysis = {
+          region: reg, colKey, colTitle, regTitle, baseMonth, maker,
+          issueType: "waiting",
+          category: d.waitingTitle,
+          pill: d.waitingPill,
+          reason: d.waitingReason,
+          explanation: d.waitingFair,
+          advice: d.waitingAdvice,
+          scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
+        };
+      } else {
+        const lower = `${note} ${ocr} ${product}`.toLowerCase();
+        let issueType = "general";
+        let category = "Xaridor xabari";
+        let pill = "Tekshiruvga tayyor";
+        let reason = note || ocr || formatTarget(shop, product) || "Rasm va qisqa izoh asosida tekshiruvga tayyorlandi.";
+        let advice = "Chek yoki qadoq rasmini qo‘shsangiz, ish tezroq ko‘rib chiqiladi.";
+
+        if (shelf !== "" && receipt !== "" && !isNaN(parseFloat(shelf)) && !isNaN(parseFloat(receipt))) {
+          const sNum = parseFloat(shelf);
+          const rNum = parseFloat(receipt);
+          const diff = rNum - sNum;
+          issueType = "price";
+          category = "Narx tafovuti (peshtaxta va chek)";
+          pill = `${diff >= 0 ? "+" : ""}${diff.toLocaleString('ru-RU')} so‘m`;
+          reason = `Peshtaxtada ${sNum.toLocaleString('ru-RU')} so‘m, chekda esa ${rNum.toLocaleString('ru-RU')} so‘m qayd etildi (farq: ${diff.toLocaleString('ru-RU')} so‘m).`;
+          advice = "Mahsulot hajmi/vazni bir xilligini tekshiring va chek hamda narxnoma suratini saqlang.";
+        } else if (lower.includes("saqla") || lower.includes("quyosh") || lower.includes("harorat")) {
+          issueType = "storage";
+          category = "Saqlash sharoiti";
+          pill = "Dastlabki tahlil";
+          reason = "Mahsulot saqlash sharoiti yorliq talablari bilan solishtirilmoqda.";
+          advice = "Mahsulot turgan joy va yorliqdagi saqlash sharti yozuvini birga suratga oling.";
+        } else if (lower.includes("muddat") || lower.includes("yaroqlilik") || lower.includes("sana")) {
+          issueType = "expiry";
+          category = "Sana va yaroqlilik muddati";
+          pill = "Tekshiruvga";
+          reason = "Mahsulot sanasi yoki yaroqlilik muddati bo‘yicha shubha qayd etildi.";
+          advice = "Qadoqdagi ishlab chiqarilgan sana va yaroqlilik muddatini aniq suratga oling.";
+        } else if (lower.includes("markirovka") || lower.includes("yorliq") || lower.includes("til")) {
+          issueType = "marking";
+          category = "Davlat tilidagi axborot / markirovka";
+          pill = "Tekshiruvga";
+          reason = "Mahsulot yorlig‘i yoki belgisida nomuvofiqlik sezildi.";
+          advice = "Yorliq yoki markirovka kodining aniq tasvirini ilova qiling.";
+        }
+
+        currentAnalysis = {
+          region: reg, colKey, colTitle, regTitle, baseMonth, maker,
+          issueType, category, pill, reason,
+          explanation: "Dalillar yetarli bo‘lmasa, qo‘shimcha ma’lumot yoki surat so‘raladi; zarur hollarda xabar ekspert ko‘rigiga yo‘naltiriladi.",
+          advice,
+          scheduleImpact: `«${regTitle}» hududida «${colTitle}» bo‘yicha odatdagi reja oyi: ${baseMonth}. Tasdiqlansa, dekabr oyiga qo‘shimcha tekshiruv qo‘shiladi.`
+        };
+      }
+
+      document.getElementById('out-category').textContent = currentAnalysis.category;
+      document.getElementById('out-status-pill').textContent = currentAnalysis.pill;
+      document.getElementById('out-reason').textContent = currentAnalysis.reason;
+      document.getElementById('out-explanation').textContent = currentAnalysis.explanation;
+      document.getElementById('out-advice').textContent = currentAnalysis.advice;
+      document.getElementById('out-schedule-impact').textContent = currentAnalysis.scheduleImpact;
+
+      const targetText = formatTarget(shop, product) || "Ko‘rsatilgan mahsulot";
+      const makerNote = maker ? ` (${maker})` : "";
+      document.getElementById('out-letter').value =
+        `Raqobat qo‘mitasiga. Hudud: ${regTitle}, obyekt: ${targetText}${makerNote} (${colTitle}). Qayd etildi: [${currentAnalysis.category}]. VMQ-59 asosida xolis ko‘rib chiqish so‘raladi.`;
+    }
+
+    function submitFinalReport() {
+      const d = t();
+      const shop = document.getElementById('input-shop').value.trim();
+      const product = document.getElementById('input-product').value.trim();
+      const maker = document.getElementById('input-manufacturer').value.trim();
+      const errBox = document.getElementById('form-error');
+
+      if (!shop || !product) {
+        errBox.textContent = d.errRequired;
+        errBox.classList.remove('hidden');
+        return;
+      }
+      errBox.classList.add('hidden');
+      updateSystemSummary();
+
+      const savedShops = JSON.parse(localStorage.getItem('fn_recent_shops') || '[]');
+      localStorage.setItem('fn_recent_shops', JSON.stringify([shop, ...savedShops.filter(x => x !== shop)].slice(0, 6)));
+      renderQuickShops();
+
+      const id = "FN-" + (103 + expertQueue.length + monthlyPracticalWork.length);
+      expertQueue.unshift({
+        id,
+        region: currentAnalysis.region,
+        colKey: currentAnalysis.colKey,
+        store: shop,
+        product,
+        maker,
+        issueType: currentAnalysis.issueType,
+        customCategory: currentAnalysis.category,
+        letter: document.getElementById('out-letter').value
+      });
+
+      thanksPoints += 10;
+
+      const notice = document.getElementById('submit-notice');
+      notice.innerHTML = d.noticeSent(id, thanksPoints, true);
+      notice.classList.remove('hidden');
+      renderAll();
+    }
+
+    function toggleVoiceNote() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const lbl = document.getElementById('voice-status-lbl');
+      const ta = document.getElementById('input-quick-note');
+
+      if (!SpeechRec) {
+        ta.focus();
+        lbl.textContent = "Matn bilan kiriting";
+        return;
+      }
+
+      if (isListeningVoice && voiceRecognition) {
+        voiceRecognition.stop();
+        isListeningVoice = false;
+        lbl.textContent = "Ovoz bilan aytish";
+        return;
+      }
+
+      voiceRecognition = new SpeechRec();
+      voiceRecognition.lang = currentLang === 'ru' ? 'ru-RU' : 'uz-UZ';
+      voiceRecognition.interimResults = false;
+
+      isListeningVoice = true;
+      lbl.textContent = "Tinglanmoqda...";
+
+      voiceRecognition.onresult = (ev) => {
+        const transcript = ev.results?.[0]?.[0]?.transcript || "";
+        if (transcript) {
+          ta.value = ta.value ? `${ta.value} ${transcript}` : transcript;
+          updateSystemSummary();
+        }
+      };
+
+      voiceRecognition.onerror = () => {
+        isListeningVoice = false;
+        lbl.textContent = "Ovoz bilan aytish";
+      };
+
+      voiceRecognition.onend = () => {
+        isListeningVoice = false;
+        lbl.textContent = "Ovoz bilan aytish";
+      };
+
+      voiceRecognition.start();
     }
 
     function loadStorageLabelSample() {
-      document.getElementById('f-region').value = "Buxoro viloyati";
-      document.getElementById('f-category-col').value = "ichimlik";
-      document.getElementById('f-store').value = "Buxoro sh. (Savdo do‘koni)";
-      document.getElementById('f-product').value = "Gazlangan suv 1,5 l";
-      document.getElementById('f-maker').value = "";
-      document.getElementById('f-issue-type').value = "storage";
-      document.getElementById('f-desc').value = "Quyosh nuriga yaqin peshtaxtada noto‘g‘ri saqlanyapti.";
-      document.getElementById('f-label-text').value = "Gazlangan suv • Hajmi: 1,5 litr • Saqlash sharti: Quyosh nuridan saqlang.";
-      analyzeCurrentInput();
+      document.getElementById('input-region').value = "Buxoro viloyati";
+      document.getElementById('input-category').value = "ichimlik";
+      document.getElementById('input-shop').value = "Buxoro sh. (Savdo do‘koni)";
+      document.getElementById('input-product').value = "Gazlangan suv 1,5 l";
+      document.getElementById('input-manufacturer').value = "";
+      document.getElementById('input-quick-note').value = "Quyosh nuriga yaqin peshtaxtada noto‘g‘ri saqlanyapti.";
+      document.getElementById('input-ocr-text').value = "Gazlangan suv • Hajmi: 1,5 litr • Saqlash sharti: Quyosh nuridan saqlang.";
+      updateSystemSummary();
     }
 
     function setLang(lang) {
@@ -1192,7 +1501,7 @@
           : "px-2.5 py-1 rounded-lg text-white/85 hover:text-white transition";
       });
       applyStaticTranslations();
-      analyzeCurrentInput();
+      updateSystemSummary();
       renderAll();
     }
 
@@ -1208,27 +1517,10 @@
       document.getElementById('btn-sample').textContent = d.sampleBtn;
       document.getElementById('lbl-pick-photo').textContent = d.pickPhoto;
       document.getElementById('lbl-take-photo').textContent = d.takePhoto;
-      document.getElementById('tag-price').textContent = d.tagPrice;
-      document.getElementById('tag-expiry').textContent = d.tagExpiry;
-      document.getElementById('tag-marking').textContent = d.tagMarking;
       document.getElementById('drop-title').textContent = d.dropTitle;
       document.getElementById('drop-sub').textContent = d.dropSub;
       document.getElementById('btn-clear-file').textContent = d.clearFile;
       document.getElementById('lbl-attached-photo').textContent = d.lblAttachedPhoto;
-
-      document.getElementById('lbl-region').textContent = d.lblRegion;
-      document.getElementById('lbl-category').textContent = d.lblCategory;
-      document.getElementById('lbl-store').textContent = d.lblStore;
-      document.getElementById('f-store').placeholder = d.phStore;
-      document.getElementById('lbl-product').textContent = d.lblProduct;
-      document.getElementById('f-product').placeholder = d.phProduct;
-      document.getElementById('lbl-shelf').textContent = d.lblShelf;
-      document.getElementById('f-shelf').placeholder = d.phShelf;
-      document.getElementById('lbl-receipt').textContent = d.lblReceipt;
-      document.getElementById('f-receipt').placeholder = d.phReceipt;
-      document.getElementById('lbl-desc').textContent = d.lblDesc;
-      document.getElementById('f-desc').placeholder = d.phDesc;
-      document.getElementById('submit-btn').textContent = d.submitBtn;
 
       document.getElementById('pipeline-title').textContent = d.pipelineTitle;
       document.getElementById('st1-title').textContent = d.st1; document.getElementById('st1-sub').textContent = d.st1s;
@@ -1272,12 +1564,12 @@
       document.getElementById('a11y-lbl-negative-contrast').textContent = d.a11yNegativeContrast;
       document.getElementById('a11y-lbl-reset').textContent = d.a11yReset;
 
-      const regSel = document.getElementById('f-region');
+      const regSel = document.getElementById('input-region');
       const prevReg = regSel.value || "Buxoro viloyati";
       regSel.innerHTML = REGIONS.map(r => `<option value="${r.key}">${r[currentLang]}</option>`).join('');
       regSel.value = prevReg;
 
-      const catSel = document.getElementById('f-category-col');
+      const catSel = document.getElementById('input-category');
       const prevCat = catSel.value || "sut";
       catSel.innerHTML = Object.keys(CATEGORIES).map(k => `<option value="${k}">${CATEGORIES[k][currentLang]}</option>`).join('');
       catSel.value = prevCat;
@@ -1429,7 +1721,7 @@
         Array.from(e.dataTransfer.files).slice(0, 3).forEach(f => processFile(f));
       }
     }
-    function handleFile(e) {
+    function handleFileSelect(e) {
       if (e.target.files && e.target.files.length) {
         Array.from(e.target.files).slice(0, 3).forEach(f => processFile(f));
       }
@@ -1442,11 +1734,11 @@
       attachedPhotos = [];
       document.getElementById('file-input').value = "";
       document.getElementById('drop-preview').classList.add('hidden');
-      document.getElementById('drop-empty').classList.remove('hidden');
+      document.getElementById('drop-placeholder').classList.remove('hidden');
       document.getElementById('extra-thumbs').innerHTML = "";
       document.getElementById('ocr-box').classList.add('hidden');
       document.getElementById('result-photo-card').classList.add('hidden');
-      analyzeCurrentInput();
+      updateSystemSummary();
     }
 
     function fileToBase64(file) {
@@ -1468,7 +1760,7 @@
         attachedPhotos.push({ name: file.name, url: currentPhotoUrl });
       }
 
-      document.getElementById('drop-empty').classList.add('hidden');
+      document.getElementById('drop-placeholder').classList.add('hidden');
       document.getElementById('drop-preview').classList.remove('hidden');
       document.getElementById('preview-name').textContent = `${attachedPhotos.length}/3: ${file.name}`;
       document.getElementById('preview-img').src = currentPhotoUrl;
@@ -1512,10 +1804,10 @@
           raw.textContent = ocrExtracted || d.ocrAttached;
           raw.classList.remove('hidden');
           if (ocrExtracted) {
-            const lblField = document.getElementById('f-label-text');
+            const lblField = document.getElementById('input-ocr-text');
             lblField.value = lblField.value ? `${lblField.value}\n${ocrExtracted}` : ocrExtracted;
           }
-          analyzeCurrentInput();
+          updateSystemSummary();
         }
       } catch (e) {
         label.textContent = d.ocrAttached;
@@ -1525,12 +1817,12 @@
     }
 
     function loadSampleEvidence() {
-      document.getElementById('f-store').value = "Mega Market";
-      document.getElementById('f-product').value = "Sut 1 litr";
-      document.getElementById('f-shelf').value = "18000";
-      document.getElementById('f-receipt').value = "19500";
-      document.getElementById('f-issue-type').value = "price";
-      document.getElementById('f-desc').value = "Peshtaxtada 18 000 so‘m yozilgan, chekda 19 500 so‘m chiqdi.";
+      document.getElementById('input-shop').value = "Mega Market";
+      document.getElementById('input-product').value = "Sut 1 litr";
+      document.getElementById('input-shelf-price').value = "18000";
+      document.getElementById('input-receipt-price').value = "19500";
+      document.getElementById('input-quick-note').value = "Peshtaxtada 18 000 so‘m yozilgan, chekda 19 500 so‘m chiqdi.";
+      calculatePriceDiff();
 
       const c = document.createElement('canvas');
       c.width = 440; c.height = 240;
@@ -1548,194 +1840,6 @@
         const f = new File([blob], 'chek_19500.png', { type: 'image/png' });
         processFile(f);
       }, 'image/png');
-    }
-
-    function analyzeCurrentInput() {
-      const d = t();
-      document.getElementById('form-error').classList.add('hidden');
-      const region = document.getElementById('f-region').value || "Buxoro viloyati";
-      const colKey = document.getElementById('f-category-col').value || "sut";
-      const colTitle = getCategoryLabel(colKey);
-      const regTitle = getRegionLabel(region);
-
-      const store = document.getElementById('f-store').value.trim();
-      const product = document.getElementById('f-product').value.trim();
-      const maker = document.getElementById('f-maker').value.trim();
-      const selectedIssue = document.getElementById('f-issue-type').value;
-      const shelfRaw = document.getElementById('f-shelf').value;
-      const receiptRaw = document.getElementById('f-receipt').value;
-      const desc = document.getElementById('f-desc').value.trim();
-      const labelText = document.getElementById('f-label-text').value.trim();
-
-      const row = rejaRows.find(r => r.region === region);
-      const baseMonth = row ? row[colKey] : "—";
-      const hasAnyInput = Boolean(store || product || shelfRaw || receiptRaw || desc || labelText || ocrExtracted || currentBase64);
-
-      if (!hasAnyInput) {
-        currentAnalysis = {
-          region, colKey, colTitle, regTitle, baseMonth, maker,
-          issueType: "waiting",
-          category: d.waitingTitle,
-          pill: d.waitingPill,
-          reason: d.waitingReason,
-          explanation: d.waitingFair,
-          advice: d.waitingAdvice,
-          scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
-        };
-      } else {
-        const lower = (desc + " " + labelText + " " + ocrExtracted + " " + product).toLowerCase();
-        const shelf = shelfRaw !== "" ? parseFloat(shelfRaw) : null;
-        const receipt = receiptRaw !== "" ? parseFloat(receiptRaw) : null;
-
-        if (selectedIssue === "storage" || (selectedIssue === "auto" && (lower.includes("saqla") || lower.includes("quyosh") || lower.includes("harorat") || lower.includes("сақла")))) {
-          currentAnalysis = {
-            region, colKey, colTitle, regTitle, baseMonth, maker,
-            issueType: "storage",
-            category: "Saqlash sharoiti",
-            pill: "Dastlabki tahlil",
-            reason: "Tizim mahsulot yorlig‘idagi ma’lumotlarni o‘qish, kuzatilgan holatni tegishli talablar bilan solishtirish va muammoni tasniflashga yordam beradi.",
-            explanation: "Dalillar yetarli bo‘lmasa, qo‘shimcha ma’lumot yoki surat so‘raladi; zarur hollarda xabar ekspert ko‘rigiga yo‘naltiriladi.",
-            advice: "Mahsulot turgan joy va yorliqdagi saqlash sharti yozuvini birga suratga oling — tizim sodda va tushunarli tavsiya beradi.",
-            scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
-          };
-        } else if (selectedIssue === "expiry" || (selectedIssue === "auto" && (lower.includes("muddat") || lower.includes("yaroqlilik") || lower.includes("sana") || lower.includes("срок")))) {
-          currentAnalysis = {
-            region, colKey, colTitle, regTitle, baseMonth, maker,
-            issueType: "expiry",
-            category: currentLang === 'ru' ? "Сомнение по сроку годности" : currentLang === 'uz_cyr' ? "Яроқлилик муддатига шубҳа" : "Sana va yaroqlilik muddati",
-            pill: currentLang === 'ru' ? "На проверку" : currentLang === 'uz_cyr' ? "Текширувга" : "Tekshiruvga",
-            reason: currentLang === 'ru' ? "Указано подозрение на дату годности товара." : currentLang === 'uz_cyr' ? "Маҳсулот санаси ёки муддати борасида шубҳа белгиланди." : "Mahsulot sanasi yoki muddati bo‘yicha shubha qayd etildi (yorliq talablari bilan solishtiriladi).",
-            explanation: "Dalillar yetarli bo‘lmasa, qo‘shimcha ma’lumot yoki surat so‘raladi; zarur hollarda xabar ekspert ko‘rigiga yo‘naltiriladi.",
-            advice: currentLang === 'ru' ? "Проверьте дату на упаковке и отправьте обращение." : currentLang === 'uz_cyr' ? "Қадоқдаги санани яхшилаб кўриб, хабарни юборинг." : "Qadoqdagi sanani yaxshilab ko‘rib, xabarni yuboring — tizim sodda tavsiya beradi.",
-            scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
-          };
-        } else if (selectedIssue === "lang" || (selectedIssue === "auto" && (lower.includes("markirovka") || lower.includes("yorliq") || lower.includes("til") || lower.includes("маркиров")))) {
-          currentAnalysis = {
-            region, colKey, colTitle, regTitle, baseMonth, maker,
-            issueType: "marking",
-            category: currentLang === 'ru' ? "Проблема с маркировкой" : currentLang === 'uz_cyr' ? "Маркировка билан боғлиқ ҳолат" : "Davlat tilidagi axborot / markirovka",
-            pill: currentLang === 'ru' ? "На проверку" : currentLang === 'uz_cyr' ? "Текширувга" : "Tekshiruvga",
-            reason: currentLang === 'ru' ? "Замечено несоответствие маркировки товара." : currentLang === 'uz_cyr' ? "Маҳсулот белгисида номувофиқлик сезилди." : "Mahsulot yorlig‘i yoki belgisida nomuvofiqlik sezildi.",
-            explanation: "Dalillar yetarli bo‘lmasa, qo‘shimcha ma’lumot yoki surat so‘raladi; zarur hollarda xabar ekspert ko‘rigiga yo‘naltiriladi.",
-            advice: currentLang === 'ru' ? "Приложите чёткое фото этикетки или кода." : currentLang === 'uz_cyr' ? "Ёрлиқ ёки коднинг аниқ расмини қўшинг." : "Yorliq yoki kodning aniq rasmini qo‘shing.",
-            scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
-          };
-        } else if (selectedIssue === "composition") {
-          currentAnalysis = {
-            region, colKey, colTitle, regTitle, baseMonth, maker,
-            issueType: "composition",
-            category: "So‘ralgan mahsulot va tarkib",
-            pill: "Tekshiruvga",
-            reason: "Tanlangan mahsulot nomi, hajmi yoki tarkibi yorliq ma’lumoti bilan solishtirilmoqda.",
-            explanation: "Dalillar yetarli bo‘lmasa, qo‘shimcha ma’lumot yoki surat so‘raladi.",
-            advice: "Qadoqdagi tarkib ro‘yxati aniq ko‘rinadigan surat ilova qiling.",
-            scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
-          };
-        } else if (selectedIssue === "packaging") {
-          currentAnalysis = {
-            region, colKey, colTitle, regTitle, baseMonth, maker,
-            issueType: "packaging",
-            category: "Qadoq yaxlitligi",
-            pill: "Tekshiruvga",
-            reason: "Qadoqning shikastlanishi, oqishi yoki muhrining buzilgan holati qayd etildi.",
-            explanation: "Dalillar yetarli bo‘lmasa, qo‘shimcha ma’lumot yoki surat so‘raladi.",
-            advice: "Qadoq nuqsoni yaqindan ko‘rinadigan rasm qo‘shing.",
-            scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
-          };
-        } else if (selectedIssue === "price" || (shelf !== null && receipt !== null && !isNaN(shelf) && !isNaN(receipt))) {
-          const hasNums = shelf !== null && receipt !== null && !isNaN(shelf) && !isNaN(receipt);
-          const diff = hasNums ? receipt - shelf : 0;
-          const absDiff = Math.abs(diff).toLocaleString('ru-RU');
-          const sumWord = currentLang === 'ru' ? 'сум' : currentLang === 'uz_cyr' ? 'сўм' : 'so‘m';
-          currentAnalysis = {
-            region, colKey, colTitle, regTitle, baseMonth, maker,
-            issueType: "price",
-            category: currentLang === 'ru' ? "Разница цены на ценнике и в чеке" : currentLang === 'uz_cyr' ? "Пештахта ва чек нархида фарқ" : "Narx tafovuti (peshtaxta va chek)",
-            pill: hasNums ? `${diff >= 0 ? "+" : "-"}${absDiff} ${sumWord}` : "Narx tafovuti",
-            reason: hasNums
-              ? (currentLang === 'ru'
-                ? `На ценнике ${shelf.toLocaleString('ru-RU')} сум, а в чеке ${receipt.toLocaleString('ru-RU')} сум (разница ${absDiff} сум).`
-                : currentLang === 'uz_cyr'
-                ? `Пештахтада ${shelf.toLocaleString('ru-RU')} сўм, чекда эса ${receipt.toLocaleString('ru-RU')} сўм чиқди (фарқ ${absDiff} сўм).`
-                : `Peshtaxtada ${shelf.toLocaleString('ru-RU')} so‘m, chekda esa ${receipt.toLocaleString('ru-RU')} so‘m chiqdi (farq ${absDiff} so‘m).`)
-              : "Peshtaxtadagi narxnoma va chekdagi summa o‘rtasida tafovut qayd etildi.",
-            explanation: "Dalillar yetarli bo‘lmasa, qo‘shimcha ma’lumot yoki surat so‘raladi; zarur hollarda xabar ekspert ko‘rigiga yo‘naltiriladi.",
-            advice: currentLang === 'ru'
-              ? "Сравните одинаковый ли объём/вес товара и сохраните фото чека и ценника."
-              : currentLang === 'uz_cyr'
-              ? "Маҳсулот грамми ёки литри бир хиллигини солиштиринг, чек ва нарх расмини сақланг."
-              : "Mahsulot grammi yoki litri bir xilligini solishtiring, chek va narxnoma rasmini saqlang.",
-            scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
-          };
-        } else {
-          const cleanReason = desc || labelText || ocrExtracted || formatTarget(store, product) || d.ocrAttached;
-          currentAnalysis = {
-            region, colKey, colTitle, regTitle, baseMonth, maker,
-            issueType: "general",
-            category: currentLang === 'ru' ? "Обращение покупателя" : currentLang === 'uz_cyr' ? "Харидор хабари" : "Xaridor xabari",
-            pill: currentLang === 'ru' ? "Готово к проверке" : currentLang === 'uz_cyr' ? "Текширувга тайёр" : "Tekshiruvga tayyor",
-            reason: cleanReason,
-            explanation: "Dalillar yetarli bo‘lmasa, qo‘shimcha ma’lumot yoki surat so‘raladi; zarur hollarda xabar ekspert ko‘rigiga yo‘naltiriladi.",
-            advice: d.waitingAdvice,
-            scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
-          };
-        }
-      }
-
-      document.getElementById('out-category').textContent = currentAnalysis.category;
-      document.getElementById('out-status-pill').textContent = currentAnalysis.pill;
-      document.getElementById('out-reason').textContent = currentAnalysis.reason;
-      document.getElementById('out-explanation').textContent = currentAnalysis.explanation;
-      document.getElementById('out-advice').textContent = currentAnalysis.advice;
-      document.getElementById('out-schedule-impact').textContent = currentAnalysis.scheduleImpact;
-
-      const targetText = formatTarget(store, product) || (currentLang === 'ru' ? "Указанный товар" : currentLang === 'uz_cyr' ? "Кўрсатилган маҳсулот" : "Ko‘rsatilgan mahsulot");
-      const makerNote = maker ? ` (${maker})` : "";
-      document.getElementById('out-letter').value =
-        currentLang === 'ru'
-          ? `В Комитет по развитию конкуренции. Регион: ${regTitle}, объект: ${targetText}${makerNote} (${colTitle}). Зафиксировано: [${currentAnalysis.category}]. Просим объективно рассмотреть по ПКМ-59.`
-          : currentLang === 'uz_cyr'
-          ? `Рақобат қўмитасига. Ҳудуд: ${regTitle}, объект: ${targetText}${makerNote} (${colTitle}). Қайд этилди: [${currentAnalysis.category}]. ВМҚ-59 асосида холис кўриб чиқиш сўралади.`
-          : `Raqobat qo‘mitasiga. Hudud: ${regTitle}, obyekt: ${targetText}${makerNote} (${colTitle}). Qayd etildi: [${currentAnalysis.category}]. VMQ-59 asosida xolis ko‘rib chiqish so‘raladi.`;
-    }
-
-    function submitReport() {
-      const d = t();
-      const store = document.getElementById('f-store').value.trim();
-      const product = document.getElementById('f-product').value.trim();
-      const maker = document.getElementById('f-maker').value.trim();
-      const errBox = document.getElementById('form-error');
-
-      if (!store || !product) {
-        errBox.textContent = d.errRequired;
-        errBox.classList.remove('hidden');
-        return;
-      }
-      errBox.classList.add('hidden');
-      analyzeCurrentInput();
-
-      const id = "FN-" + (103 + expertQueue.length + monthlyPracticalWork.length);
-      expertQueue.unshift({
-        id,
-        region: currentAnalysis.region,
-        colKey: currentAnalysis.colKey,
-        store,
-        product,
-        maker,
-        issueType: currentAnalysis.issueType,
-        customCategory: currentAnalysis.category,
-        letter: document.getElementById('out-letter').value
-      });
-
-      const earnRahmat = document.getElementById('chk-rahmat-profile').checked;
-      if (earnRahmat) {
-        thanksPoints += 10;
-      }
-
-      const notice = document.getElementById('submit-notice');
-      notice.innerHTML = d.noticeSent(id, thanksPoints, earnRahmat);
-      notice.classList.remove('hidden');
-      renderAll();
     }
 
     function approveAndUpdateSchedule(id) {
@@ -1941,7 +2045,9 @@
 
     applyStaticTranslations();
     applyA11yState();
-    analyzeCurrentInput();
+    detectUserRegion(false);
+    renderQuickShops();
+    updateSystemSummary();
     renderAll();
     attach3dTilt();
   </script>
