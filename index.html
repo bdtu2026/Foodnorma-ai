@@ -165,42 +165,37 @@
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="font-black text-lg sm:text-xl tracking-tight">FoodNorma <span class="text-amber-300">AI</span></h1>
               <span id="badge-vmq" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 backdrop-blur-xs"></span>
-              <span id="role-pill" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950"></span>
             </div>
             <p id="sub-tagline" class="text-xs text-sky-100/95"></p>
           </div>
         </div>
 
         <nav class="flex bg-slate-950/40 backdrop-blur-md p-1 rounded-2xl border border-white/15 text-xs sm:text-sm font-bold">
-          <button type="button" onclick="switchTab('submit')" id="tab-submit" class="px-3.5 py-2 rounded-xl bg-white text-slate-900 shadow-md transition flex items-center gap-1.5">
+          <button onclick="switchTab('submit')" id="tab-submit" class="px-3.5 py-2 rounded-xl bg-white text-slate-900 shadow-md transition flex items-center gap-1.5">
             <span id="tab-label-1"></span>
           </button>
-          <button type="button" onclick="handleExpertsTabClick()" id="tab-experts" class="px-3.5 py-2 rounded-xl text-white/90 hover:text-white transition flex items-center gap-1.5">
+          <button onclick="switchTab('experts')" id="tab-experts" class="px-3.5 py-2 rounded-xl text-white/90 hover:text-white transition flex items-center gap-1.5">
             <span id="tab-label-2"></span>
             <span id="pending-badge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-amber-400 text-slate-950 font-black">2</span>
           </button>
-          <button type="button" onclick="switchTab('reja')" id="tab-reja" class="px-3.5 py-2 rounded-xl text-white/90 hover:text-white transition flex items-center gap-1.5">
+          <button onclick="switchTab('reja')" id="tab-reja" class="px-3.5 py-2 rounded-xl text-white/90 hover:text-white transition flex items-center gap-1.5">
             <span id="tab-label-3"></span>
             <span id="ai-updates-badge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-emerald-400 text-slate-950 font-black">0</span>
           </button>
         </nav>
 
-        <div class="flex items-center gap-2 flex-wrap">
-          <button type="button" onclick="toggleRoleMode()" id="btn-role-switch"
-                  class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-[11px] font-extrabold transition">
-          </button>
-
+        <div class="flex items-center gap-2.5 flex-wrap">
           <div class="flex bg-slate-950/45 p-1 rounded-xl border border-white/15 text-[11px] font-extrabold">
-            <button type="button" onclick="setLang('uz_lat')" id="lang-uz_lat" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition">O‘zbekcha</button>
-            <button type="button" onclick="setLang('uz_cyr')" id="lang-uz_cyr" class="px-2.5 py-1 rounded-lg text-white/85 hover:text-white transition">Ўзбекча</button>
-            <button type="button" onclick="setLang('ru')" id="lang-ru" class="px-2.5 py-1 rounded-lg text-white/85 hover:text-white transition">Русский</button>
+            <button onclick="setLang('uz_lat')" id="lang-uz_lat" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition">O‘zbekcha</button>
+            <button onclick="setLang('uz_cyr')" id="lang-uz_cyr" class="px-2.5 py-1 rounded-lg text-white/85 hover:text-white transition">Ўзбекча</button>
+            <button onclick="setLang('ru')" id="lang-ru" class="px-2.5 py-1 rounded-lg text-white/85 hover:text-white transition">Русский</button>
           </div>
 
           <div class="flex items-center gap-2 bg-amber-400/15 border border-amber-300/35 px-3 py-1.5 rounded-xl backdrop-blur-xs">
             <span class="text-amber-300 text-base">★</span>
             <div class="text-[11px] leading-tight">
               <div id="rahmat-label" class="text-amber-100"></div>
-              <div class="font-extrabold text-white" id="thanks-counter">120 ball</div>
+              <div class="font-extrabold text-white" id="thanks-counter">120</div>
             </div>
           </div>
         </div>
@@ -469,25 +464,19 @@
               <p id="exp-sub" class="text-xs sm:text-sm text-slate-500 mt-0.5"></p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-5">
-              <div class="grid grid-cols-3 gap-4 sm:gap-6 text-left">
-                <div>
-                  <div id="exp-stat-total" class="text-2xl font-black text-slate-900 leading-none">2</div>
-                  <div id="exp-lbl-total" class="text-xs text-slate-500 font-semibold mt-1"></div>
-                </div>
-                <div>
-                  <div id="exp-stat-pending" class="text-2xl font-black text-slate-900 leading-none">2</div>
-                  <div id="exp-lbl-pending" class="text-xs text-slate-500 font-semibold mt-1"></div>
-                </div>
-                <div>
-                  <div id="exp-stat-rahmat" class="text-2xl font-black text-slate-900 leading-none">120</div>
-                  <div id="exp-lbl-rahmat" class="text-xs text-slate-500 font-semibold mt-1"></div>
-                </div>
+            <div class="grid grid-cols-3 gap-4 sm:gap-6 text-left">
+              <div>
+                <div id="exp-stat-total" class="text-2xl font-black text-slate-900 leading-none">2</div>
+                <div id="exp-lbl-total" class="text-xs text-slate-500 font-semibold mt-1"></div>
               </div>
-
-              <button type="button" onclick="logoutExpertMode()" id="btn-exp-logout"
-                      class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-extrabold text-slate-700 transition">
-              </button>
+              <div>
+                <div id="exp-stat-pending" class="text-2xl font-black text-slate-900 leading-none">2</div>
+                <div id="exp-lbl-pending" class="text-xs text-slate-500 font-semibold mt-1"></div>
+              </div>
+              <div>
+                <div id="exp-stat-rahmat" class="text-2xl font-black text-slate-900 leading-none">120</div>
+                <div id="exp-lbl-rahmat" class="text-xs text-slate-500 font-semibold mt-1"></div>
+              </div>
             </div>
           </div>
 
@@ -588,44 +577,6 @@
     </main>
   </div>
 
-  <!-- ==================== MUTAXASSIS PANELIGA KIRISH OYNASI ==================== -->
-  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <div id="auth-kicker" class="text-[11px] font-extrabold tracking-[0.12em] uppercase text-sky-700"></div>
-          <h3 id="auth-title" class="text-base sm:text-lg font-black text-slate-900 mt-0.5"></h3>
-        </div>
-        <button type="button" onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-900 font-black text-lg px-2">✕</button>
-      </div>
-
-      <p id="auth-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
-
-      <div class="space-y-1.5">
-        <label id="auth-pin-lbl" class="block text-xs font-bold text-slate-700"></label>
-        <input type="password" id="auth-pin-input"
-               onkeydown="if(event.key==='Enter') verifyExpertPin()"
-               class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-600" />
-      </div>
-
-      <div id="auth-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-2.5 text-xs font-bold text-rose-800"></div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-        <button type="button" onclick="quickDemoExpertLogin()" id="btn-auth-demo"
-                class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">
-        </button>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="closeAuthModal()" id="btn-auth-cancel"
-                  class="px-3.5 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50">
-          </button>
-          <button type="button" onclick="verifyExpertPin()" id="btn-auth-submit"
-                  class="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold shadow-sm transition">
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- ==================== KAMERA OYNASI ==================== -->
   <div id="camera-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-5 shadow-2xl border border-slate-200 space-y-4">
@@ -659,9 +610,6 @@
 
   <script>
     let currentLang = "uz_lat";
-    let currentRole = "consumer";
-    let expertUnlocked = false;
-    const EXPERT_PIN = "2026";
     let thanksPoints = 120;
     let ocrExtracted = "";
     let currentBase64 = null;
@@ -732,20 +680,6 @@
     const I18N = {
       uz_lat: {
         badgeVmq: "VMQ-59 • Aqlli Tekshiruv Jadvali",
-        roleConsumer: "Iste’molchi paneli",
-        roleExpert: "Tekshiruvchi / Mutaxassis",
-        btnSwitchToExpert: "🔐 Mutaxassis paneli",
-        btnSwitchToConsumer: "👤 Iste’molchi paneli",
-        btnExpLogout: "Chiqish (Iste’molchi)",
-        authKicker: "ROLNI TEKSHIRISH",
-        authTitle: "Tekshiruvchi / Sayt mutaxassisi paneliga kirish",
-        authDesc: "Iste’molchi panelidan ajratilgan mutaxassis stoli. Kirish uchun PIN-kodni kiriting (demo PIN: 2026) yoki demo rejimda kiring.",
-        authPinLbl: "Mutaxassis PIN-kodi",
-        authPinPh: "Masalan: 2026",
-        authErrPin: "PIN-kod noto‘g‘ri. Demo PIN: 2026",
-        authDemoBtn: "⚡ Demo mutaxassis kirishi",
-        authCancel: "Bekor qilish",
-        authSubmit: "Kirish",
         tagline: "Do‘kondagi holatni yuboring — tizim tekshiradi va kerak bo‘lsa rejaga qo‘shadi",
         tab1: "1. Shikoyat va Tahlil",
         tab2: "2. Tekshiruvchilar",
@@ -899,20 +833,6 @@
       },
       uz_cyr: {
         badgeVmq: "ВМҚ-59 • Ақлли Текширув Жадвали",
-        roleConsumer: "Истеъмолчи панели",
-        roleExpert: "Текширувчи / Мутахассис",
-        btnSwitchToExpert: "🔐 Мутахассис панели",
-        btnSwitchToConsumer: "👤 Истеъмолчи панели",
-        btnExpLogout: "Чиқиш (Истеъмолчи)",
-        authKicker: "РОЛНИ ТЕКШИРИШ",
-        authTitle: "Текширувчи / Сайт мутахассиси панелига кириш",
-        authDesc: "Истеъмолчи панелидан ажратилган мутахассис столи. Кириш учун PIN-кодни киритинг (демо PIN: 2026) ёки демо режимда киринг.",
-        authPinLbl: "Мутахассис PIN-коди",
-        authPinPh: "Масалан: 2026",
-        authErrPin: "PIN-код нотўғри. Демо PIN: 2026",
-        authDemoBtn: "⚡ Демо мутахассис кириши",
-        authCancel: "Бекор қилиш",
-        authSubmit: "Кириш",
         tagline: "Дўкондаги ҳолатни юборинг — тизим текширади ва керак бўлса режага қўшади",
         tab1: "1. Шикоят ва Таҳлил",
         tab2: "2. Текширувчилар",
@@ -1066,20 +986,6 @@
       },
       ru: {
         badgeVmq: "ПКМ-59 • Умный График Проверок",
-        roleConsumer: "Панель потребителя",
-        roleExpert: "Проверяющий / Специалист",
-        btnSwitchToExpert: "🔐 Панель специалиста",
-        btnSwitchToConsumer: "👤 Панель потребителя",
-        btnExpLogout: "Выйти (Потребитель)",
-        authKicker: "ПРОВЕРКА РОЛИ",
-        authTitle: "Вход в панель проверяющего / специалиста",
-        authDesc: "Стол специалиста отделён от панели потребителя. Введите PIN-код (демо PIN: 2026) или войдите в демо-режиме.",
-        authPinLbl: "PIN-код специалиста",
-        authPinPh: "Например: 2026",
-        authErrPin: "Неверный PIN-код. Демо PIN: 2026",
-        authDemoBtn: "⚡ Демо-вход специалиста",
-        authCancel: "Отмена",
-        authSubmit: "Войти",
         tagline: "Сообщите о ситуации в магазине — система проверит и при необходимости добавит в график",
         tab1: "1. Обращение и Анализ",
         tab2: "2. Проверка",
@@ -1342,79 +1248,6 @@
       return store || product || "";
     }
 
-    /* ==================== ROL VA KIRISH NAZORATI ==================== */
-    function updateRoleUI() {
-      const d = t();
-      const pill = document.getElementById('role-pill');
-      const switchBtn = document.getElementById('btn-role-switch');
-      if (currentRole === 'expert' && expertUnlocked) {
-        pill.textContent = d.roleExpert;
-        pill.className = "text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950";
-        switchBtn.textContent = d.btnSwitchToConsumer;
-      } else {
-        pill.textContent = d.roleConsumer;
-        pill.className = "text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950";
-        switchBtn.textContent = d.btnSwitchToExpert;
-      }
-    }
-
-    function openAuthModal() {
-      document.getElementById('auth-pin-input').value = "";
-      document.getElementById('auth-error').classList.add('hidden');
-      document.getElementById('auth-modal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('auth-pin-input').focus(), 60);
-    }
-
-    function closeAuthModal() {
-      document.getElementById('auth-modal').classList.add('hidden');
-    }
-
-    function verifyExpertPin() {
-      const val = document.getElementById('auth-pin-input').value.trim();
-      if (val === EXPERT_PIN) {
-        expertUnlocked = true;
-        currentRole = "expert";
-        closeAuthModal();
-        updateRoleUI();
-        switchTab('experts');
-      } else {
-        const err = document.getElementById('auth-error');
-        err.textContent = t().authErrPin;
-        err.classList.remove('hidden');
-      }
-    }
-
-    function quickDemoExpertLogin() {
-      expertUnlocked = true;
-      currentRole = "expert";
-      closeAuthModal();
-      updateRoleUI();
-      switchTab('experts');
-    }
-
-    function logoutExpertMode() {
-      expertUnlocked = false;
-      currentRole = "consumer";
-      updateRoleUI();
-      switchTab('submit');
-    }
-
-    function toggleRoleMode() {
-      if (currentRole === 'expert' && expertUnlocked) {
-        logoutExpertMode();
-      } else {
-        openAuthModal();
-      }
-    }
-
-    function handleExpertsTabClick() {
-      if (currentRole === 'expert' && expertUnlocked) {
-        switchTab('experts');
-      } else {
-        openAuthModal();
-      }
-    }
-
     function cleanOcrText(raw) {
       if (!raw) return "";
       return raw
@@ -1480,7 +1313,6 @@
           : "px-2.5 py-1 rounded-lg text-white/85 hover:text-white transition";
       });
       applyStaticTranslations();
-      updateRoleUI();
       analyzeCurrentInput();
       renderAll();
     }
@@ -1493,16 +1325,6 @@
       document.getElementById('tab-label-2').textContent = d.tab2;
       document.getElementById('tab-label-3').textContent = d.tab3;
       document.getElementById('rahmat-label').textContent = d.rahmat;
-      document.getElementById('btn-exp-logout').textContent = d.btnExpLogout;
-
-      document.getElementById('auth-kicker').textContent = d.authKicker;
-      document.getElementById('auth-title').textContent = d.authTitle;
-      document.getElementById('auth-desc').textContent = d.authDesc;
-      document.getElementById('auth-pin-lbl').textContent = d.authPinLbl;
-      document.getElementById('auth-pin-input').placeholder = d.authPinPh;
-      document.getElementById('btn-auth-demo').textContent = d.authDemoBtn;
-      document.getElementById('btn-auth-cancel').textContent = d.authCancel;
-      document.getElementById('btn-auth-submit').textContent = d.authSubmit;
 
       document.getElementById('hero-kicker').textContent = d.heroKicker;
       document.getElementById('hero-heading').textContent = d.heroHeading;
@@ -1668,11 +1490,6 @@
     }
 
     function switchTab(name) {
-      if (name === 'experts' && (!expertUnlocked || currentRole !== 'expert')) {
-        openAuthModal();
-        return;
-      }
-
       ['submit', 'experts', 'reja'].forEach(tab => {
         document.getElementById('view-' + tab).classList.add('hidden');
         const b = document.getElementById('tab-' + tab);
@@ -1966,7 +1783,11 @@
               : currentLang === 'uz_cyr'
               ? "Маҳсулот санаси ёки яроқлилик муддати борасида шубҳа белгиланди."
               : "Mahsulot sanasi yoki yaroqlilik muddati bo‘yicha shubha qayd etildi.",
-            explanation: d.waitingFair,
+            explanation: currentLang === 'ru'
+              ? "Если доказательств недостаточно, запрашиваются дополнительные сведения или фото."
+              : currentLang === 'uz_cyr'
+              ? "Далиллар етарли бўлмаса, қўшимча маълумот ёки сурат сўралади."
+              : "Dalillar yetarli bo‘lmasa, qo‘shimcha ma’lumot yoki surat so‘raladi.",
             advice: currentLang === 'ru'
               ? "Приложите чёткое фото даты на упаковке."
               : currentLang === 'uz_cyr'
@@ -1985,8 +1806,16 @@
               : currentLang === 'uz_cyr'
               ? "Маҳсулот белгиси ёки ахборотида номувофиқлик сезилди."
               : "Mahsulot yorlig‘i, belgisi yoki axborotida nomuvofiqlik sezildi.",
-            explanation: d.waitingFair,
-            advice: d.waitingAdvice,
+            explanation: currentLang === 'ru'
+              ? "Если доказательств недостаточно, запрашиваются дополнительные сведения или фото."
+              : currentLang === 'uz_cyr'
+              ? "Далиллар етарли бўлмаса, қўшимча маълумот ёки сурат сўралади."
+              : "Dalillar yetarli bo‘lmasa, qo‘shimcha ma’lumot yoki surat so‘raladi.",
+            advice: currentLang === 'ru'
+              ? "Приложите чёткое фото этикетки или кода."
+              : currentLang === 'uz_cyr'
+              ? "Ёрлиқ ёки коднинг аниқ расмини қўшинг."
+              : "Yorliq yoki kodning aniq rasmini qo‘shing.",
             scheduleImpact: d.waitingImpact(regTitle, colTitle, baseMonth)
           };
         } else if (selectedIssue === "composition") {
@@ -2510,7 +2339,6 @@
     }
 
     applyStaticTranslations();
-    updateRoleUI();
     applyA11yState();
     analyzeCurrentInput();
     renderAll();
