@@ -246,44 +246,6 @@
           </div>
         </div>
 
-        <!-- Qo'shilgan: Rasmdagi ("FoodNorma AI qanday ishlaydi?") qo'shimcha blok -->
-        <div class="card-3d bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200/90 space-y-4">
-          <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
-            <div>
-              <div class="text-[11px] font-extrabold tracking-[0.12em] uppercase text-sky-700">
-                3-ishtirokchi — sun’iy intellekt texnologiyalari mutaxassisi • 3-slayd. AI-1 — iste’molchi kuzatuvini avtomatlashtirish
-              </div>
-              <h3 class="text-base sm:text-lg font-black text-slate-900 mt-0.5">
-                FoodNorma AI qanday ishlaydi?
-              </h3>
-            </div>
-            <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200 text-[11px] font-bold">
-              01:45–02:30
-            </span>
-          </div>
-
-          <ul class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-700">
-            <li class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
-              Iste’molchi savdo nuqtasida shubhali holatni ko‘radi va mobil qurilmasi yordamida suratga oladi.
-            </li>
-            <li class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
-              Tizim mahsulot yorlig‘idagi ma’lumotlarni o‘qish, kuzatilgan holatni tegishli talablar bilan solishtirish va muammoni tasniflashga yordam beradi.
-            </li>
-            <li class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
-              Iste’molchiga sodda va tushunarli tavsiya taqdim etiladi.
-            </li>
-            <li class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
-              Agar dalillar yetarli bo‘lmasa, qo‘shimcha ma’lumot yoki surat so‘raladi.
-            </li>
-            <li class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
-              Zarur hollarda xabar ekspert ko‘rigiga yo‘naltiriladi.
-            </li>
-            <li class="p-3 rounded-2xl bg-amber-50/80 border border-amber-200/90 text-slate-900 font-semibold">
-              Biz iste’molchidan barcha standart va texnik reglamentlarni bilish talab qilmaymiz. FoodNorma AI unga bu jarayonda yordam beradi. Endi ushbu mexanizmni oddiy, ammo hayotimizda tez-tez uchraydigan misol orqali namoyish etamiz.
-            </li>
-          </ul>
-        </div>
-
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <!-- Chap: 2 bosqichli Wizard forma -->
           <div class="lg:col-span-5 space-y-5">
@@ -605,15 +567,15 @@
             <div class="grid grid-cols-3 gap-2.5 text-center">
               <div class="px-3.5 py-2 rounded-2xl bg-slate-50 border border-slate-200">
                 <div id="exp-stat-total" class="text-lg font-black text-slate-900">2</div>
-                <div class="text-[11px] text-slate-500 font-semibold">Jami signallar</div>
+                <div id="exp-lbl-total" class="text-[11px] text-slate-500 font-semibold">Jami signallar</div>
               </div>
               <div class="px-3.5 py-2 rounded-2xl bg-amber-50 border border-amber-200">
                 <div id="exp-stat-pending" class="text-lg font-black text-amber-900">2</div>
-                <div class="text-[11px] text-amber-800 font-semibold">Ko‘rib chiqilmoqda</div>
+                <div id="exp-lbl-pending" class="text-[11px] text-amber-800 font-semibold">Ko‘rib chiqilmoqda</div>
               </div>
               <div class="px-3.5 py-2 rounded-2xl bg-emerald-50 border border-emerald-200">
-                <div id="exp-stat-rahmat" class="text-lg font-black text-emerald-900">120</div>
-                <div class="text-[11px] text-emerald-800 font-semibold">“Rahmat” ballari</div>
+                <div id="exp-stat-rahmat" class="text-lg font-black text-emerald-900">0</div>
+                <div id="exp-lbl-rahmat" class="text-[11px] text-emerald-800 font-semibold">“Rahmat” ballari</div>
               </div>
             </div>
           </div>
@@ -757,6 +719,7 @@
   <script>
     let currentLang = "uz_lat";
     let thanksPoints = 120;
+    let rahmatPoints = 0;
     let ocrExtracted = "";
     let currentBase64 = null;
     let currentMime = "image/jpeg";
@@ -866,11 +829,16 @@
         lblAdvice: "Maslahat: ",
         lblImpact: "Reja jadvaliga qanday ta’sir qiladi?",
         lblLetter: "Rasmiy murojaat matni (tayyor shablon)",
-        expTitle: "Kelib tushgan xabarlarni tekshirish",
-        expSub: "Tasdiqlash bosilsa, 3-bo‘limdagi jadval hamda yillik tekshiruvlar soni o‘zi yangilanadi.",
+        expTitle: "Ekspert stoli",
+        expSub: "Dalil va kuzatuvni solishtiring. Yetishmagan ma’lumotni qayd eting yoki asosli signalni tasdiqlang.",
         expEmpty: "Hozircha tekshiruv kutayotgan xabar yo‘q.",
-        expStatus: "Tekshiruvda",
-        expBtn: "✓ Tasdiqlash va Jadvalga qo‘shish",
+        expStatusNew: "Yangi",
+        expStatusValid: "Asosli",
+        expBtnApprove: "Dalilni tasdiqlash",
+        expBtnRequest: "Dalil so‘rash",
+        expBtnClose: "Asossiz deb yopish",
+        expShowEvidence: "Dalillarni ko‘rish",
+        expEvidencePlaceholder: "Qaysi dalil xulosangizga asos bo‘ldi?",
         rejaBadge: "VMQ-59 • 2026-YILGI TEKSHIRUV REJA JADVALI",
         rejaTitle: "Do‘konlardagi oziq-ovqat va boshqa mahsulotlarni tekshirish jadvali",
         rejaDesc: "Yil boshida tasdiqlangan asosiy jadval (330 ta tekshiruv). Odamlar xabari tasdiqlanganda, zarur joyga qo‘shimcha tekshiruv o‘zi qo‘shiladi.",
@@ -944,11 +912,16 @@
         lblAdvice: "Маслаҳат: ",
         lblImpact: "Режа жадвалига қандай таъсир қилади?",
         lblLetter: "Расмий мурожаат матни (тайёр шаблон)",
-        expTitle: "Келиб тушган хабарларни текшириш",
-        expSub: "Тасдиқлаш босилса, 3-бўлимдаги жадвал ҳамда йиллик текширувлар сони ўзи янгиланади.",
+        expTitle: "Эксперт столи",
+        expSub: "Далил ва кузатувни солиштиринг. Етишмаган маълумотни қайд этинг ёки асосли сигнални тасдиқланг.",
         expEmpty: "Ҳозирча текширув кутаётган хабар йўқ.",
-        expStatus: "Текширувда",
-        expBtn: "✓ Тасдиқлаш ва Жадвалга қўшиш",
+        expStatusNew: "Янги",
+        expStatusValid: "Асосли",
+        expBtnApprove: "Далилни тасдиқлаш",
+        expBtnRequest: "Далил сўраш",
+        expBtnClose: "Асоссиз деб ёпиш",
+        expShowEvidence: "Далилларни кўриш",
+        expEvidencePlaceholder: "Қайси далил хулосангизга асос бўлди?",
         rejaBadge: "ВМҚ-59 • 2026-ЙИЛГИ ТЕКШИРУВ РЕЖА ЖАДВАЛИ",
         rejaTitle: "Дўконлардаги озиқ-овқат ва бошқа маҳсулотларни текшириш жадвали",
         rejaDesc: "Йил бошида тасдиқланган асосий жадвал (330 та текширув). Одамлар хабари тасдиқланганда, зарур жойга қўшимча текширув ўзи қўшилади.",
@@ -1022,11 +995,16 @@
         lblAdvice: "Совет: ",
         lblImpact: "Как это влияет на график?",
         lblLetter: "Черновик обращения",
-        expTitle: "Проверка поступивших обращений",
-        expSub: "После нажатия «Подтвердить» график в 3-й вкладке и счётчик проверок обновятся автоматически.",
+        expTitle: "Стол эксперта",
+        expSub: "Сопоставьте доказательство и наблюдение. Зафиксируйте недостающие данные или подтвердите обоснованный сигнал.",
         expEmpty: "Пока нет обращений, ожидающих проверки.",
-        expStatus: "На проверке",
-        expBtn: "✓ Подтвердить и добавить в график",
+        expStatusNew: "Новый",
+        expStatusValid: "Обоснован",
+        expBtnApprove: "Подтвердить доказательство",
+        expBtnRequest: "Запросить доказательство",
+        expBtnClose: "Закрыть как необоснованное",
+        expShowEvidence: "Показать доказательства",
+        expEvidencePlaceholder: "Какое доказательство легло в основу вашего вывода?",
         rejaBadge: "ПКМ-59 • ГРАФИК КОНТРОЛЬНЫХ ЗАКУПОК НА 2026 ГОД",
         rejaTitle: "График контрольных закупок товаров в розничной торговле",
         rejaDesc: "Базовый годовой график (330 закупок). При подтверждении обращений дополнительная проверка автоматически добавляется в график.",
@@ -1113,24 +1091,32 @@
 
     let expertQueue = [
       {
-        id: "FN-101",
+        id: "FN-MX6TDMU8-Z2F",
         region: "Buxoro viloyati",
-        colKey: "sut",
-        store: "Sharq Oziq-ovqat",
-        product: "Qadoqlangan kefir 1L",
-        maker: "",
-        issueType: "expiry",
-        letter: "Raqobat qo‘mitasiga: «Sharq Oziq-ovqat» (Buxoro) do‘konidagi «Qadoqlangan kefir 1L» yaroqlilik muddati bo‘yicha tekshiruv taklifi."
-      },
-      {
-        id: "FN-102",
-        region: "Samarqand viloyati",
         colKey: "ichimlik",
-        store: "Baraka Savdo",
-        product: "Energetik ichimlik 0.5L",
+        store: "Demo savdo nuqtasi",
+        product: "Gazlangan suv 1,5 l",
         maker: "",
         issueType: "marking",
-        letter: "Raqobat qo‘mitasiga: «Baraka Savdo» (Samarqand) do‘konidagi «Energetik ichimlik 0.5L» belgisi bo‘yicha tekshiruv taklifi."
+        badgeType: "new",
+        metaLabel: "So‘ralgan mahsulot va tarkib • Mahalliy yozuv",
+        evidenceNote: "Mahsulot yorlig‘ida hajmi 1,5 litr va saqlash sharti ko‘rsatilgan; qo‘shimcha dalil tekshirilmoqda.",
+        expertBasis: "",
+        letter: "Raqobat qo‘mitasiga: «Demo savdo nuqtasi» (Buxoro) do‘konidagi «Gazlangan suv 1,5 l» mahalliy yozuv va tarkib bo‘yicha tekshiruv taklifi."
+      },
+      {
+        id: "FN-NAMUNA-01",
+        region: "Buxoro viloyati",
+        colKey: "ichimlik",
+        store: "Demo savdo nuqtasi",
+        product: "Gazlangan suv 1,5 l",
+        maker: "",
+        issueType: "storage",
+        badgeType: "valid",
+        metaLabel: "Saqlash sharoiti • Shartli namuna",
+        evidenceNote: "Yorliqda «Quyosh nuridan saqlang» ko‘rsatilgan; namuna kuzatuvi asosida qayd etildi.",
+        expertBasis: "Yorliq matni va saqlash sharti solishtirildi.",
+        letter: "Raqobat qo‘mitasiga: «Demo savdo nuqtasi» (Buxoro) do‘konidagi «Gazlangan suv 1,5 l» saqlash sharoiti bo‘yicha tekshiruv taklifi."
       }
     ];
 
@@ -1400,6 +1386,7 @@
       const shop = document.getElementById('input-shop').value.trim();
       const product = document.getElementById('input-product').value.trim();
       const maker = document.getElementById('input-manufacturer').value.trim();
+      const note = document.getElementById('input-quick-note').value.trim();
       const errBox = document.getElementById('form-error');
 
       if (!shop || !product) {
@@ -1415,6 +1402,7 @@
       renderQuickShops();
 
       const id = "FN-" + (103 + expertQueue.length + monthlyPracticalWork.length);
+      const cityShort = (currentAnalysis.region || "").split(" ")[0] || "";
       expertQueue.unshift({
         id,
         region: currentAnalysis.region,
@@ -1424,6 +1412,11 @@
         maker,
         issueType: currentAnalysis.issueType,
         customCategory: currentAnalysis.category,
+        badgeType: "new",
+        metaLabel: `${currentAnalysis.category}${cityShort ? " • " + cityShort : ""}`,
+        evidenceNote: note || currentAnalysis.reason,
+        photoUrl: currentPhotoUrl || "",
+        expertBasis: "",
         letter: document.getElementById('out-letter').value
       });
 
@@ -1842,9 +1835,28 @@
       }, 'image/png');
     }
 
+    /* ==================== EKSPERT STOLI FUNKSIYALARI ==================== */
+    function toggleEvidenceDetails(id) {
+      const panel = document.getElementById('ev-details-' + id);
+      const arrow = document.getElementById('ev-arrow-' + id);
+      if (!panel) return;
+      const isHidden = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !isHidden);
+      if (arrow) arrow.textContent = isHidden ? '▾' : '▸';
+    }
+
+    function updateExpertBasis(id, val) {
+      const item = expertQueue.find(x => x.id === id);
+      if (item) item.expertBasis = val;
+    }
+
     function approveAndUpdateSchedule(id) {
       const idx = expertQueue.findIndex(x => x.id === id);
       if (idx === -1) return;
+      const basisInput = document.getElementById('ev-basis-' + id);
+      if (basisInput && basisInput.value.trim()) {
+        expertQueue[idx].expertBasis = basisInput.value.trim();
+      }
       const item = expertQueue.splice(idx, 1)[0];
 
       const row = rejaRows.find(r => r.region === item.region);
@@ -1864,7 +1876,7 @@
         maker: item.maker || "",
         colKey: item.colKey,
         issueType: item.issueType,
-        customCategory: item.customCategory,
+        customCategory: item.customCategory || item.metaLabel || "",
         baseMonth
       });
 
@@ -1872,12 +1884,32 @@
       switchTab('reja');
     }
 
+    function requestMoreEvidence(id) {
+      const item = expertQueue.find(x => x.id === id);
+      if (!item) return;
+      const basisInput = document.getElementById('ev-basis-' + id);
+      const basisText = basisInput ? basisInput.value.trim() : "";
+      if (basisText) item.expertBasis = basisText;
+      item.feedbackMsg = basisText
+        ? `Qo‘shimcha dalil so‘raldi: ${basisText}`
+        : "Qo‘shimcha rasm yoki chek/yorliq dalili so‘raldi.";
+      renderExperts();
+    }
+
+    function closeAsUnfounded(id) {
+      const idx = expertQueue.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      expertQueue.splice(idx, 1);
+      rahmatPoints += 1;
+      renderAll();
+    }
+
     function renderExperts() {
       const d = t();
       document.getElementById('pending-badge').textContent = expertQueue.length;
       document.getElementById('exp-stat-total').textContent = expertQueue.length + monthlyPracticalWork.length;
       document.getElementById('exp-stat-pending').textContent = expertQueue.length;
-      document.getElementById('exp-stat-rahmat').textContent = thanksPoints;
+      document.getElementById('exp-stat-rahmat').textContent = rahmatPoints;
 
       const el = document.getElementById('experts-list');
 
@@ -1887,19 +1919,61 @@
       }
 
       el.innerHTML = expertQueue.map(item => {
-        const regName = getRegionLabel(item.region);
-        const catName = getCategoryLabel(item.colKey);
+        const cityShort = (item.region || "").split(" ")[0] || "";
+        const metaText = item.metaLabel || `${item.store}${cityShort ? ", " + cityShort : ""}`;
+        const isValidBadge = item.badgeType === "valid";
+        const pillClass = isValidBadge
+          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+          : "bg-sky-50 text-sky-700 border border-sky-200";
+        const pillText = isValidBadge ? d.expStatusValid : d.expStatusNew;
+
         return `
-          <div class="card-3d p-4 sm:p-5 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50/70 to-white space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="font-extrabold text-slate-900 text-sm">${item.id} • ${regName} • ${formatTarget(item.store, item.product)}${item.maker ? ` (${item.maker})` : ""}</div>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-200 text-amber-950">${d.expStatus}</span>
+          <div class="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 shadow-2xs space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${item.product}</h3>
+                <div class="text-xs text-slate-500 font-medium">${item.id} · ${item.store}${cityShort ? ", " + cityShort : ""} · ${metaText}</div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${pillClass}">${pillText}</span>
             </div>
-            <div class="text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200">${item.letter}</div>
-            <div class="text-xs text-slate-600">${d.waitingImpact(regName, catName, rejaRows.find(r => r.region === item.region)?.[item.colKey] || "—")}</div>
-            <div class="pt-1">
-              <button onclick="approveAndUpdateSchedule('${item.id}')" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shadow-xs transition">
-                ${d.expBtn}
+
+            <div>
+              <button type="button" onclick="toggleEvidenceDetails('${item.id}')"
+                      class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                <span id="ev-arrow-${item.id}" class="text-[11px]">▸</span>
+                <span>${d.expShowEvidence}</span>
+              </button>
+              <div id="ev-details-${item.id}" class="hidden mt-2 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-2">
+                <div>${item.evidenceNote || item.letter}</div>
+                ${item.photoUrl ? `<img src="${item.photoUrl}" alt="Dalil" class="max-h-40 rounded-lg border border-slate-200 object-contain bg-white" />` : ""}
+              </div>
+            </div>
+
+            <div>
+              <textarea id="ev-basis-${item.id}" rows="2"
+                        oninput="updateExpertBasis('${item.id}', this.value)"
+                        placeholder="${d.expEvidencePlaceholder}"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-slate-400 outline-none text-xs sm:text-sm text-slate-700 placeholder:text-slate-400 resize-y">${item.expertBasis || ""}</textarea>
+            </div>
+
+            ${item.feedbackMsg ? `
+              <div class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs font-semibold text-amber-900">
+                ${item.feedbackMsg}
+              </div>
+            ` : ""}
+
+            <div class="flex flex-wrap items-center gap-2 pt-0.5">
+              <button type="button" onclick="approveAndUpdateSchedule('${item.id}')"
+                      class="px-4 py-2 rounded-lg bg-[#0d6e47] hover:bg-[#095738] text-white text-xs font-bold shadow-2xs transition active:scale-[0.99]">
+                ${d.expBtnApprove}
+              </button>
+              <button type="button" onclick="requestMoreEvidence('${item.id}')"
+                      class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold transition active:scale-[0.99]">
+                ${d.expBtnRequest}
+              </button>
+              <button type="button" onclick="closeAsUnfounded('${item.id}')"
+                      class="px-3.5 py-2 rounded-lg bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 text-xs font-bold transition active:scale-[0.99]">
+                ${d.expBtnClose}
               </button>
             </div>
           </div>
