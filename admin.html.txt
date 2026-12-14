@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodNorma AI — Ekspert va VMQ-59 Reja-Jadval</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #f1f5f9; }
+    .pulse-cell { animation: cellGlow 1.8s ease-in-out infinite alternate; }
+    @keyframes cellGlow {
+      from { background-color: #fef3c7; box-shadow: inset 0 0 0 1px #f59e0b; }
+      to { background-color: #fde047; box-shadow: inset 0 0 0 2px #d97706; }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+  <header class="bg-gradient-to-r from-[#06152b] via-[#0d3b66] to-[#0f766e] text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-black">FN</div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-black text-base sm:text-lg">FoodNorma <span class="text-amber-300">Ekspert</span></h1>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/15">VMQ-59 Nazorat</span>
+          </div>
+          <p class="text-xs text-sky-100">Tekshiruvchilar stoli va 2026-yilgi dinamik reja-jadval</p>
+        </div>
+      </div>
+
+      <nav class="flex bg-slate-950/40 p-1 rounded-xl border border-white/15 text-xs font-bold">
+        <button onclick="switchAdminTab('experts')" id="tab-experts" class="px-3.5 py-2 rounded-lg bg-white text-slate-900 shadow">
+          1. Tekshiruvchilar <span id="pending-badge" class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-amber-400 text-slate-950 font-black">0</span>
+        </button>
+        <button onclick="switchAdminTab('reja')" id="tab-reja" class="px-3.5 py-2 rounded-lg text-white/90 hover:text-white">
+          2. Reja Jadvali va Oylik Ishlar <span id="ai-updates-badge" class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-400 text-slate-950 font-black">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 1. TEKSHIRUVCHILAR STOLI -->
+    <section id="view-experts" class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase text-sky-700">EKSPERT STOLI</div>
+          <h2 class="text-lg sm:text-xl font-black text-slate-900">Kelib tushgan murojaatlarni ko‘rib chiqish</h2>
+        </div>
+        <div class="flex gap-3 text-center">
+          <div class="px-4 py-2 rounded-2xl bg-amber-50 border border-amber-200">
+            <div id="stat-pending" class="text-lg font-black text-amber-900">0</div>
+            <div class="text-[11px] font-semibold text-amber-800">Kutilmoqda</div>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div id="stat-approved" class="text-lg font-black text-emerald-900">0</div>
+            <div class="text-[11px] font-semibold text-emerald-800">Rejaga qo‘shildi</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="experts-list" class="space-y-4"></div>
+    </section>
+
+    <!-- 2. REJA JADVALI VA OYLIK ISHLAR -->
+    <section id="view-reja" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-black mb-1">VMQ-59 • 2026-YILGI REJA-JADVAL</span>
+            <h2 class="text-base sm:text-lg font-black text-slate-900">Do‘konlardagi mahsulotlarni tekshirish jadvali</h2>
+            <p class="text-xs text-slate-600">Asosiy yillik reja (330 ta tekshiruv) va tasdiqlangan murojaatlar asosida qo‘shilgan o‘zgarishlar.</p>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Oy bo‘yicha filtrlash</label>
+            <select id="month-filter" onchange="renderRejaTable()" class="text-xs sm:text-sm font-bold rounded-xl border border-slate-300 px-3 py-2 bg-slate-50">
+              <option value="ALL">Barcha oylar</option>
+              <option value="dekabr" selected>Dekabr (Joriy oy)</option>
+              <option value="yanvar">Yanvar</option>
+              <option value="fevral">Fevral</option>
+              <option value="mart">Mart</option>
+              <option value="aprel">Aprel</option>
+              <option value="may">May</option>
+              <option value="iyun">Iyun</option>
+              <option value="iyul">Iyul</option>
+              <option value="avgust">Avgust</option>
+              <option value="sentabr">Sentabr</option>
+              <option value="oktabr">Oktabr</option>
+              <option value="noyabr">Noyabr</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-300">
+          <table class="min-w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-rose-900 text-white font-bold">
+                <th class="p-2.5 border border-rose-800">№</th>
+                <th class="p-2.5 border border-rose-800 min-w-[170px]">Hudud</th>
+                <th class="p-2.5 border border-rose-800 text-center">Oyiga</th>
+                <th class="p-2.5 border border-rose-800 text-center">Yillik</th>
+                <th class="p-2.5 border border-rose-800">Sut mahsulotlari</th>
+                <th class="p-2.5 border border-rose-800">O‘simlik yog‘i</th>
+                <th class="p-2.5 border border-rose-800">Go‘sht</th>
+                <th class="p-2.5 border border-rose-800">Non</th>
+                <th class="p-2.5 border border-rose-800">Ichimliklar</th>
+                <th class="p-2.5 border border-rose-800">Un</th>
+                <th class="p-2.5 border border-rose-800">Osh tuzi</th>
+                <th class="p-2.5 border border-rose-800">Qurilish</th>
+              </tr>
+            </thead>
+            <tbody id="reja-tbody" class="divide-y divide-slate-200 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 space-y-3">
+        <h3 class="text-base sm:text-lg font-black text-slate-900">Tasdiqlangan va qo‘shilgan oylik ishlar ro‘yxati</h3>
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="min-w-full text-xs sm:text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-white font-bold">
+                <th class="p-3">Sana</th>
+                <th class="p-3">Hudud</th>
+                <th class="p-3">Do‘kon va mahsulot</th>
+                <th class="p-3">Holat</th>
+                <th class="p-3">Jadvalga qo‘shilgan o‘zgarish</th>
+              </tr>
+            </thead>
+            <tbody id="monthly-work-tbody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    let rejaRows = [
+      { no: 1, region: "Qoraqalpog'iston Respublikasi", avg: 2, yearPlan: 22, sut: "may", yog: "oktabr", gosht: "aprel", non: "avgust", ichimlik: "iyun, dekabr", un: "iyun", tuz: "yanvar", qurilish: "fevral", aiUpdates: {} },
+      { no: 2, region: "Andijon viloyati", avg: 2, yearPlan: 20, sut: "iyun", yog: "dekabr", gosht: "may", non: "avgust", ichimlik: "sentabr", un: "iyul", tuz: "fevral", qurilish: "mart", aiUpdates: {} },
+      { no: 3, region: "Buxoro viloyati", avg: 2, yearPlan: 25, sut: "iyul", yog: "yanvar", gosht: "iyun", non: "sentabr", ichimlik: "oktabr", un: "sentabr", tuz: "mart", qurilish: "aprel", aiUpdates: {} },
+      { no: 4, region: "Jizzax viloyati", avg: 2, yearPlan: 19, sut: "avgust", yog: "fevral", gosht: "iyul", non: "oktabr", ichimlik: "oktabr", un: "noyabr", tuz: "—", qurilish: "may", aiUpdates: {} },
+      { no: 5, region: "Qashqadaryo viloyati", avg: 2, yearPlan: 24, sut: "sentabr", yog: "mart", gosht: "avgust", non: "oktabr", ichimlik: "noyabr", un: "dekabr", tuz: "—", qurilish: "iyun", aiUpdates: {} },
+      { no: 6, region: "Navoiy viloyati", avg: 2, yearPlan: 20, sut: "oktabr", yog: "aprel", gosht: "sentabr", non: "may", ichimlik: "dekabr", un: "yanvar", tuz: "iyun", qurilish: "iyul", aiUpdates: {} },
+      { no: 7, region: "Namangan viloyati", avg: 2, yearPlan: 21, sut: "noyabr", yog: "may", gosht: "oktabr", non: "iyul", ichimlik: "fevral", un: "fevral", tuz: "iyul", qurilish: "avgust", aiUpdates: {} },
+      { no: 8, region: "Samarqand viloyati", avg: 2, yearPlan: 24, sut: "dekabr", yog: "iyun", gosht: "noyabr", non: "yanvar", ichimlik: "fevral", un: "mart", tuz: "sentabr", qurilish: "sentabr", aiUpdates: {} },
+      { no: 9, region: "Surxondaryo viloyati", avg: 2, yearPlan: 22, sut: "yanvar", yog: "iyul", gosht: "dekabr", non: "fevral", ichimlik: "mart", un: "aprel", tuz: "—", qurilish: "oktabr", aiUpdates: {} },
+      { no: 10, region: "Sirdaryo viloyati", avg: 2, yearPlan: 20, sut: "fevral", yog: "avgust", gosht: "yanvar", non: "mart", ichimlik: "aprel", un: "may", tuz: "noyabr", qurilish: "noyabr", aiUpdates: {} },
+      { no: 11, region: "Toshkent viloyati", avg: 2, yearPlan: 23, sut: "mart", yog: "sentabr", gosht: "fevral", non: "aprel", ichimlik: "may", un: "iyun", tuz: "yanvar", qurilish: "dekabr", aiUpdates: {} },
+      { no: 12, region: "Farg'ona viloyati", avg: 2, yearPlan: 22, sut: "aprel", yog: "oktabr", gosht: "mart", non: "may", ichimlik: "iyun", un: "iyul", tuz: "fevral", qurilish: "yanvar", aiUpdates: {} },
+      { no: 13, region: "Xorazm viloyati", avg: 2, yearPlan: 22, sut: "may", yog: "noyabr", gosht: "aprel", non: "dekabr", ichimlik: "iyul", un: "avgust", tuz: "—", qurilish: "fevral", aiUpdates: {} },
+      { no: 14, region: "Toshkent shahar", avg: 3, yearPlan: 34, sut: "iyun", yog: "dekabr", gosht: "may, iyul", non: "mart", ichimlik: "avgust", un: "sentabr", tuz: "sentabr", qurilish: "mart, oktabr", aiUpdates: {} },
+      { no: 15, region: "Markaziy apparat", avg: 1, yearPlan: 12, sut: "—", yog: "Har chorakda", gosht: "—", non: "—", ichimlik: "—", un: "—", tuz: "—", qurilish: "—", aiUpdates: {} }
+    ];
+
+    const defaultSamples = [
+      { id: "FN-001", date: "14.12.2026", region: "Buxoro viloyati", colKey: "ichimlik", store: "Demo savdo nuqtasi", product: "Gazlangan suv 1,5 l", category: "Saqlash sharoiti", note: "Quyosh nuriga yaqin peshtaxtada saqlanmoqda." }
+    ];
+
+    function getQueue() {
+      const saved = JSON.parse(localStorage.getItem('fn_admin_queue') || 'null');
+      return saved !== null ? saved : defaultSamples;
+    }
+
+    function getApprovedWork() {
+      return JSON.parse(localStorage.getItem('fn_admin_approved') || '[]');
+    }
+
+    function switchAdminTab(name) {
+      ['experts', 'reja'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== name);
+        const btn = document.getElementById('tab-' + t);
+        btn.className = t === name
+          ? "px-3.5 py-2 rounded-lg bg-white text-slate-900 shadow"
+          : "px-3.5 py-2 rounded-lg text-white/90 hover:text-white";
+      });
+      renderAll();
+    }
+
+    function approveItem(id) {
+      const queue = getQueue();
+      const idx = queue.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const item = queue.splice(idx, 1)[0];
+      localStorage.setItem('fn_admin_queue', JSON.stringify(queue));
+
+      const approved = getApprovedWork();
+      approved.unshift(item);
+      localStorage.setItem('fn_admin_approved', JSON.stringify(approved));
+      renderAll();
+      switchAdminTab('reja');
+    }
+
+    function rejectItem(id) {
+      const queue = getQueue().filter(x => x.id !== id);
+      localStorage.setItem('fn_admin_queue', JSON.stringify(queue));
+      renderAll();
+    }
+
+    function renderAll() {
+      const queue = getQueue();
+      const approved = getApprovedWork();
+
+      document.getElementById('pending-badge').textContent = queue.length;
+      document.getElementById('stat-pending').textContent = queue.length;
+      document.getElementById('stat-approved').textContent = approved.length;
+      document.getElementById('ai-updates-badge').textContent = approved.length;
+
+      const listEl = document.getElementById('experts-list');
+      if (queue.length === 0) {
+        listEl.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-500">Hozircha yangi murojaatlar yo‘q.</div>`;
+      } else {
+        listEl.innerHTML = queue.map(item => `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-extrabold text-slate-900">${item.product} — ${item.store}</h3>
+                <div class="text-xs text-slate-500">${item.id} • ${item.region} • ${item.category}</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800">Yangi signal</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 bg-white p-3 rounded-xl border border-slate-200">${item.note}</p>
+            <div class="flex gap-2">
+              <button onclick="approveItem('${item.id}')" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
+                ✓ Tasdiqlash va Rejaga qo‘shish
+              </button>
+              <button onclick="rejectItem('${item.id}')" class="px-4 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-slate-200 text-xs font-bold">
+                ✕ Rad etish
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      renderRejaTable();
+    }
+
+    function renderRejaTable() {
+      const approved = getApprovedWork();
+      const selectedMonth = document.getElementById('month-filter').value;
+      const cols = ['sut', 'yog', 'gosht', 'non', 'ichimlik', 'un', 'tuz', 'qurilish'];
+
+      const rowsClone = rejaRows.map(r => ({ ...r, aiUpdates: {} }));
+      approved.forEach(item => {
+        const r = rowsClone.find(x => x.region === item.region);
+        if (r && item.colKey) {
+          r.aiUpdates[item.colKey] = item.product;
+          r.yearPlan += 1;
+        }
+      });
+
+      document.getElementById('reja-tbody').innerHTML = rowsClone.map(r => {
+        const cells = cols.map(k => {
+          const base = r[k] || "—";
+          const aiProd = r.aiUpdates[k];
+          const match = selectedMonth === "ALL" || (base + (aiProd ? " dekabr" : "")).toLowerCase().includes(selectedMonth);
+          if (aiProd) {
+            return `<td class="p-2 border border-slate-200 pulse-cell"><div class="text-[10px] line-through text-slate-500">${base}</div><div class="font-black text-amber-950">DEKABR (+${aiProd})</div></td>`;
+          }
+          return `<td class="p-2 border border-slate-200 ${match && selectedMonth !== 'ALL' ? 'bg-sky-50 font-bold text-sky-900' : ''}">${base}</td>`;
+        }).join('');
+
+        return `<tr>
+          <td class="p-2 border border-slate-200">${r.no}</td>
+          <td class="p-2 border border-slate-200 font-bold">${r.region}</td>
+          <td class="p-2 border border-slate-200 text-center">${r.avg}</td>
+          <td class="p-2 border border-slate-200 text-center font-black text-sky-800">${r.yearPlan}</td>
+          ${cells}
+        </tr>`;
+      }).join('');
+
+      const mwTbody = document.getElementById('monthly-work-tbody');
+      mwTbody.innerHTML = approved.length === 0
+        ? `<tr><td colspan="5" class="p-4 text-center text-xs text-slate-500">Hozircha tasdiqlangan o‘zgarish yo‘q.</td></tr>`
+        : approved.map(w => `
+          <tr>
+            <td class="p-3 font-bold">${w.date || '14.12.2026'}</td>
+            <td class="p-3 text-sky-900 font-semibold">${w.region}</td>
+            <td class="p-3">${w.store} — ${w.product}</td>
+            <td class="p-3">${w.category}</td>
+            <td class="p-3 font-bold text-amber-900 bg-amber-50">Dekabr oyiga qo‘shimcha tekshiruv qo‘shildi</td>
+          </tr>
+        `).join('');
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
